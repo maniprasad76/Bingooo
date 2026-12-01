@@ -2,10 +2,6 @@ import { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Heart,
-  Truck,
-  Package,
-  Headphones,
-  ShieldCheck,
   ArrowRight,
   X,
   ChevronLeft,
@@ -232,54 +228,7 @@ export function HomePage() {
       </section>
 
       {/* =========================================================
-          2. CLEAN 4-COLUMN TRUST BAR
-      ========================================================= */}
-      <section className="bg-[#FAF6EE] border-b border-[#DDD3C5] py-5 sm:py-6">
-        <div className="container-bingooo grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#F7EEDB] border border-[#DDD3C5] flex items-center justify-center shrink-0 text-[#0F3540]">
-              <Truck className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
-            </div>
-            <div>
-              <p className="m-0 text-xs sm:text-[13px] font-bold text-[#171717]">Fast & Reliable Shipping</p>
-              <p className="m-0 text-[11px] text-[#6F6A63]">Free pan-India prepaid delivery</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#F7EEDB] border border-[#DDD3C5] flex items-center justify-center shrink-0 text-[#0F3540]">
-              <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
-            </div>
-            <div>
-              <p className="m-0 text-xs sm:text-[13px] font-bold text-[#171717]">Secure Payments</p>
-              <p className="m-0 text-[11px] text-[#6F6A63]">100% safe Razorpay & UPI</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#F7EEDB] border border-[#DDD3C5] flex items-center justify-center shrink-0 text-[#0F3540]">
-              <Package className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
-            </div>
-            <div>
-              <p className="m-0 text-xs sm:text-[13px] font-bold text-[#171717]">Easy Returns</p>
-              <p className="m-0 text-[11px] text-[#6F6A63]">15-day hassle-free exchange</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#F7EEDB] border border-[#DDD3C5] flex items-center justify-center shrink-0 text-[#0F3540]">
-              <Headphones className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
-            </div>
-            <div>
-              <p className="m-0 text-xs sm:text-[13px] font-bold text-[#171717]">Customer Support</p>
-              <p className="m-0 text-[11px] text-[#6F6A63]">Daily 9 AM–9 PM concierge</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================
-          3. FEATURED PICKS (Clean Rounded Product Grid)
+          2. FEATURED PICKS (Clean Rounded Product Grid)
       ========================================================= */}
       <section className="py-12 sm:py-16">
         <div className="container-bingooo">

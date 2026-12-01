@@ -7,8 +7,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootNodeModules = path.resolve(__dirname, '../../node_modules');
 
 export default defineConfig(({ mode }) => {
-  const apiUrl = loadEnv(mode, __dirname, ['VITE_']).VITE_API_URL?.trim();
+  const env = loadEnv(mode, __dirname, ['VITE_']);
+  const apiUrl = env.VITE_API_URL?.trim();
   const apiOrigin = apiUrl?.startsWith('http') ? new URL(apiUrl).origin : null;
+  const devProxyTarget = env.VITE_DEV_PROXY_TARGET?.trim() || 'http://localhost:3000';
 
   return {
     plugins: [
@@ -83,8 +85,24 @@ export default defineConfig(({ mode }) => {
       },
       proxy: {
         '/api': {
-          target: 'http://localhost:3000',
+          target: devProxyTarget,
           changeOrigin: true,
+          configure: (proxy) => {
+            proxy.on('error', (_err, _req, res) => {
+              if (res && 'writeHead' in res && typeof res.writeHead === 'function' && !res.headersSent) {
+                res.writeHead(503, { 'Content-Type': 'application/json' });
+                res.end(
+                  JSON.stringify({
+                    success: false,
+                    error: {
+                      code: 'LOCAL_API_UNAVAILABLE',
+                      message: `Local backend is unavailable at ${devProxyTarget}. Run "npm run dev" or "npm run dev:all" from the repository root.`,
+                    },
+                  }),
+                );
+              }
+            });
+          },
         },
       },
     },

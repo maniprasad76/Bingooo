@@ -166,12 +166,16 @@ try {
   const sizeButtons = (await page.locator('button').allInnerTexts()).map((t) => t.trim());
   check(sizeButtons.includes('M') && sizeButtons.includes('L') && !sizeButtons.includes('S'), 'only the sizes the admin offers are selectable');
   await page.getByRole('button', { name: 'BACK', exact: true }).first().click(); await settle(500);
-  check(await page.getByText(/Back photo coming soon/i).isVisible(), 'missing back photo shows a placeholder, not a broken image');
+  const backImg = page.locator('img[alt="Oversized T-Shirt - Black (back)"]');
+  check(
+    (await backImg.isVisible()) && (await backImg.evaluate((el) => el.complete && el.naturalWidth > 0)),
+    'missing back photo falls back to studio garment mockup, not a broken image',
+  );
   await page.goto(`${BASE}/customize?fit=hoodie`, { waitUntil: 'load' }); await settle(1500);
   check(await page.locator('img[alt^="Heavy Hoodie"]').isVisible(), '?fit=hoodie selects the hoodie by style');
   studioEmpty = true;
   await page.goto(`${BASE}/customize`, { waitUntil: 'load' }); await settle(1500);
-  check(await page.getByText(/Custom studio opening soon/i).isVisible(), 'empty catalogue shows "opening soon" instead of placeholder garments');
+  check(await page.getByText(/Preview Catalog/i).isVisible(), 'empty catalogue falls back cleanly to Preview Catalog studio garments');
   studioEmpty = false;
   check(errors.length === 0, 'custom studio renders without errors', errors.join(' | '));
 

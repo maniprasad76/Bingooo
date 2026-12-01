@@ -141,19 +141,19 @@ export function AuthCallbackPage() {
   }, [navigate]);
 
   return (
-    <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 py-12 text-center bg-[#FAF8F5]">
-      <div className="flex flex-col items-center gap-4 max-w-sm">
+    <div className="flex min-h-[75vh] flex-col items-center justify-center px-4 py-12 text-center bg-[#F7EEDB]">
+      <div className="flex flex-col items-center gap-4 max-w-sm rounded-2xl border border-[#DDD3C5] bg-white p-8 shadow-sm">
         <Logo variant="red" size="md" />
 
-        <div className="relative flex items-center justify-center mt-4">
-          <div className="w-12 h-12 rounded-full border-2 border-[#DDD3C5] border-t-[#E6321C] animate-spin" />
+        <div className="relative flex items-center justify-center mt-2">
+          <div className="w-12 h-12 rounded-full border-2 border-[#DDD3C5] border-t-[#0F3540] animate-spin" />
         </div>
 
-        <div className="space-y-1 mt-2">
-          <h2 className="text-base font-bold text-[#171717] tracking-tight">
+        <div className="space-y-1.5 mt-1">
+          <h2 className="font-script text-2xl text-[#0F3540]">
             {errorMsg ? 'Authentication Note' : 'Completing Secure Sign-In'}
           </h2>
-          <p className="text-xs text-[#6F6A63]">
+          <p className="text-xs text-[#6F6A63] leading-relaxed">
             {errorMsg || 'Verifying your credentials and setting up your Bingooo session...'}
           </p>
         </div>

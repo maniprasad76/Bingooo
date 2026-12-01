@@ -17,8 +17,15 @@ const queryClient = new QueryClient({
       staleTime: 60 * 1000, // 1 minute stale time for snappy cached navigation
       gcTime: 30 * 60 * 1000, // 30 minutes in-memory retention
       retry: (failureCount, error: any) => {
-        // Never retry authentication or not-found errors
-        if (error?.status === 401 || error?.status === 403 || error?.status === 404) {
+        // Never retry non-transient client errors or unreachable local dev proxy
+        if (
+          error?.status === 400 ||
+          error?.status === 401 ||
+          error?.status === 403 ||
+          error?.status === 404 ||
+          error?.status === 422 ||
+          error?.code === 'LOCAL_API_UNAVAILABLE'
+        ) {
           return false;
         }
         return failureCount < 1;
@@ -48,7 +55,7 @@ export function App() {
           <ToastProvider>
             <OfflineBanner />
             <RouterProvider router={router} />
-            <SpeedInsights />
+            {import.meta.env.PROD && <SpeedInsights />}
           </ToastProvider>
         </QueryClientProvider>
       </LazyMotion>

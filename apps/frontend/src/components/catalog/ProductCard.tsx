@@ -80,7 +80,7 @@ export function ProductCard({
     if (defaultVariant) {
       const gsmVal =
         (title || '').toLowerCase().includes('hoodie') ||
-        (category?.name || '').toLowerCase().includes('hoodie')
+          (category?.name || '').toLowerCase().includes('hoodie')
           ? '430 GSM'
           : '240 GSM';
 
@@ -111,16 +111,16 @@ export function ProductCard({
 
   return (
     <>
-      <InteractiveTilt maxTilt={6} className="h-full">
-        <div className="group relative flex h-full flex-col bg-white border-2 border-[#171717] overflow-hidden shadow-[4px_4px_0px_#171717] transition-all duration-200 hover:shadow-[6px_6px_0px_#171717] hover:-translate-x-0.5 hover:-translate-y-0.5">
+      <InteractiveTilt maxTilt={4} className="h-full">
+        <div className="group relative flex h-full flex-col bg-white rounded-2xl border border-[#DDD3C5] hover:border-[#0F3540]/45 overflow-hidden shadow-[0_6px_22px_-14px_rgba(15,53,64,0.12)] transition-all duration-300 hover:shadow-[0_16px_36px_-16px_rgba(15,53,64,0.22)] hover:-translate-y-1">
           {/* Product Image Showcase */}
-          <div className="relative aspect-[4/5] w-full bg-[#EDE0CC] border-b-2 border-[#171717] flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+          <div className="relative aspect-[4/5] w-full bg-[#F6F3EC] border-b border-[#DDD3C5]/60 flex items-center justify-center p-3 sm:p-4 overflow-hidden">
             <Link to={`/product/${slug}`} className="w-full h-full flex items-center justify-center">
               {mainImage && !imgError ? (
                 <img
                   src={mainImage}
                   alt={title}
-                  className="h-full w-full object-contain p-1 sm:p-2 transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="h-full w-full object-contain p-1 sm:p-2 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   loading="lazy"
                   onError={() => setImgError(true)}
                 />
@@ -130,40 +130,40 @@ export function ProductCard({
             </Link>
 
             {/* Badges Top-Left */}
-            <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-col gap-1 z-10">
+            <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 flex flex-col gap-1 z-10">
               {bestseller && (
-                <span className="inline-flex items-center px-2 py-0.5 border border-[#171717] bg-amber-400 text-black text-[8px] sm:text-[9px] font-mono font-black uppercase tracking-wider shadow-[1px_1px_0px_#171717]">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-[6px] border border-[#171717]/15 bg-[#F7EEDB] text-[#171717] text-[8px] sm:text-[9px] font-mono font-bold uppercase tracking-wider backdrop-blur-sm">
                   BESTSELLER
                 </span>
               )}
               {badgeText ? (
-                <span className="inline-flex items-center px-2 py-0.5 border border-[#171717] bg-[#171717] text-white text-[8px] sm:text-[9px] font-mono font-bold uppercase tracking-wider shadow-[1px_1px_0px_#171717]">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-[6px] bg-[#171717]/90 text-white text-[8px] sm:text-[9px] font-mono font-semibold uppercase tracking-wider backdrop-blur-sm">
                   {badgeText}
                 </span>
               ) : !bestseller && (
-                <span className="inline-flex items-center px-2 py-0.5 border border-[#171717] bg-[#171717] text-white text-[8px] sm:text-[9px] font-mono font-bold uppercase tracking-wider shadow-[1px_1px_0px_#171717]">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-[6px] bg-[#171717]/90 text-white text-[8px] sm:text-[9px] font-mono font-semibold uppercase tracking-wider backdrop-blur-sm">
                   ESSENTIAL
                 </span>
               )}
               {saleTag ? (
-                <span className="inline-flex items-center px-1.5 py-0.5 sm:px-2 border border-[#171717] bg-[#E6321C] text-white text-[8px] sm:text-[9px] font-mono font-bold tracking-wider shadow-[1px_1px_0px_#171717]">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-[6px] bg-[#E6321C] text-white text-[8px] sm:text-[9px] font-mono font-semibold tracking-wider">
                   {saleTag}
                 </span>
               ) : discountPct ? (
-                <span className="inline-flex items-center px-1.5 py-0.5 sm:px-2 border border-[#171717] bg-[#E6321C] text-white text-[8px] sm:text-[9px] font-mono font-bold tracking-wider shadow-[1px_1px_0px_#171717]">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-[6px] bg-[#E6321C] text-white text-[8px] sm:text-[9px] font-mono font-semibold tracking-wider">
                   {discountPct}% OFF
                 </span>
               ) : null}
             </div>
 
             {/* Top-Right Quick View & Wishlist Buttons */}
-            <div className="absolute top-2 right-2 sm:top-3 sm:right-3 flex flex-col gap-1.5 z-10">
+            <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 flex flex-col gap-1.5 z-10">
               <m.button
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.92 }}
                 onClick={handleWishlistToggle}
                 aria-label={inWishlist ? 'Remove from wishlist' : 'Save to wishlist'}
-                className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center border-2 border-[#171717] bg-white text-[#171717] hover:bg-[#E6321C] hover:text-white shadow-[2px_2px_0px_#171717] transition-colors"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DDD3C5] bg-white/90 backdrop-blur-sm text-[#171717] hover:border-[#E6321C] transition-colors"
               >
                 <m.div
                   animate={inWishlist ? { scale: [1, 1.35, 1] } : { scale: 1 }}
@@ -171,75 +171,67 @@ export function ProductCard({
                 >
                   <Heart
                     size={13}
-                    className={`transition-colors ${
-                      inWishlist ? 'fill-[#E6321C] text-[#E6321C]' : 'text-[#171717]'
-                    }`}
+                    strokeWidth={1.6}
+                    className={`transition-colors ${inWishlist ? 'fill-[#E6321C] text-[#E6321C]' : 'text-[#171717]'
+                      }`}
                   />
                 </m.div>
               </m.button>
 
               <m.button
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
+                whileHover={{ scale: 1.08 }}
+                whileTap={{ scale: 0.92 }}
                 onClick={handleQuickView}
                 aria-label="Quick preview"
-                className="hidden sm:flex h-8 w-8 items-center justify-center border-2 border-[#171717] bg-white text-[#171717] hover:bg-[#171717] hover:text-white shadow-[2px_2px_0px_#171717] opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0"
+                className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full border border-[#DDD3C5] bg-white/90 backdrop-blur-sm text-[#171717] hover:bg-[#171717] hover:text-white hover:border-[#171717] opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0"
               >
-                <Eye size={14} />
+                <Eye size={14} strokeWidth={1.6} />
               </m.button>
             </div>
 
             {/* Bottom Floating Quick Actions on Hover (Desktop only) */}
-            <div className="hidden sm:flex absolute inset-x-3.5 bottom-3.5 z-10 gap-1.5 opacity-0 translate-y-2 transition-all duration-200 ease-out group-hover:opacity-100 group-hover:translate-y-0">
+            <div className="hidden sm:flex absolute inset-x-3 bottom-3 z-10 gap-1.5 opacity-0 translate-y-2 transition-all duration-200 ease-out group-hover:opacity-100 group-hover:translate-y-0">
               <m.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
+                whileHover={{ scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={handleQuickAdd}
-                className="flex-1 flex items-center justify-center gap-1.5 border-2 border-[#171717] bg-[#171717] text-white py-2 text-[11px] font-mono font-bold uppercase tracking-wider shadow-[3px_3px_0px_#171717] hover:bg-[#E6321C] transition-colors"
+                className="flex-1 flex items-center justify-center gap-1.5 rounded-full bg-[#0F3540] text-white py-2.5 text-[11px] font-bold tracking-wide hover:bg-[#E6321C] transition-colors shadow-md"
               >
-                <ShoppingBag size={12} />
-                Quick Bag
+                <ShoppingBag size={13} strokeWidth={1.75} />
+                Quick Add
               </m.button>
             </div>
           </div>
 
           {/* Product Meta & Color Swatches */}
-          <div className="p-2.5 sm:p-4 lg:p-5 flex flex-1 flex-col justify-between bg-white">
+          <div className="p-3 sm:p-4 flex flex-1 flex-col justify-between bg-white">
             <div>
               <div className="flex items-center justify-between mb-1">
                 {category && (
-                  <span className="text-[9px] sm:text-[10px] font-sans font-bold uppercase tracking-wider text-[#6F6A63] truncate max-w-[70%]">
+                  <span className="text-[10px] font-sans font-semibold text-[#6F6A63] truncate max-w-[70%]">
                     {category.name}
                   </span>
                 )}
-                <span className="text-[9px] sm:text-[10px] font-sans font-semibold text-[#6F6A63]/80 shrink-0">
+                <span className="text-[10px] font-mono font-medium text-[#6F6A63] shrink-0">
                   {(title || '').toLowerCase().includes('hoodie') ||
-                  (category?.name || '').toLowerCase().includes('hoodie')
+                    (category?.name || '').toLowerCase().includes('hoodie')
                     ? '430 GSM'
                     : '240 GSM'}
                 </span>
               </div>
 
               <Link to={`/product/${slug}`}>
-                <h3 className="text-xs sm:text-sm font-bold text-[#171717] line-clamp-1 font-sans group-hover:text-[#E6321C] transition-colors">
+                <h3 className="text-xs sm:text-sm font-bold text-[#171717] line-clamp-1 font-sans group-hover:text-[#0F3540] transition-colors">
                   {title}
                 </h3>
               </Link>
-              {/* Scarcity / Essential Indicator */}
-              <div className="mt-1 flex items-center gap-1.5 text-[9px] sm:text-[10px] text-[#B91F12] font-semibold truncate">
-                <span className="relative flex h-1.5 w-1.5 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E6321C] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#E6321C]"></span>
-                </span>
-                <span className="truncate">Essential • Few Left</span>
-              </div>
             </div>
 
-            <div className="mt-2 sm:mt-4 pt-2 sm:pt-3 border-t border-[#DDD3C5]/60 flex items-center justify-between gap-1">
+            <div className="mt-2.5 sm:mt-3 pt-2.5 border-t border-[#F0EAE0] flex items-center justify-between gap-1">
               <div className="flex items-baseline gap-1.5">
-                <span className="text-xs sm:text-sm font-bold text-[#171717] font-sans">₹{basePrice}</span>
+                <span className="text-xs sm:text-sm font-bold text-[#E6321C] font-sans">₹{basePrice}</span>
                 {compareAtPrice && compareAtPrice > basePrice && (
-                  <span className="text-[10px] sm:text-xs text-[#6F6A63] line-through font-sans">
+                  <span className="text-[10px] sm:text-xs text-[#737373] line-through font-sans">
                     ₹{compareAtPrice}
                   </span>
                 )}
@@ -257,11 +249,10 @@ export function ProductCard({
                         e.preventDefault();
                         setActiveHex(c.colorHex);
                       }}
-                      className={`h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 rounded-full border transition-transform ${
-                        activeHex === c.colorHex
-                          ? 'border-brand-red scale-125 shadow-sm ring-1 ring-brand-red'
-                          : 'border-border hover:scale-110'
-                      }`}
+                      className={`h-2.5 w-2.5 sm:h-3.5 sm:w-3.5 rounded-full border transition-transform ${activeHex === c.colorHex
+                        ? 'border-brand-red scale-125 shadow-sm ring-1 ring-brand-red'
+                        : 'border-border hover:scale-110'
+                        }`}
                       style={{ backgroundColor: c.colorHex }}
                       title={c.color || 'Color'}
                     />

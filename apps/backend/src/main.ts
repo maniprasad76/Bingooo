@@ -156,7 +156,7 @@ async function bootstrap() {
   await hydrateFromAppRecords();
 
   // ── Start ──
-  const port = Number(process.env.PORT) || 8080;
+  const port = Number(process.env.PORT) || (isProd ? 8080 : 3000);
   const host = '0.0.0.0';
   await app.listen(port, host);
   console.log(`🚀 Bingooo API running on http://${host}:${port}`);

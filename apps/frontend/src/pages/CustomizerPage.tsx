@@ -1,69 +1,42 @@
-import { useEffect, useState, useRef, useMemo } from 'react';
+import { useEffect, useState, useRef, useMemo, type RefObject } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   Upload,
   X,
   Ruler,
   Check,
-  MessageCircle,
   Sparkles,
   Eye,
   Plus,
+  RotateCcw,
+  ClipboardCheck,
+  ArrowRight,
+  Loader2,
 } from 'lucide-react';
 import { SizeAdvisorModal } from '../components/catalog/SizeAdvisorModal';
-import { api } from '../lib/api/client';
+import { WhatsAppIcon } from '../components/ui/SocialIcons';
+import { api, getAuthToken } from '../lib/api/client';
 import { useToast } from '../components/ui/ToastContext';
+import { useAuthStore } from '../store/auth';
 import { BINGOOO_PHONE_RAW } from '../lib/social';
 import { SEO } from '../components/common/SEO';
 import { resolveImageUrl } from '../lib/utils';
 import { triggerHaptic } from '../lib/native/capacitorBridge';
 import { GarmentStage } from '../components/studio/GarmentStage';
-import { DEFAULT_PRINT_AREAS, type PrintAreas } from '../components/studio/printAreas';
+import { DEFAULT_PRINT_AREAS, type GarmentStyle } from '../components/studio/printAreas';
+import {
+  FALLBACK_STUDIO_GARMENTS,
+  resolveGarmentMeasurements,
+  type MeasurementRow,
+  type StudioGarmentColor,
+  type StudioGarmentConfig,
+} from '../components/studio/studioDefaults';
 
-// ─── TYPES ──────────────────────────────────────────────────────────────────
-/** Set per garment in the admin studio; drives print placement and size-chart columns. */
-export type GarmentStyle = 'tshirt' | 'polo' | 'hoodie';
+export type { GarmentStyle, MeasurementRow };
+export type GarmentColor = StudioGarmentColor;
+export type GarmentConfig = StudioGarmentConfig;
 export type GarmentView = 'FRONT' | 'BACK';
 export type DesignPlacement = 'center' | 'left_chest' | 'back';
-
-export interface MeasurementRow {
-  size: string;
-  chest: string;
-  length?: string;
-  height?: string;
-  shoulder?: string;
-  sleeve?: string;
-}
-
-export interface GarmentColor {
-  id: string;
-  name: string;
-  hex: string;
-  textContrast: string;
-  frontImageUrl: string;
-  backImageUrl?: string;
-  isActive: boolean;
-}
-
-export interface GarmentConfig {
-  id: string;
-  name: string;
-  shortName?: string;
-  style: GarmentStyle;
-  price: number;
-  compareAtPrice: number | null;
-  description: string;
-  isActive: boolean;
-  sizes: string[];
-  activeSizes: string[];
-  sizeMeasurements: {
-    in: MeasurementRow[];
-    cm?: MeasurementRow[];
-  };
-  colors: GarmentColor[];
-  /** Where prints sit on this garment's photos (set in the admin studio). */
-  printAreas?: PrintAreas;
-}
 
 export interface UploadedArtwork {
   file: File;
@@ -74,23 +47,31 @@ export interface UploadedArtwork {
   offsetY: number; // -30 to 30 px offset
 }
 
+interface QuoteSubmissionResult {
+  id: string;
+  quantity: number;
+  estimatedTotal: number;
+  savedToAccount: boolean;
+}
+
 const stageArtwork = (art: UploadedArtwork | null) =>
   art ? { previewUrl: art.previewUrl, scale: art.scale, offsetY: (art.offsetY * 100) / 460 } : null;
 
-const GARMENT_ORDER = ['oversized', 'polo', 'hoodie'];
+const GARMENT_ORDER = ['oversized', 'hoodie', 'tshirt', 'polo'];
 
 export function CustomizerPage() {
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
+  const user = useAuthStore((s) => s.user);
   const frontFileInputRef = useRef<HTMLInputElement>(null);
   const backFileInputRef = useRef<HTMLInputElement>(null);
   const frontCardRef = useRef<HTMLDivElement>(null);
   const backCardRef = useRef<HTMLDivElement>(null);
 
-  // ─── STATE ────────────────────────────────────────────────────────────────
-  // Garments, colours, photos, sizes and prices all come from the admin studio.
+  // ─── STUDIO CATALOG STATE ─────────────────────────────────────────────────
   const [garments, setGarments] = useState<GarmentConfig[]>([]);
-  const [studioState, setStudioState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [studioState, setStudioState] = useState<'loading' | 'ready'>('loading');
+  const [usingFallbackCatalog, setUsingFallbackCatalog] = useState(false);
   const [selectedFit, setSelectedFit] = useState<string>('');
   const [selectedColorId, setSelectedColorId] = useState<string>('');
   const [selectedSize, setSelectedSize] = useState<string>('');
@@ -101,42 +82,61 @@ export function CustomizerPage() {
     left_chest: null,
     back: null,
   });
-  const [showSizeModal, setShowSizeModal] = useState<boolean>(false);
-  const [showAdvisorModal, setShowAdvisorModal] = useState<boolean>(false);
+
+  // ─── MODAL STATES ─────────────────────────────────────────────────────────
+  const [showSizeModal, setShowSizeModal] = useState(false);
+  const [showAdvisorModal, setShowAdvisorModal] = useState(false);
   const [sizeUnit, setSizeUnit] = useState<'in' | 'cm'>('in');
-  const [quoteSuccessModal, setQuoteSuccessModal] = useState<boolean>(false);
+  const [quoteSuccessModal, setQuoteSuccessModal] = useState(false);
   const [showPromptModal, setShowPromptModal] = useState<null | 'ask_back' | 'ask_front' | 'ask_empty'>(null);
 
-  // ─── LOAD THE STUDIO CATALOGUE ─────────────────────────────────────────────
+  // ─── DIRECT QUOTE & SAVE FORM STATE ───────────────────────────────────────
+  const [showQuoteModal, setShowQuoteModal] = useState(false);
+  const [quoteName, setQuoteName] = useState('');
+  const [quoteEmail, setQuoteEmail] = useState('');
+  const [quotePhone, setQuotePhone] = useState('');
+  const [quoteQty, setQuoteQty] = useState<number>(1);
+  const [quoteTargetDate, setQuoteTargetDate] = useState('');
+  const [quoteNotes, setQuoteNotes] = useState('');
+  const [quoteSubmitting, setQuoteSubmitting] = useState(false);
+  const [quoteResult, setQuoteResult] = useState<QuoteSubmissionResult | null>(null);
+
+  // ─── LOAD STUDIO CATALOGUE ────────────────────────────────────────────────
   useEffect(() => {
     let mounted = true;
     api
       .get<{ garments?: GarmentConfig[] }>(`/customizations/studio/config?_t=${Date.now()}`)
       .then((res) => {
         if (!mounted) return;
-        // Accept all active garments configured in the Atelier Admin Studio
         const usable = (Array.isArray(res?.garments) ? res.garments : []).filter(
           (g) => g.isActive !== false && (g.activeSizes?.length ? g.activeSizes : g.sizes || []).length > 0,
         );
         usable.sort((a, b) => {
           const indexA = GARMENT_ORDER.indexOf(a.id);
           const indexB = GARMENT_ORDER.indexOf(b.id);
-          const orderA = indexA === -1 ? 999 : indexA;
-          const orderB = indexB === -1 ? 999 : indexB;
-          return orderA - orderB;
+          return (indexA === -1 ? 999 : indexA) - (indexB === -1 ? 999 : indexB);
         });
-        setGarments(usable);
+        if (usable.length > 0) {
+          setGarments(usable);
+          setUsingFallbackCatalog(false);
+        } else {
+          setGarments(FALLBACK_STUDIO_GARMENTS);
+          setUsingFallbackCatalog(true);
+        }
         setStudioState('ready');
       })
       .catch(() => {
-        if (mounted) setStudioState('error');
+        if (!mounted) return;
+        setGarments(FALLBACK_STUDIO_GARMENTS);
+        setUsingFallbackCatalog(true);
+        setStudioState('ready');
       });
     return () => {
       mounted = false;
     };
   }, []);
 
-  // ?fit=<garment id or style> preselects a garment once the catalogue has loaded (adjusted during render)
+  // Preselect ?fit=<garment id or style>
   const fitParam = searchParams.get('fit')?.toLowerCase() || '';
   const fitKey = `${fitParam}|${garments.length}`;
   const [syncedFitKey, setSyncedFitKey] = useState('');
@@ -152,16 +152,17 @@ export function CustomizerPage() {
     }
   }
 
-  // Current garment (undefined only while loading or when nothing is set up)
   const currentGarment: GarmentConfig | undefined = garments.find((g) => g.id === selectedFit) || garments[0];
 
-  // Ensure the selected size is one this garment offers
-  const garmentSizes = currentGarment ? (currentGarment.activeSizes?.length ? currentGarment.activeSizes : currentGarment.sizes) : [];
+  const garmentSizes = currentGarment
+    ? currentGarment.activeSizes?.length
+      ? currentGarment.activeSizes
+      : currentGarment.sizes
+    : [];
   if (garmentSizes.length > 0 && !garmentSizes.includes(selectedSize)) {
     setSelectedSize(garmentSizes[0]);
   }
 
-  // Colours on offer: active colorways configured by admin (prioritizes those with uploaded photos)
   const availableColors = useMemo(() => {
     if (!currentGarment) return [];
     const active = (currentGarment.colors || []).filter((c) => c.isActive !== false);
@@ -169,15 +170,13 @@ export function CustomizerPage() {
     return withPhotos.length > 0 ? withPhotos : active;
   }, [currentGarment]);
 
-  // Selected color object
   const activeColor: GarmentColor | undefined =
     availableColors.find((c) => c.id === selectedColorId) || availableColors[0];
 
-  // Photo for the current colour and side, as uploaded in the admin studio ('' = none yet)
   const rawMockupUrl = (currentView === 'FRONT' ? activeColor?.frontImageUrl : activeColor?.backImageUrl) || '';
   const mockupImageUrl = rawMockupUrl ? resolveImageUrl(rawMockupUrl) : '';
 
-  // Warm the browser cache with this garment's other photos so switching colour or side is instant.
+  // Preload front images for smooth colour switching
   useEffect(() => {
     const urls = availableColors.map((c) => c.frontImageUrl).filter(Boolean);
     const timer = window.setTimeout(() => {
@@ -186,24 +185,22 @@ export function CustomizerPage() {
     return () => window.clearTimeout(timer);
   }, [availableColors]);
 
-  // ─── FILE UPLOAD HANDLER FOR DUAL SIDES (PNG ONLY) ─────────────────────────
+  // ─── FILE UPLOAD HANDLER (PNG ONLY) ───────────────────────────────────────
   const handleSideFileUpload = (side: 'front' | 'back', files: FileList | null) => {
     if (!files || files.length === 0) return;
     const file = files[0];
 
-    // STRICT PNG ONLY CHECK
     const isPng = file.type === 'image/png' || file.name.toLowerCase().endsWith('.png');
     if (!isPng) {
       triggerHaptic('error');
       toast({
         title: 'Only PNG Files Accepted',
-        description: 'Please upload a transparent .png file to ensure crisp high-resolution printing.',
+        description: 'Please upload a transparent .png file for crisp 300 DPI printing.',
         variant: 'error',
       });
       return;
     }
 
-    // Size limit check (max 20MB)
     if (file.size > 20 * 1024 * 1024) {
       triggerHaptic('error');
       toast({
@@ -218,11 +215,8 @@ export function CustomizerPage() {
     const sizeKb = Math.round(file.size / 1024);
     const targetPlacement: DesignPlacement = side === 'front' ? frontPlacement : 'back';
 
-    // Revoke old URL if any
     const oldArt = artworks[targetPlacement];
-    if (oldArt) {
-      URL.revokeObjectURL(oldArt.previewUrl);
-    }
+    if (oldArt) URL.revokeObjectURL(oldArt.previewUrl);
 
     setArtworks((prev) => ({
       ...prev,
@@ -241,7 +235,7 @@ export function CustomizerPage() {
 
     toast({
       title: `${side === 'front' ? 'Front Side' : 'Back Side'} Artwork Uploaded`,
-      description: `Applied ${file.name} to ${targetPlacement.replace('_', ' ').toUpperCase()} preview.`,
+      description: `Applied ${file.name} to ${targetPlacement.replace('_', ' ')} preview.`,
       variant: 'success',
     });
   };
@@ -250,20 +244,18 @@ export function CustomizerPage() {
     triggerHaptic('light');
     setArtworks((prev) => {
       const existing = prev[placement];
-      if (existing) {
-        URL.revokeObjectURL(existing.previewUrl);
-      }
+      if (existing) URL.revokeObjectURL(existing.previewUrl);
       return { ...prev, [placement]: null };
     });
   };
 
-  const updateArtworkScale = (placement: DesignPlacement, scale: number) => {
+  const updateArtworkField = (placement: DesignPlacement, patch: Partial<Pick<UploadedArtwork, 'scale' | 'offsetY'>>) => {
     setArtworks((prev) => {
       const item = prev[placement];
       if (!item) return prev;
       return {
         ...prev,
-        [placement]: { ...item, scale },
+        [placement]: { ...item, ...patch },
       };
     });
   };
@@ -275,7 +267,6 @@ export function CustomizerPage() {
       return;
     }
 
-    // Transfer artwork to the new front placement if new is empty
     const currentFrontArt = artworks[frontPlacement];
     const targetArt = artworks[placement];
 
@@ -291,46 +282,61 @@ export function CustomizerPage() {
     setCurrentView('FRONT');
   };
 
-  // ─── WHATSAPP QUOTATION GENERATOR ─────────────────────────────────────────
-  const proceedToWhatsApp = () => {
-    if (!currentGarment || !activeColor) return;
-    const garmentName = currentGarment.name;
-    const price = currentGarment.price;
-    const colorName = activeColor.name;
+  // ─── PLACEMENT SUMMARY HELPERS ────────────────────────────────────────────
+  const configuredPlacements = useMemo(() => {
+    const list: string[] = [];
+    if (artworks.center) list.push(`Front Center (${artworks.center.name})`);
+    if (artworks.left_chest) list.push(`Left Chest (${artworks.left_chest.name})`);
+    if (artworks.back) list.push(`Back Print (${artworks.back.name})`);
+    return list;
+  }, [artworks]);
 
-    // Measurement spec for chosen size
-    const measurementsInches = currentGarment.sizeMeasurements?.in?.find((m) => m.size === selectedSize);
+  // ─── WHATSAPP QUOTATION GENERATOR ─────────────────────────────────────────
+  const resolvedMeasurements = useMemo(
+    () => (currentGarment ? resolveGarmentMeasurements(currentGarment) : { in: [], cm: [] }),
+    [currentGarment],
+  );
+
+  const buildWhatsAppUrl = (extraQty?: number, referenceId?: string) => {
+    if (!currentGarment || !activeColor) return '';
+    const measurementsInches = resolvedMeasurements.in.find((m) => m.size === selectedSize);
     let sizeDetails = `Size: ${selectedSize}`;
     if (measurementsInches) {
       if (measurementsInches.height) {
         sizeDetails += ` (Chest: ${measurementsInches.chest}", Height: ${measurementsInches.height}")`;
-      } else {
+      } else if (measurementsInches.length) {
         sizeDetails += ` (Chest: ${measurementsInches.chest}", Length: ${measurementsInches.length}")`;
       }
     }
 
-    const centerArt = artworks.center ? `✓ Yes (${artworks.center.name})` : 'None';
-    const leftChestArt = artworks.left_chest ? `✓ Yes (${artworks.left_chest.name})` : 'None';
-    const backArt = artworks.back ? `✓ Yes (${artworks.back.name})` : 'None';
-
+    const qty = extraQty && extraQty > 1 ? extraQty : 1;
     const message = [
       `*BINGOOO BESPOKE CUSTOM STUDIO QUOTE*`,
+      referenceId ? `*Quote Ref:* ${referenceId}` : null,
       `---------------------------------`,
-      `*Garment:* ${garmentName}`,
-      `*Color:* ${colorName} (${activeColor.hex})`,
+      `*Garment:* ${currentGarment.name}`,
+      `*Color:* ${activeColor.name} (${activeColor.hex})`,
       `*${sizeDetails}*`,
+      qty > 1 ? `*Quantity:* ${qty} pcs` : null,
       ``,
       `*Print Placements Configured:*`,
-      `• Front Center: ${centerArt}`,
-      `• Left Chest: ${leftChestArt}`,
-      `• Back Print: ${backArt}`,
+      `• Front Center: ${artworks.center ? `Yes (${artworks.center.name})` : 'None'}`,
+      `• Left Chest: ${artworks.left_chest ? `Yes (${artworks.left_chest.name})` : 'None'}`,
+      `• Back Print: ${artworks.back ? `Yes (${artworks.back.name})` : 'None'}`,
       ``,
-      `*Estimated Price:* ₹${price}`,
+      `*Estimated Total:* ₹${currentGarment.price * qty}${qty > 1 ? ` (₹${currentGarment.price}/pc)` : ''}`,
       `---------------------------------`,
-      `Hi Bingooo team, I have customized this garment in your studio. I am ready to share my PNG design artwork files for printing and order confirmation!`,
-    ].join('\n');
+      `Hi Bingooo team, I configured this garment in your Custom Studio and would like to share my high-res PNG artwork files for printing.`,
+    ]
+      .filter((line) => line !== null)
+      .join('\n');
 
-    const waUrl = `https://wa.me/${BINGOOO_PHONE_RAW}?text=${encodeURIComponent(message)}`;
+    return `https://wa.me/${BINGOOO_PHONE_RAW}?text=${encodeURIComponent(message)}`;
+  };
+
+  const proceedToWhatsApp = () => {
+    const waUrl = buildWhatsAppUrl();
+    if (!waUrl) return;
     window.open(waUrl, '_blank', 'noopener,noreferrer');
     setShowPromptModal(null);
     setQuoteSuccessModal(true);
@@ -345,81 +351,161 @@ export function CustomizerPage() {
       setShowPromptModal('ask_back');
       return;
     }
-
     if (!hasFrontArt && hasBackArt) {
       setShowPromptModal('ask_front');
       return;
     }
-
     if (!hasFrontArt && !hasBackArt) {
       setShowPromptModal('ask_empty');
       return;
     }
-
     proceedToWhatsApp();
   };
 
-  // Count active artworks
-  const uploadedCount = useMemo(() => {
-    return Object.values(artworks).filter(Boolean).length;
-  }, [artworks]);
+  // ─── DIRECT QUOTE & DESIGN SAVE SUBMISSION ────────────────────────────────
+  const openDirectQuoteModal = () => {
+    triggerHaptic('medium');
+    if (user) {
+      setQuoteName((prev) => prev || user.fullName || user.full_name || '');
+      setQuoteEmail((prev) => prev || user.email || '');
+      setQuotePhone((prev) => prev || user.phone || '');
+    }
+    setQuoteResult(null);
+    setShowQuoteModal(true);
+  };
+
+  const handleSubmitDirectQuote = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!currentGarment || !activeColor) return;
+
+    const cleanName = quoteName.trim();
+    const cleanEmail = quoteEmail.trim();
+    if (!cleanName || !cleanEmail || !cleanEmail.includes('@')) {
+      toast({
+        title: 'Missing contact details',
+        description: 'Please enter your name and a valid email address.',
+        variant: 'error',
+      });
+      return;
+    }
+
+    const safeQty = Math.max(1, Math.min(5000, Math.round(quoteQty || 1)));
+    const estimatedTotal = currentGarment.price * safeQty;
+    const placements = configuredPlacements.length > 0 ? configuredPlacements : ['Blank / Custom Briefing'];
+    const attachmentName = artworks.center?.name || artworks.left_chest?.name || artworks.back?.name || undefined;
+
+    const summaryLines = [
+      `Garment: ${currentGarment.name} (${activeColor.name}, Size ${selectedSize})`,
+      `Placements: ${placements.join(', ')}`,
+      quoteNotes.trim() ? `Customer Notes: ${quoteNotes.trim()}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    setQuoteSubmitting(true);
+    try {
+      const requirement = await api.post<{ id: string }>('/customizations/requirements', {
+        customerName: cleanName,
+        customerEmail: cleanEmail,
+        customerPhone: quotePhone.trim(),
+        garmentType: `${currentGarment.name} · ${activeColor.name} · Size ${selectedSize}`,
+        quantity: safeQty,
+        printPlacements: placements,
+        targetDate: quoteTargetDate.trim(),
+        estimatedBudget: estimatedTotal,
+        description: summaryLines,
+        attachmentName,
+      });
+
+      let savedToAccount = false;
+      if (getAuthToken()) {
+        try {
+          await api.post('/customizations', {
+            productId: currentGarment.id,
+            productSlug: currentGarment.id,
+            designJson: {
+              garment: {
+                id: currentGarment.id,
+                name: currentGarment.name,
+                style: currentGarment.style,
+                colorId: activeColor.id,
+                colorName: activeColor.name,
+                colorHex: activeColor.hex,
+                size: selectedSize,
+                frontImageUrl: activeColor.frontImageUrl || '',
+                backImageUrl: activeColor.backImageUrl || '',
+              },
+              artworks: {
+                center: artworks.center
+                  ? { name: artworks.center.name, scale: artworks.center.scale, offsetY: artworks.center.offsetY }
+                  : null,
+                left_chest: artworks.left_chest
+                  ? { name: artworks.left_chest.name, scale: artworks.left_chest.scale, offsetY: artworks.left_chest.offsetY }
+                  : null,
+                back: artworks.back
+                  ? { name: artworks.back.name, scale: artworks.back.scale, offsetY: artworks.back.offsetY }
+                  : null,
+              },
+            },
+            printSpec: {
+              method: 'DTG / Screen Printing',
+              placement: placements.join(' + '),
+              resolutionDPI: 300,
+              colorSpace: 'CMYK',
+            },
+            customerNotes: quoteNotes.trim(),
+          });
+          savedToAccount = true;
+        } catch {
+          // Non-fatal: inquiry already persisted in custom_requirements
+        }
+      }
+
+      triggerHaptic('success');
+      setQuoteResult({
+        id: requirement?.id || `cr-${Date.now()}`,
+        quantity: safeQty,
+        estimatedTotal,
+        savedToAccount,
+      });
+      toast({
+        title: 'Quote request submitted',
+        description: 'Our studio team has received your specifications.',
+        variant: 'success',
+      });
+    } catch (err: any) {
+      triggerHaptic('error');
+      toast({
+        title: 'Could not submit quote',
+        description: err?.message || 'Please check your details or use WhatsApp Quote.',
+        variant: 'error',
+      });
+    } finally {
+      setQuoteSubmitting(false);
+    }
+  };
+
+  const uploadedCount = useMemo(() => Object.values(artworks).filter(Boolean).length, [artworks]);
 
   if (studioState === 'loading') {
     return (
       <div className="min-h-screen bg-[#F7EEDB] flex items-center justify-center px-6">
         <SEO title="Custom Studio · Bingooo" description="Design your own custom garment with Bingooo." />
-        <div className="flex flex-col items-center gap-3 text-[#171717]">
-          <span className="w-10 h-10 border-[3px] border-[#171717] border-t-[#E6321C] rounded-full animate-spin" />
-          <span className="text-xs font-mono font-bold uppercase tracking-widest">Loading studio…</span>
+        <div className="flex flex-col items-center gap-3 text-[#0F3540]">
+          <span className="w-10 h-10 border-[3px] border-[#DDD3C5] border-t-[#0F3540] rounded-full animate-spin" />
+          <span className="text-xs font-bold uppercase tracking-widest text-[#0F3540]">Loading Custom Studio…</span>
         </div>
       </div>
     );
   }
 
   if (!currentGarment || !activeColor) {
-    const failed = studioState === 'error';
-    return (
-      <div className="min-h-screen bg-[#F7EEDB] text-[#171717] flex items-center justify-center px-4 py-24">
-        <SEO title="Custom Studio · Bingooo" description="Design your own custom garment with Bingooo." />
-        <div className="max-w-[520px] w-full bg-white border-[3px] border-[#171717] shadow-[8px_8px_0px_#171717] p-8 sm:p-10 text-center">
-          <div className="w-12 h-12 mx-auto rounded-full bg-[#E6321C]/10 text-[#E6321C] flex items-center justify-center font-mono font-black text-lg mb-2 border border-[#E6321C]/20">
-            B.
-          </div>
-          <h1 className="mt-4 text-2xl sm:text-3xl font-black uppercase tracking-tight">
-            {failed ? 'Studio unavailable' : 'Custom studio opening soon'}
-          </h1>
-          <p className="mt-3 text-sm text-[#171717]/70 leading-relaxed">
-            {failed
-              ? 'We could not load the custom studio right now. Please try again in a moment.'
-              : 'We are adding our garments for custom printing. Want something made now? Message us on WhatsApp with your design.'}
-          </p>
-          <div className="mt-6 flex flex-col sm:flex-row gap-2.5 justify-center">
-            {failed && (
-              <button
-                type="button"
-                onClick={() => window.location.reload()}
-                className="px-5 py-3 border-2 border-[#171717] text-xs font-bold uppercase tracking-wider hover:bg-black/5"
-              >
-                Try again
-              </button>
-            )}
-            <a
-              href={`https://wa.me/${BINGOOO_PHONE_RAW}?text=${encodeURIComponent('Hi Bingooo, I would like to order a custom printed garment.')}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-3 bg-[#171717] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 hover:bg-[#E6321C] transition-colors no-underline"
-            >
-              <MessageCircle size={14} />
-              Chat on WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
-    );
+    return null;
   }
 
-  const chartRows = ((sizeUnit === 'cm' ? currentGarment.sizeMeasurements?.cm : currentGarment.sizeMeasurements?.in) || [])
-    .filter((r) => garmentSizes.includes(r.size));
+  const chartRows = (sizeUnit === 'cm' ? resolvedMeasurements.cm : resolvedMeasurements.in).filter((r) =>
+    garmentSizes.includes(r.size),
+  );
   const chartColumns = (
     [
       { key: 'chest', label: 'CHEST' },
@@ -433,48 +519,65 @@ export function CustomizerPage() {
   return (
     <>
       <SEO
-        title="Bauhaus Custom Studio · Bingooo"
-        description="Design your custom oversized t-shirt, hoodie, or polo with direct live PNG preview, premium 240+ GSM cotton, and instant WhatsApp quotation."
+        title="Custom Studio · Bingooo"
+        description="Design your custom oversized t-shirt, hoodie, or polo with live PNG preview, 240+ GSM heavyweight cotton, direct quote submission, and instant WhatsApp quotation."
       />
 
-      <div className="min-h-screen bg-[#F7EEDB] text-[#171717] pt-20 pb-28 md:py-24 px-3 sm:px-6 lg:px-12 flex flex-col justify-center">
-        {/* Outer Bauhaus Framed Container */}
-        <div className="max-w-[1360px] w-full mx-auto bg-white border-[3px] border-[#171717] shadow-[8px_8px_0px_#171717] overflow-hidden flex flex-col lg:flex-row">
-          
-          {/* ═══════════════════════════════════════════════════════════════════
-              LEFT PANEL: SIGNAL RED LIVE VISUALIZER
-             ═══════════════════════════════════════════════════════════════════ */}
-          <div className="w-full lg:w-[52%] bg-[#E6321C] relative flex flex-col justify-between p-6 sm:p-10 border-b-[3px] lg:border-b-0 lg:border-r-[3px] border-[#171717] min-h-[520px] sm:min-h-[640px] select-none overflow-hidden">
-            
-            {/* Bauhaus Massive Typographic Watermark */}
+      <div className="min-h-screen bg-[#F7EEDB] text-[#171717] pt-10 pb-24 md:py-16 px-3 sm:px-6 lg:px-10 flex flex-col justify-center">
+        {/* Outer Studio Container */}
+        <div className="max-w-[1360px] w-full mx-auto bg-[#FAF6EE] border border-[#DDD3C5] rounded-3xl shadow-[0_18px_50px_-14px_rgba(15,53,64,0.18)] overflow-hidden flex flex-col lg:flex-row">
+          {/* ═══════════════════════════════════════════════════════════════
+              LEFT PANEL: OCEAN-TEAL STUDIO LIVE VISUALIZER
+             ═══════════════════════════════════════════════════════════════ */}
+          <div className="w-full lg:w-[52%] bg-gradient-to-br from-[#0F3540] via-[#0B2831] to-[#134250] relative flex flex-col justify-between p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-[#DDD3C5] min-h-[520px] sm:min-h-[650px] select-none overflow-hidden">
+            {/* Soft studio spotlight halo behind garment */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background: 'radial-gradient(circle at 50% 48%, rgba(247,238,219,0.14) 0%, rgba(15,53,64,0) 64%)',
+              }}
+              aria-hidden="true"
+            />
+
+            {/* Subtle Typographic Watermark */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-              <span className="text-white/[0.14] font-black tracking-tighter text-[130px] sm:text-[200px] md:text-[260px] leading-none uppercase select-none">
-                YOU
+              <span className="text-white/[0.04] font-extrabold tracking-tighter text-[90px] sm:text-[140px] md:text-[180px] leading-none uppercase">
+                BINGOOO.
               </span>
             </div>
 
-            {/* Top Bar: LIVE PREVIEW Tag */}
-            <div className="relative z-10 flex items-center justify-between">
+            {/* Top Bar: Studio Brand + Live Preview Pill */}
+            <div className="relative z-10 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-white animate-pulse" />
-                <span className="text-xs uppercase font-mono tracking-widest text-white/90 font-bold">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#E6321C] animate-pulse" />
+                <span className="text-xs uppercase font-bold tracking-widest text-[#F7EEDB]">
                   BINGOOO. STUDIO
                 </span>
               </div>
-              <div className="bg-[#171717] text-white px-3.5 py-1 text-xs font-mono font-bold tracking-widest uppercase border border-white/20 shadow-[2px_2px_0px_rgba(0,0,0,0.4)]">
-                LIVE PREVIEW
+              <div className="flex items-center gap-2">
+                {usingFallbackCatalog && (
+                  <span className="bg-white/10 text-[#F7EEDB] border border-white/20 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase">
+                    Preview Catalog
+                  </span>
+                )}
+                <div className="bg-[#E6321C] text-white px-3.5 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase shadow-sm">
+                  LIVE PREVIEW
+                </div>
               </div>
             </div>
 
             {/* Garment Mockup & Artwork Projection Layer */}
             <div className="relative z-10 flex-1 flex items-center justify-center my-6">
               <div className="relative w-full max-w-[400px] sm:max-w-[460px] aspect-square flex items-center justify-center">
-                
                 <GarmentStage
                   photoUrl={mockupImageUrl}
                   alt={`${currentGarment.name} - ${activeColor.name} (${currentView === 'FRONT' ? 'front' : 'back'})`}
                   side={currentView}
-                  printAreas={currentGarment.printAreas || DEFAULT_PRINT_AREAS[currentGarment.style] || DEFAULT_PRINT_AREAS.tshirt}
+                  garmentStyle={currentGarment.style}
+                  garmentColorHex={activeColor.hex}
+                  printAreas={
+                    currentGarment.printAreas || DEFAULT_PRINT_AREAS[currentGarment.style] || DEFAULT_PRINT_AREAS.tshirt
+                  }
                   inkColor={activeColor.textContrast}
                   front={stageArtwork(artworks.center)}
                   chest={stageArtwork(artworks.left_chest)}
@@ -483,19 +586,17 @@ export function CustomizerPage() {
               </div>
             </div>
 
-            {/* Bottom Left: View Controls (FRONT / BACK) */}
-            <div className="relative z-10 flex items-center justify-between pt-2">
-              <div className="flex items-center gap-1 bg-white p-1 border-2 border-[#171717] shadow-[3px_3px_0px_#171717]">
+            {/* Bottom Controls: Front / Back Pill & Placement Status */}
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-2">
+              <div className="flex items-center gap-1 bg-[#FAF6EE] p-1 rounded-full shadow-md border border-[#DDD3C5]">
                 <button
                   type="button"
                   onClick={() => {
                     triggerHaptic('selection');
                     setCurrentView('FRONT');
                   }}
-                  className={`px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 ${
-                    currentView === 'FRONT'
-                      ? 'bg-[#171717] text-white shadow-[1px_1px_0px_#171717]'
-                      : 'bg-transparent text-[#171717] hover:bg-black/5'
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 ${
+                    currentView === 'FRONT' ? 'bg-[#0F3540] text-white shadow-xs' : 'text-[#0F3540] hover:bg-[#F7EEDB]'
                   }`}
                 >
                   <span>FRONT</span>
@@ -509,90 +610,92 @@ export function CustomizerPage() {
                     triggerHaptic('selection');
                     setCurrentView('BACK');
                   }}
-                  className={`px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 ${
-                    currentView === 'BACK'
-                      ? 'bg-[#171717] text-white shadow-[1px_1px_0px_#171717]'
-                      : 'bg-transparent text-[#171717] hover:bg-black/5'
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 ${
+                    currentView === 'BACK' ? 'bg-[#0F3540] text-white shadow-xs' : 'text-[#0F3540] hover:bg-[#F7EEDB]'
                   }`}
                 >
                   <span>BACK</span>
-                  {Boolean(artworks.back) && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#E6321C]" />
-                  )}
+                  {Boolean(artworks.back) && <span className="w-1.5 h-1.5 rounded-full bg-[#E6321C]" />}
                 </button>
               </div>
 
-              {/* Quick Status */}
-              <div className="text-white text-xs font-mono font-medium tracking-tight bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded border border-white/10">
-                {Boolean(artworks.center || artworks.left_chest) && Boolean(artworks.back) ? (
-                  <span className="text-emerald-400 font-bold flex items-center gap-1">
-                    <Check size={12} /> Front & Back Applied ({uploadedCount})
+              <div className="text-[#F7EEDB] text-xs font-medium tracking-tight bg-white/10 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/15">
+                {(artworks.center || artworks.left_chest) && artworks.back ? (
+                  <span className="text-emerald-300 font-bold flex items-center gap-1.5">
+                    <Check size={13} /> Front & Back Applied ({uploadedCount})
                   </span>
-                ) : Boolean(artworks.center || artworks.left_chest) ? (
-                  <span>Front Added ({uploadedCount}) · Back Empty</span>
-                ) : Boolean(artworks.back) ? (
-                  <span>Back Added ({uploadedCount}) · Front Empty</span>
+                ) : artworks.center || artworks.left_chest ? (
+                  <span>Front Added ({uploadedCount}) · Back Optional</span>
+                ) : artworks.back ? (
+                  <span>Back Added ({uploadedCount}) · Front Optional</span>
                 ) : (
-                  <span>Ready for Design</span>
+                  <span>{activeColor.name} · Ready for Artwork</span>
                 )}
               </div>
             </div>
           </div>
 
-          {/* ═══════════════════════════════════════════════════════════════════
-              RIGHT PANEL: BAUHAUS CONFIGURATION DECK (WARM CREAM)
-             ═══════════════════════════════════════════════════════════════════ */}
-          <div className="w-full lg:w-[48%] bg-[#F7EEDB] flex flex-col justify-between p-6 sm:p-10">
+          {/* ═══════════════════════════════════════════════════════════════
+              RIGHT PANEL: STORYBOOK CONFIGURATION DECK
+             ═══════════════════════════════════════════════════════════════ */}
+          <div className="w-full lg:w-[48%] bg-[#FAF6EE] flex flex-col justify-between p-6 sm:p-10">
             <div>
-              {/* Header: BUILD YOURS. */}
+              {/* Header */}
               <div className="mb-6">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#171717] uppercase flex items-baseline">
-                  BUILD YOURS
-                  <span className="text-[#E6321C] text-4xl sm:text-5xl md:text-6xl leading-none">.</span>
+                <h1 className="font-script font-normal text-3xl sm:text-4xl md:text-5xl text-[#0F3540] flex items-baseline">
+                  Build Yours
+                  <span className="text-[#E6321C] font-sans font-extrabold text-4xl sm:text-5xl leading-none">.</span>
                 </h1>
-                <p className="text-xs sm:text-sm font-semibold tracking-wide text-[#171717]/70 uppercase mt-1">
-                  Bespoke DTF & Screen Printing · 100% Combed Heavy Cotton
+                <p className="text-xs sm:text-sm font-medium text-[#6F6A63] mt-1">
+                  {currentGarment.description || 'Bespoke DTF & Screen Printing · 100% Combed Heavy Cotton'}
                 </p>
               </div>
 
-              {/* ─────────────────────────────────────────────────────────────
-                  STEP 01: PICK A FIT
-                 ───────────────────────────────────────────────────────────── */}
-              <div className="pt-5 border-t-[2px] border-[#171717]">
+              {/* STEP 01: PICK A FIT */}
+              <div className="pt-5 border-t border-[#DDD3C5]">
                 <div className="flex items-center gap-3 mb-3.5">
-                  <span className="w-7 h-7 rounded-full bg-[#171717] text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                  <span className="w-7 h-7 rounded-full bg-[#0F3540] text-white font-bold text-xs flex items-center justify-center shrink-0">
                     01
                   </span>
-                  <span className="text-xs uppercase font-mono font-bold tracking-widest text-[#171717]">
-                    PICK A FIT
-                  </span>
+                  <span className="text-xs uppercase font-bold tracking-widest text-[#0F3540]">PICK A FIT</span>
                 </div>
 
-                <div className={`grid gap-2.5 ${garments.length === 1 ? 'grid-cols-1' : garments.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
+                <div
+                  className={`grid gap-2.5 ${
+                    garments.length === 1 ? 'grid-cols-1' : garments.length === 2 ? 'grid-cols-2' : 'grid-cols-3'
+                  }`}
+                >
                   {garments.map((g) => {
                     const isSelected = currentGarment.id === g.id;
                     return (
                       <button
                         key={g.id}
                         type="button"
-                        onClick={() => setSelectedFit(g.id)}
-                        className={`py-3 px-2 border-2 border-[#171717] text-center transition-all ${
+                        onClick={() => {
+                          triggerHaptic('selection');
+                          setSelectedFit(g.id);
+                        }}
+                        className={`py-3 px-2.5 rounded-2xl border text-center transition-all ${
                           isSelected
-                            ? 'bg-[#171717] text-white shadow-[3px_3px_0px_#171717]'
-                            : 'bg-white text-[#171717] hover:bg-black/5 hover:translate-y-[-1px]'
+                            ? 'bg-[#0F3540] text-white border-[#0F3540] shadow-sm'
+                            : 'bg-white text-[#171717] border-[#DDD3C5] hover:border-[#0F3540]'
                         }`}
                       >
-                        <div className="font-extrabold text-xs sm:text-sm tracking-wider uppercase truncate">
+                        <div className="font-bold text-xs sm:text-sm tracking-wide uppercase truncate">
                           {g.shortName || g.name}
                         </div>
                         <div
-                          className={`text-[11px] font-mono mt-0.5 flex items-center justify-center gap-1.5 ${
-                            isSelected ? 'text-[#E6321C] font-bold' : 'text-[#171717]/70'
+                          className={`text-[11px] font-semibold mt-0.5 flex items-center justify-center gap-1.5 ${
+                            isSelected ? 'text-[#F7EEDB]' : 'text-[#6F6A63]'
                           }`}
                         >
                           <span>₹{g.price}</span>
                           {g.compareAtPrice && g.compareAtPrice > g.price && (
-                            <span className={`line-through text-[10px] ${isSelected ? 'text-white/60' : 'text-[#171717]/60'}`}>
+                            <span
+                              className={`line-through text-[10px] ${
+                                isSelected ? 'text-white/55' : 'text-[#9B9489]'
+                              }`}
+                            >
                               ₹{g.compareAtPrice}
                             </span>
                           )}
@@ -603,39 +706,34 @@ export function CustomizerPage() {
                 </div>
               </div>
 
-              {/* ─────────────────────────────────────────────────────────────
-                  STEP 02: COLOUR & SIZE
-                 ───────────────────────────────────────────────────────────── */}
-              <div className="pt-6 mt-6 border-t-[2px] border-[#171717]">
-                <div className="flex items-center justify-between mb-3.5">
+              {/* STEP 02: COLOUR & SIZE */}
+              <div className="pt-6 mt-6 border-t border-[#DDD3C5]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                   <div className="flex items-center gap-3">
-                    <span className="w-7 h-7 rounded-full bg-[#171717] text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                    <span className="w-7 h-7 rounded-full bg-[#0F3540] text-white font-bold text-xs flex items-center justify-center shrink-0">
                       02
                     </span>
-                    <span className="text-xs uppercase font-mono font-bold tracking-widest text-[#171717]">
-                      COLOUR & SIZE
-                    </span>
+                    <span className="text-xs uppercase font-bold tracking-widest text-[#0F3540]">COLOUR & SIZE</span>
                   </div>
-                  
-                  {/* Size Guide & Fit Advisor Triggers */}
+
                   <div className="flex items-center gap-2.5">
                     <button
                       type="button"
                       onClick={() => setShowAdvisorModal(true)}
                       className="flex items-center gap-1 text-xs font-bold text-[#E6321C] hover:underline transition-colors"
-                      title="Interactive fit advisor for 240 GSM garments based on height & weight"
+                      title="Interactive fit advisor based on height & weight"
                     >
                       <Sparkles size={13} />
-                      <span>FIND YOUR FIT</span>
+                      <span>Find Your Fit</span>
                     </button>
-                    <span className="text-[#171717]/30 text-xs">|</span>
+                    <span className="text-[#DDD3C5] text-xs">|</span>
                     <button
                       type="button"
                       onClick={() => setShowSizeModal(true)}
-                      className="flex items-center gap-1.5 text-xs font-bold text-[#171717] hover:text-[#E6321C] underline underline-offset-2 transition-colors"
+                      className="flex items-center gap-1.5 text-xs font-bold text-[#0F3540] hover:text-[#E6321C] underline underline-offset-2 transition-colors"
                     >
                       <Ruler size={14} />
-                      <span>SIZE CHART</span>
+                      <span>Size Chart</span>
                     </button>
                   </div>
                 </div>
@@ -648,12 +746,13 @@ export function CustomizerPage() {
                       <button
                         key={color.id}
                         type="button"
-                        onClick={() => setSelectedColorId(color.id)}
+                        onClick={() => {
+                          triggerHaptic('selection');
+                          setSelectedColorId(color.id);
+                        }}
                         title={color.name}
-                        className={`relative w-9 h-9 rounded-full border border-black/30 transition-transform ${
-                          isSelected
-                            ? 'scale-110 ring-[3px] ring-offset-2 ring-[#E6321C] shadow-[0_2px_8px_rgba(0,0,0,0.2)]'
-                            : 'hover:scale-105'
+                        className={`relative w-9 h-9 rounded-full border border-[#DDD3C5] transition-transform ${
+                          isSelected ? 'scale-110 ring-2 ring-offset-2 ring-[#0F3540] shadow-sm' : 'hover:scale-105'
                         }`}
                         style={{ backgroundColor: color.hex }}
                       >
@@ -662,30 +761,33 @@ export function CustomizerPage() {
                             className="absolute inset-0 flex items-center justify-center text-xs font-bold"
                             style={{ color: color.textContrast }}
                           >
-                            ✓
+                            <Check size={14} />
                           </span>
                         )}
                       </button>
                     );
                   })}
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#171717]/80 ml-1">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#6F6A63] ml-1">
                     {activeColor.name}
                   </span>
                 </div>
 
-                {/* Size Boxes */}
+                {/* Size Pills */}
                 <div className="flex flex-wrap items-center gap-2">
-                  {(currentGarment.activeSizes?.length ? currentGarment.activeSizes : currentGarment.sizes).map((sz) => {
+                  {garmentSizes.map((sz) => {
                     const isSelected = selectedSize === sz;
                     return (
                       <button
                         key={sz}
                         type="button"
-                        onClick={() => setSelectedSize(sz)}
-                        className={`w-11 h-11 border-2 border-[#171717] font-bold text-xs sm:text-sm uppercase flex items-center justify-center transition-all ${
+                        onClick={() => {
+                          triggerHaptic('selection');
+                          setSelectedSize(sz);
+                        }}
+                        className={`min-w-11 px-3 h-11 rounded-xl border font-bold text-xs sm:text-sm uppercase flex items-center justify-center transition-all ${
                           isSelected
-                            ? 'bg-[#171717] text-white shadow-[2px_2px_0px_#171717]'
-                            : 'bg-white text-[#171717] hover:bg-black/5 hover:translate-y-[-1px]'
+                            ? 'bg-[#0F3540] text-white border-[#0F3540] shadow-xs'
+                            : 'bg-white text-[#171717] border-[#DDD3C5] hover:border-[#0F3540]'
                         }`}
                       >
                         {sz}
@@ -695,25 +797,22 @@ export function CustomizerPage() {
                 </div>
               </div>
 
-              {/* ─────────────────────────────────────────────────────────────
-                  STEP 03: ADD YOUR ARTWORK (FRONT & BACK DUAL UPLOAD)
-                 ───────────────────────────────────────────────────────────── */}
-              <div className="pt-6 mt-6 border-t-[2px] border-[#171717]">
+              {/* STEP 03: ADD YOUR ARTWORK */}
+              <div className="pt-6 mt-6 border-t border-[#DDD3C5]">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
-                    <span className="w-7 h-7 rounded-full bg-[#171717] text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                    <span className="w-7 h-7 rounded-full bg-[#0F3540] text-white font-bold text-xs flex items-center justify-center shrink-0">
                       03
                     </span>
-                    <span className="text-xs uppercase font-mono font-bold tracking-widest text-[#171717]">
+                    <span className="text-xs uppercase font-bold tracking-widest text-[#0F3540]">
                       ADD YOUR ARTWORK
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono font-bold bg-[#E6321C]/15 text-[#E6321C] px-2 py-0.5 border border-[#E6321C]/30">
-                    PNG ONLY · 300 DPI
+                  <span className="text-[11px] font-bold bg-[#FEF2F2] text-[#E6321C] px-2.5 py-0.5 rounded-full border border-[#E6321C]/20">
+                    PNG · 300 DPI
                   </span>
                 </div>
 
-                {/* Hidden File Inputs for Front and Back */}
                 <input
                   type="file"
                   ref={frontFileInputRef}
@@ -730,398 +829,368 @@ export function CustomizerPage() {
                 />
 
                 <div className="space-y-4">
-                  {/* ───────────────────────────────────────────────────────────
-                      SIDE A: FRONT SIDE ARTWORK CARD
-                     ─────────────────────────────────────────────────────────── */}
-                  <div
-                    ref={frontCardRef}
-                    className="bg-white border-2 border-[#171717] p-4 shadow-[3px_3px_0px_#171717]"
-                  >
-                    <div className="flex items-center justify-between pb-3 mb-3 border-b border-black/10">
-                      <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#E6321C]" />
-                        <span className="text-xs font-black uppercase tracking-wider text-[#171717]">
-                          FRONT SIDE
-                        </span>
-                      </div>
-                      {/* Placement Toggle: Center vs Left Chest */}
-                      <div className="flex items-center border border-[#171717] bg-[#F7EEDB] p-0.5">
-                        <button
-                          type="button"
-                          onClick={() => handleSelectFrontPlacement('center')}
-                          className={`px-2.5 py-1 text-[11px] font-bold uppercase transition-all ${
-                            frontPlacement === 'center'
-                              ? 'bg-[#171717] text-white shadow-[1px_1px_0px_#171717]'
-                              : 'text-[#171717] hover:bg-black/5'
-                          }`}
-                        >
-                          CENTER
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleSelectFrontPlacement('left_chest')}
-                          className={`px-2.5 py-1 text-[11px] font-bold uppercase transition-all ${
-                            frontPlacement === 'left_chest'
-                              ? 'bg-[#171717] text-white shadow-[1px_1px_0px_#171717]'
-                              : 'text-[#171717] hover:bg-black/5'
-                          }`}
-                        >
-                          LEFT CHEST
-                        </button>
-                      </div>
-                    </div>
+                  <ArtworkUploadCard
+                    side="front"
+                    cardRef={frontCardRef}
+                    fileInputRef={frontFileInputRef}
+                    placement={frontPlacement}
+                    frontPlacement={frontPlacement}
+                    onSelectFrontPlacement={handleSelectFrontPlacement}
+                    artwork={artworks[frontPlacement]}
+                    onUpload={(files) => handleSideFileUpload('front', files)}
+                    onRemove={() => removeArtwork(frontPlacement)}
+                    onUpdateField={(patch) => updateArtworkField(frontPlacement, patch)}
+                    onFocusSide={() => {
+                      triggerHaptic('selection');
+                      setCurrentView('FRONT');
+                    }}
+                  />
 
-                    {artworks[frontPlacement] ? (
-                      <div>
-                        <div className="flex items-center justify-between mb-3">
-                          <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 border border-black/20 bg-black/5 flex items-center justify-center p-1 overflow-hidden shrink-0">
-                              <img
-                                src={artworks[frontPlacement]!.previewUrl}
-                                alt="Uploaded front artwork"
-                                className="max-w-full max-h-full object-contain"
-                              />
-                            </div>
-                            <div>
-                              <p className="text-xs font-bold text-[#171717] truncate max-w-[170px] sm:max-w-[220px]">
-                                {artworks[frontPlacement]!.name}
-                              </p>
-                              <p className="text-[11px] font-mono text-[#171717]/60">
-                                {artworks[frontPlacement]!.sizeKb} KB · {frontPlacement === 'center' ? 'Center Print' : 'Chest Pocket'}
-                              </p>
-                            </div>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => removeArtwork(frontPlacement)}
-                            className="p-1.5 text-[#171717]/60 hover:text-[#E6321C] transition-colors"
-                            title="Remove front artwork"
-                          >
-                            <X size={16} />
-                          </button>
-                        </div>
-
-                        {/* Front Scale Slider */}
-                        <div className="flex items-center justify-between gap-3 text-xs font-bold bg-[#F7EEDB]/60 p-2 border border-black/10">
-                          <span className="text-[#171717]/70 text-[11px] uppercase tracking-wider">
-                            SCALE:
-                          </span>
-                          <div className="flex items-center gap-2 flex-1 max-w-[200px]">
-                            <input
-                              type="range"
-                              min="0.6"
-                              max="1.4"
-                              step="0.05"
-                              value={artworks[frontPlacement]!.scale}
-                              onChange={(e) =>
-                                updateArtworkScale(frontPlacement, parseFloat(e.target.value))
-                              }
-                              className="w-full accent-[#171717] cursor-pointer"
-                            />
-                            <span className="text-[11px] font-mono w-9 text-right font-bold">
-                              {Math.round(artworks[frontPlacement]!.scale * 100)}%
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="mt-2.5 flex items-center justify-between">
-                          <button
-                            type="button"
-                            onClick={() => frontFileInputRef.current?.click()}
-                            className="text-[11px] font-bold text-[#171717] hover:text-[#E6321C] underline underline-offset-2"
-                          >
-                            Replace Front Artwork
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              triggerHaptic('selection');
-                              setCurrentView('FRONT');
-                            }}
-                            className="text-[11px] font-bold text-emerald-700 flex items-center gap-1 hover:underline"
-                          >
-                            <Eye size={12} /> View Front
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <div
-                        onClick={() => {
-                          triggerHaptic('selection');
-                          setCurrentView('FRONT');
-                          frontFileInputRef.current?.click();
-                        }}
-                        onDragOver={(e) => e.preventDefault()}
-                        onDrop={(e) => {
-                          e.preventDefault();
-                          handleSideFileUpload('front', e.dataTransfer.files);
-                        }}
-                        className="border-2 border-dashed border-[#171717] bg-[#F7EEDB]/30 hover:bg-[#F7EEDB]/80 p-5 text-center cursor-pointer transition-all hover:shadow-[2px_2px_0px_#171717] group"
-                      >
-                        <Upload
-                          size={22}
-                          className="mx-auto text-[#171717] group-hover:scale-110 group-hover:text-[#E6321C] transition-all mb-1.5"
-                        />
-                        <p className="text-xs font-bold text-[#171717] uppercase tracking-wider">
-                          UPLOAD FRONT {frontPlacement === 'center' ? 'CENTER' : 'LEFT CHEST'} ARTWORK
-                        </p>
-                        <p className="text-[11px] font-mono text-[#171717]/60 mt-0.5">
-                          Click or drag & drop transparent PNG (Max 20MB)
-                        </p>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* ───────────────────────────────────────────────────────────
-                      SIDE B: BACK SIDE ARTWORK CARD (OPTIONAL / ASK TO UPLOAD)
-                     ─────────────────────────────────────────────────────────── */}
-                  <div
-                    ref={backCardRef}
-                    className="bg-white border-2 border-[#171717] p-4 shadow-[3px_3px_0px_#171717]"
-                  >
-                    <div className="flex items-center justify-between pb-3 mb-3 border-b border-black/10">
-                      <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#171717]" />
-                        <span className="text-xs font-black uppercase tracking-wider text-[#171717]">
-                          BACK SIDE
-                        </span>
-                      </div>
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 border border-[#171717]/20 bg-[#F7EEDB] text-[#171717]/80">
-                        {artworks.back ? '✓ PRINT APPLIED' : 'OPTIONAL BACK PRINT'}
-                      </span>
-                    </div>
-
-                    {artworks.back ? (
-                      <div>
-                        <div className="flex items-center justify-between mb-3">
-                          <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 border border-black/20 bg-black/5 flex items-center justify-center p-1 overflow-hidden shrink-0">
-                              <img
-                                src={artworks.back.previewUrl}
-                                alt="Uploaded back artwork"
-                                className="max-w-full max-h-full object-contain"
-                              />
-                            </div>
-                            <div>
-                              <p className="text-xs font-bold text-[#171717] truncate max-w-[170px] sm:max-w-[220px]">
-                                {artworks.back.name}
-                              </p>
-                              <p className="text-[11px] font-mono text-[#171717]/60">
-                                {artworks.back.sizeKb} KB · Back Center Print
-                              </p>
-                            </div>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => removeArtwork('back')}
-                            className="p-1.5 text-[#171717]/60 hover:text-[#E6321C] transition-colors"
-                            title="Remove back artwork"
-                          >
-                            <X size={16} />
-                          </button>
-                        </div>
-
-                        {/* Back Scale Slider */}
-                        <div className="flex items-center justify-between gap-3 text-xs font-bold bg-[#F7EEDB]/60 p-2 border border-black/10">
-                          <span className="text-[#171717]/70 text-[11px] uppercase tracking-wider">
-                            SCALE:
-                          </span>
-                          <div className="flex items-center gap-2 flex-1 max-w-[200px]">
-                            <input
-                              type="range"
-                              min="0.6"
-                              max="1.4"
-                              step="0.05"
-                              value={artworks.back.scale}
-                              onChange={(e) =>
-                                updateArtworkScale('back', parseFloat(e.target.value))
-                              }
-                              className="w-full accent-[#171717] cursor-pointer"
-                            />
-                            <span className="text-[11px] font-mono w-9 text-right font-bold">
-                              {Math.round(artworks.back.scale * 100)}%
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="mt-2.5 flex items-center justify-between">
-                          <button
-                            type="button"
-                            onClick={() => backFileInputRef.current?.click()}
-                            className="text-[11px] font-bold text-[#171717] hover:text-[#E6321C] underline underline-offset-2"
-                          >
-                            Replace Back Artwork
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              triggerHaptic('selection');
-                              setCurrentView('BACK');
-                            }}
-                            className="text-[11px] font-bold text-emerald-700 flex items-center gap-1 hover:underline"
-                          >
-                            <Eye size={12} /> View Back
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <div>
-                        <div
-                          onClick={() => {
-                            triggerHaptic('selection');
-                            setCurrentView('BACK');
-                            backFileInputRef.current?.click();
-                          }}
-                          onDragOver={(e) => e.preventDefault()}
-                          onDrop={(e) => {
-                            e.preventDefault();
-                            handleSideFileUpload('back', e.dataTransfer.files);
-                          }}
-                          className="border-2 border-dashed border-[#171717] bg-[#F7EEDB]/30 hover:bg-[#F7EEDB]/80 p-5 text-center cursor-pointer transition-all hover:shadow-[2px_2px_0px_#171717] group"
-                        >
-                          <Upload
-                            size={22}
-                            className="mx-auto text-[#171717] group-hover:scale-110 group-hover:text-[#E6321C] transition-all mb-1.5"
-                          />
-                          <p className="text-xs font-bold text-[#171717] uppercase tracking-wider">
-                            UPLOAD BACK SIDE ARTWORK
-                          </p>
-                          <p className="text-[11px] font-mono text-[#171717]/60 mt-0.5">
-                            Want a design on the back too? Click or drag transparent PNG (Max 20MB)
-                          </p>
-                        </div>
-                      </div>
-                    )}
-                  </div>
+                  <ArtworkUploadCard
+                    side="back"
+                    cardRef={backCardRef}
+                    fileInputRef={backFileInputRef}
+                    placement="back"
+                    artwork={artworks.back}
+                    onUpload={(files) => handleSideFileUpload('back', files)}
+                    onRemove={() => removeArtwork('back')}
+                    onUpdateField={(patch) => updateArtworkField('back', patch)}
+                    onFocusSide={() => {
+                      triggerHaptic('selection');
+                      setCurrentView('BACK');
+                    }}
+                  />
                 </div>
               </div>
             </div>
 
-            {/* ─────────────────────────────────────────────────────────────
-                STICKY BAUHAUS ACTION BAR (PRICE + WHATSAPP QUOTATION)
-               ───────────────────────────────────────────────────────────── */}
-            <div className="mt-8 bg-[#171717] text-white p-4 sm:p-5 border-2 border-[#171717] shadow-[4px_4px_0px_#171717] flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div>
+            {/* STICKY ACTION BAR (PRICE + DIRECT QUOTE + WHATSAPP) */}
+            <div className="mt-8 bg-[#0F3540] text-white p-5 sm:p-6 rounded-2xl flex flex-col gap-4 shadow-md">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="flex items-baseline flex-wrap gap-2.5">
-                  <span className="text-3xl sm:text-4xl font-black tracking-tight text-white font-mono">
+                  <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
                     ₹{currentGarment.price}
                   </span>
                   {currentGarment.compareAtPrice && currentGarment.compareAtPrice > currentGarment.price && (
                     <>
-                      <span className="text-sm font-mono text-white/60 line-through">
-                        ₹{currentGarment.compareAtPrice}
-                      </span>
-                      <span className="text-[11px] font-mono font-bold text-[#E6321C] bg-[#E6321C]/15 border border-[#E6321C]/30 px-2 py-0.5">
-                        {Math.round(((currentGarment.compareAtPrice - currentGarment.price) / currentGarment.compareAtPrice) * 100)}% OFF
+                      <span className="text-sm text-white/55 line-through">₹{currentGarment.compareAtPrice}</span>
+                      <span className="text-[11px] font-bold text-white bg-[#E6321C] rounded-full px-2.5 py-0.5 whitespace-nowrap">
+                        {Math.round(
+                          ((currentGarment.compareAtPrice - currentGarment.price) / currentGarment.compareAtPrice) *
+                            100,
+                        )}
+                        % OFF
                       </span>
                     </>
                   )}
                 </div>
-                <p className="text-[10px] font-mono text-white/70 uppercase tracking-widest mt-0.5">
-                  DIRECT FACTORY PRICE · INCL. ALL TAXES
+                <p className="text-[11px] font-semibold text-[#F7EEDB]/85 uppercase tracking-wider whitespace-nowrap">
+                  Direct Studio Price · Incl. All Taxes
                 </p>
               </div>
 
-              {/* WHATSAPP QUOTATION BUTTON */}
-              <button
-                type="button"
-                onClick={handleWhatsAppQuote}
-                className="w-full sm:w-auto bg-[#E6321C] hover:bg-[#ff3b20] text-white px-6 py-3.5 text-xs sm:text-sm font-extrabold uppercase tracking-widest flex items-center justify-center gap-2.5 transition-all active:scale-[0.98] shadow-[3px_3px_0px_rgba(255,255,255,0.2)]"
-              >
-                <MessageCircle size={18} className="fill-current" />
-                <span>GET WHATSAPP QUOTE →</span>
-              </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={openDirectQuoteModal}
+                  className="w-full bg-[#E6321C] hover:bg-[#c8220e] text-white px-5 py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wide inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all active:scale-[0.98] shadow-sm"
+                >
+                  <ClipboardCheck size={16} className="shrink-0" />
+                  <span>Submit Quote</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleWhatsAppQuote}
+                  className="w-full bg-[#FAF6EE] hover:bg-white text-[#0F3540] px-5 py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wide inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all active:scale-[0.98] shadow-sm"
+                  title="Send custom specifications directly on WhatsApp"
+                >
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                  <span>WhatsApp Quote</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ═════════════════════════════════════════════════════════════════════
-          SIZE SPECIFICATIONS CHART MODAL (BAUHAUS STYLE)
-         ═════════════════════════════════════════════════════════════════════ */}
+      {/* ═══════════════════════════════════════════════════════════════════
+          DIRECT QUOTE & DESIGN SAVE MODAL
+         ═══════════════════════════════════════════════════════════════════ */}
+      {showQuoteModal && (
+        <div className="fixed inset-0 z-50 bg-[#0B2831]/65 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#FAF6EE] border border-[#DDD3C5] rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-8 max-h-[92vh] overflow-y-auto relative">
+            <button
+              type="button"
+              onClick={() => setShowQuoteModal(false)}
+              className="absolute top-4 right-4 w-8 h-8 rounded-full border border-[#DDD3C5] bg-white hover:bg-[#E6321C] hover:text-white hover:border-[#E6321C] flex items-center justify-center transition-colors"
+              aria-label="Close quote modal"
+            >
+              <X size={16} />
+            </button>
+
+            {quoteResult ? (
+              <div className="text-center py-2">
+                <div className="w-14 h-14 rounded-full bg-[#0F3540] text-white flex items-center justify-center mx-auto mb-4 shadow-md">
+                  <Check size={28} />
+                </div>
+                <h3 className="font-script text-3xl text-[#0F3540] mb-1.5">Quote Request Saved!</h3>
+                <p className="text-xs sm:text-sm text-[#6F6A63] mb-5 leading-relaxed">
+                  Our custom printing studio received your specifications and will contact you shortly with a print proof and payment link.
+                </p>
+
+                <div className="bg-white border border-[#DDD3C5] rounded-2xl p-4 text-left text-xs space-y-1.5 mb-5">
+                  <div className="flex justify-between">
+                    <span className="text-[#6F6A63]">Reference ID</span>
+                    <span className="font-bold text-[#0F3540]">{quoteResult.id}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-[#6F6A63]">Garment</span>
+                    <span className="font-bold text-[#171717]">
+                      {currentGarment.name} ({activeColor.name}, {selectedSize})
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-[#6F6A63]">Quantity</span>
+                    <span className="font-bold text-[#171717]">{quoteResult.quantity} pcs</span>
+                  </div>
+                  <div className="flex justify-between pt-1.5 border-t border-[#DDD3C5]">
+                    <span className="text-[#6F6A63] font-semibold">Estimated Total</span>
+                    <span className="font-extrabold text-[#E6321C]">₹{quoteResult.estimatedTotal}</span>
+                  </div>
+                  {quoteResult.savedToAccount && (
+                    <p className="pt-1 text-[11px] font-semibold text-emerald-700">
+                      Design configuration saved to your Bingooo account.
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  <a
+                    href={buildWhatsAppUrl(quoteResult.quantity, quoteResult.id)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 bg-[#E6321C] hover:bg-[#c8220e] text-white py-3 px-4 rounded-xl text-xs font-bold tracking-wide inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors no-underline"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                    <span>Share PNG Files on WhatsApp</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setShowQuoteModal(false)}
+                    className="px-5 py-3 rounded-xl border border-[#DDD3C5] bg-white hover:border-[#0F3540] text-xs font-bold text-[#0F3540] whitespace-nowrap transition-colors"
+                  >
+                    Back to Studio
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmitDirectQuote} className="space-y-4">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#E6321C]">
+                    Direct Studio Inquiry
+                  </span>
+                  <h3 className="font-script text-3xl text-[#0F3540] leading-tight">
+                    Save & Request Quote
+                  </h3>
+                  <p className="text-xs text-[#6F6A63] mt-0.5">
+                    Works for single custom pieces or team/bulk orders.
+                  </p>
+                </div>
+
+                {/* Config Summary Pill Box */}
+                <div className="bg-white border border-[#DDD3C5] rounded-2xl p-3.5 text-xs space-y-1">
+                  <div className="flex items-center justify-between font-bold text-[#0F3540]">
+                    <span>
+                      {currentGarment.name} · {activeColor.name} · {selectedSize}
+                    </span>
+                    <span>₹{currentGarment.price}/pc</span>
+                  </div>
+                  <p className="text-[#6F6A63]">
+                    {configuredPlacements.length > 0
+                      ? `Artwork: ${configuredPlacements.join(' + ')}`
+                      : 'No PNG uploaded yet — our team can review blank garments or help with artwork.'}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-[#0F3540] mb-1">Full Name *</label>
+                    <input
+                      type="text"
+                      required
+                      value={quoteName}
+                      onChange={(e) => setQuoteName(e.target.value)}
+                      placeholder="Your name"
+                      className="w-full rounded-xl border border-[#DDD3C5] bg-white px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#0F3540]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-[#0F3540] mb-1">Email *</label>
+                    <input
+                      type="email"
+                      required
+                      value={quoteEmail}
+                      onChange={(e) => setQuoteEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full rounded-xl border border-[#DDD3C5] bg-white px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#0F3540]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-[#0F3540] mb-1">Phone / WhatsApp</label>
+                    <input
+                      type="tel"
+                      value={quotePhone}
+                      onChange={(e) => setQuotePhone(e.target.value)}
+                      placeholder="+91 98765 43210"
+                      className="w-full rounded-xl border border-[#DDD3C5] bg-white px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#0F3540]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-[#0F3540] mb-1">Target Date (Optional)</label>
+                    <input
+                      type="date"
+                      value={quoteTargetDate}
+                      onChange={(e) => setQuoteTargetDate(e.target.value)}
+                      className="w-full rounded-xl border border-[#DDD3C5] bg-white px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#0F3540]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="text-xs font-bold text-[#0F3540]">Quantity (pcs)</label>
+                    <div className="flex items-center gap-1.5">
+                      {[1, 10, 25, 50].map((preset) => (
+                        <button
+                          key={preset}
+                          type="button"
+                          onClick={() => setQuoteQty(preset)}
+                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition-colors ${
+                            quoteQty === preset
+                              ? 'bg-[#0F3540] text-white border-[#0F3540]'
+                              : 'bg-white text-[#6F6A63] border-[#DDD3C5] hover:border-[#0F3540]'
+                          }`}
+                        >
+                          {preset}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <input
+                    type="number"
+                    min={1}
+                    max={5000}
+                    value={quoteQty}
+                    onChange={(e) => setQuoteQty(Math.max(1, Number(e.target.value) || 1))}
+                    className="w-full rounded-xl border border-[#DDD3C5] bg-white px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#0F3540]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#0F3540] mb-1">Print & Sizing Notes</label>
+                  <textarea
+                    rows={3}
+                    value={quoteNotes}
+                    onChange={(e) => setQuoteNotes(e.target.value)}
+                    placeholder="Mixed sizes breakdown, neck label preferences, or artwork questions..."
+                    className="w-full rounded-xl border border-[#DDD3C5] bg-white px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#0F3540]"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between pt-2 border-t border-[#DDD3C5]">
+                  <div>
+                    <span className="text-[11px] uppercase tracking-wider text-[#6F6A63] block">Estimated Total</span>
+                    <span className="text-xl font-extrabold text-[#0F3540]">
+                      ₹{currentGarment.price * Math.max(1, quoteQty)}
+                    </span>
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={quoteSubmitting}
+                    className="bg-[#0F3540] hover:bg-[#0B2831] disabled:opacity-60 text-white px-6 py-3 rounded-full text-xs sm:text-sm font-bold tracking-wide inline-flex items-center gap-2 transition-colors shadow-sm"
+                  >
+                    {quoteSubmitting ? <Loader2 size={15} className="animate-spin" /> : <ArrowRight size={15} />}
+                    <span>{quoteSubmitting ? 'Submitting…' : 'Submit Request'}</span>
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          SIZE SPECIFICATIONS CHART MODAL
+         ═══════════════════════════════════════════════════════════════════ */}
       {showSizeModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#F7EEDB] border-[3px] border-[#171717] shadow-[8px_8px_0px_#171717] max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
-            {/* Modal Header */}
-            <div className="flex items-start justify-between pb-4 border-b-2 border-[#171717] mb-6">
+        <div className="fixed inset-0 z-50 bg-[#0B2831]/65 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#FAF6EE] border border-[#DDD3C5] rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-start justify-between pb-4 border-b border-[#DDD3C5] mb-6">
               <div>
-                <h3 className="text-2xl font-black uppercase text-[#171717]">
-                  {currentGarment.name}
-                </h3>
-                <p className="text-xs font-mono text-[#171717]/70 uppercase tracking-wider mt-0.5">
-                  OFFICIAL FACTORY SIZE CHART & TOLERANCE SPECS
+                <h3 className="font-script text-3xl text-[#0F3540]">{currentGarment.name}</h3>
+                <p className="text-xs text-[#6F6A63] uppercase tracking-wider mt-0.5">
+                  Official Factory Size Chart & Tolerance Specs
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowSizeModal(false)}
-                className="w-8 h-8 border-2 border-[#171717] bg-white hover:bg-[#E6321C] hover:text-white flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full border border-[#DDD3C5] bg-white hover:bg-[#E6321C] hover:text-white hover:border-[#E6321C] flex items-center justify-center transition-colors"
               >
                 <X size={18} />
               </button>
             </div>
 
-            {/* Unit Toggle: INCHES vs CM */}
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-mono font-bold uppercase text-[#171717]">
-                MEASUREMENT UNIT:
-              </span>
-              <div className="flex items-center border-2 border-[#171717] bg-white">
+              <span className="text-xs font-bold uppercase text-[#0F3540]">Measurement Unit:</span>
+              <div className="flex items-center border border-[#DDD3C5] rounded-full bg-white p-1">
                 <button
                   type="button"
                   onClick={() => setSizeUnit('in')}
-                  className={`px-3 py-1 text-xs font-bold uppercase ${
-                    sizeUnit === 'in' ? 'bg-[#171717] text-white' : 'text-[#171717]'
+                  className={`px-3.5 py-1 rounded-full text-xs font-bold uppercase transition-colors ${
+                    sizeUnit === 'in' ? 'bg-[#0F3540] text-white' : 'text-[#6F6A63]'
                   }`}
                 >
-                  INCHES (IN)
+                  Inches (IN)
                 </button>
                 <button
                   type="button"
                   onClick={() => setSizeUnit('cm')}
-                  className={`px-3 py-1 text-xs font-bold uppercase ${
-                    sizeUnit === 'cm' ? 'bg-[#171717] text-white' : 'text-[#171717]'
+                  className={`px-3.5 py-1 rounded-full text-xs font-bold uppercase transition-colors ${
+                    sizeUnit === 'cm' ? 'bg-[#0F3540] text-white' : 'text-[#6F6A63]'
                   }`}
                 >
-                  CENTIMETERS (CM)
+                  Centimeters (CM)
                 </button>
               </div>
             </div>
 
-            {/* Measurement Table */}
-            <div className="overflow-x-auto border-2 border-[#171717] bg-white mb-6">
+            <div className="overflow-x-auto border border-[#DDD3C5] rounded-2xl bg-white mb-6">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#171717] text-white font-mono uppercase">
-                    <th className="p-3 border-r border-white/20">SIZE</th>
+                  <tr className="bg-[#0F3540] text-white uppercase">
+                    <th className="p-3 border-r border-white/15">SIZE</th>
                     {chartColumns.map((col) => (
-                      <th key={col.key} className="p-3 border-r border-white/20 last:border-r-0">{col.label}</th>
+                      <th key={col.key} className="p-3 border-r border-white/15 last:border-r-0">
+                        {col.label}
+                      </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-black/10 font-medium">
-                  {chartRows.length === 0 && (
-                    <tr>
-                      <td colSpan={chartColumns.length + 1} className="p-4 text-center text-[#171717]/60">
-                        Measurements coming soon. Message us on WhatsApp for exact sizing.
-                      </td>
-                    </tr>
-                  )}
+                <tbody className="divide-y divide-[#DDD3C5] font-medium">
                   {chartRows.map((row) => {
                     const isSelected = selectedSize === row.size;
                     return (
-                      <tr
-                        key={row.size}
-                        className={`transition-colors ${
-                          isSelected ? 'bg-[#E6321C]/15 font-bold' : 'hover:bg-black/5'
-                        }`}
-                      >
-                        <td className="p-3 border-r border-black/10 font-mono font-bold text-[#171717] flex items-center gap-1.5">
+                      <tr key={row.size} className={`transition-colors ${isSelected ? 'bg-[#F7EEDB] font-bold' : 'hover:bg-[#FAF6EE]'}`}>
+                        <td className="p-3 border-r border-[#DDD3C5] font-bold text-[#0F3540] flex items-center gap-1.5">
                           {isSelected && <span className="w-2 h-2 rounded-full bg-[#E6321C]" />}
                           {row.size}
                         </td>
                         {chartColumns.map((col) => (
-                          <td key={col.key} className="p-3 border-r border-black/10 last:border-r-0 font-mono">
+                          <td key={col.key} className="p-3 border-r border-[#DDD3C5] last:border-r-0">
                             {(row as unknown as Record<string, string | undefined>)[col.key] || '—'}
                           </td>
                         ))}
@@ -1132,85 +1201,62 @@ export function CustomizerPage() {
               </table>
             </div>
 
-            {/* Note */}
-            <div className="bg-white p-4 border-2 border-[#171717] text-xs space-y-1">
-              <p className="font-bold uppercase text-[#171717]">FITTING ADVICE:</p>
-              <p className="text-[#171717]/70">
-                • Drop-Shoulder Oversized tees have a relaxed streetwear drape with extended sleeve drops.
-              </p>
-              <p className="text-[#171717]/70">
-                • Hoodie measurements represent total chest circumference and back neck-to-hem height.
-              </p>
-              <p className="text-[#171717]/70">
-                • Standard ±0.5 inch tailoring tolerance applies across all batches.
-              </p>
+            <div className="bg-white p-4 border border-[#DDD3C5] rounded-2xl text-xs space-y-1 text-[#6F6A63]">
+              <p className="font-bold uppercase text-[#0F3540]">Fitting Advice:</p>
+              <p>• Drop-Shoulder Oversized tees have a relaxed streetwear drape with extended sleeve drops.</p>
+              <p>• Hoodie measurements represent total chest circumference and back neck-to-hem height.</p>
+              <p>• Standard ±0.5 inch tailoring tolerance applies across all batches.</p>
             </div>
 
             <div className="mt-6 flex justify-end">
               <button
                 type="button"
                 onClick={() => setShowSizeModal(false)}
-                className="bg-[#171717] text-white px-6 py-2.5 text-xs font-bold uppercase tracking-wider border-2 border-[#171717]"
+                className="bg-[#0F3540] hover:bg-[#0B2831] text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors"
               >
-                CLOSE
+                Close
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* ═════════════════════════════════════════════════════════════════════
+      {/* ═══════════════════════════════════════════════════════════════════
           FIND YOUR FIT ADVISOR MODAL
-         ═════════════════════════════════════════════════════════════════════ */}
+         ═══════════════════════════════════════════════════════════════════ */}
       <SizeAdvisorModal
         isOpen={showAdvisorModal}
         onClose={() => setShowAdvisorModal(false)}
         onSelectSize={(sz) => setSelectedSize(sz)}
         initialSize={selectedSize}
-        garmentType={currentGarment?.style === 'hoodie' ? 'hoodie' : 'oversized'}
+        garmentType={currentGarment.style === 'hoodie' ? 'hoodie' : 'oversized'}
       />
 
-      {/* ═════════════════════════════════════════════════════════════════════
-          FRONT / BACK CONFIRMATION PROMPT MODAL
-         ═════════════════════════════════════════════════════════════════════ */}
+      {/* ═══════════════════════════════════════════════════════════════════
+          WHATSAPP ARTWORK CHECKPOINT MODAL
+         ═══════════════════════════════════════════════════════════════════ */}
       {showPromptModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#F7EEDB] border-[3px] border-[#171717] shadow-[8px_8px_0px_#171717] max-w-md w-full p-6 sm:p-7 relative animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 bg-[#0B2831]/65 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#FAF6EE] border border-[#DDD3C5] rounded-3xl shadow-2xl max-w-md w-full p-6 sm:p-7 relative">
             <button
               type="button"
               onClick={() => setShowPromptModal(null)}
-              className="absolute top-4 right-4 w-7 h-7 border border-[#171717] bg-white hover:bg-[#E6321C] hover:text-white flex items-center justify-center transition-colors"
+              className="absolute top-4 right-4 w-7 h-7 rounded-full border border-[#DDD3C5] bg-white hover:bg-[#E6321C] hover:text-white hover:border-[#E6321C] flex items-center justify-center transition-colors"
             >
               <X size={16} />
             </button>
 
-            <div className="flex items-center gap-2 mb-3">
+            <div className="flex items-center gap-2 mb-2.5">
               <span className="w-2.5 h-2.5 rounded-full bg-[#E6321C]" />
-              <span className="text-[11px] font-mono uppercase font-bold tracking-widest text-[#171717]">
-                STUDIO CHECKPOINT
-              </span>
+              <span className="text-[11px] uppercase font-bold tracking-widest text-[#0F3540]">Studio Checkpoint</span>
             </div>
 
             {showPromptModal === 'ask_back' && (
               <>
-                <h3 className="text-xl sm:text-2xl font-black uppercase text-[#171717] mb-2 leading-tight">
-                  ADD A BACK SIDE DESIGN?
-                </h3>
-                <p className="text-xs sm:text-sm font-medium text-[#171717]/80 mb-5 leading-relaxed">
-                  You have configured artwork for the <strong className="text-[#171717]">front side only</strong>. Would you like to upload a design for the back as well before submitting your quote?
+                <h3 className="font-script text-3xl text-[#0F3540] mb-2 leading-tight">Add a Back Design?</h3>
+                <p className="text-xs sm:text-sm text-[#6F6A63] mb-5 leading-relaxed">
+                  You added artwork for the <strong className="text-[#171717]">front side only</strong>. Want to add a back design before opening WhatsApp?
                 </p>
-
-                <div className="bg-white border-2 border-[#171717] p-3 mb-5 text-xs font-mono flex items-center justify-between">
-                  <div>
-                    <span className="text-[#171717]/60">Front: </span>
-                    <span className="font-bold text-emerald-700">✓ Uploaded</span>
-                  </div>
-                  <div>
-                    <span className="text-[#171717]/60">Back: </span>
-                    <span className="font-bold text-[#E6321C]">Empty</span>
-                  </div>
-                </div>
-
                 <div className="flex flex-col gap-2.5">
                   <button
                     type="button"
@@ -1221,17 +1267,17 @@ export function CustomizerPage() {
                       backCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                       setTimeout(() => backFileInputRef.current?.click(), 300);
                     }}
-                    className="w-full bg-[#E6321C] hover:bg-[#ff3b20] text-white py-3.5 px-4 text-xs font-black uppercase tracking-wider border-2 border-[#171717] shadow-[2px_2px_0px_#171717] flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                    className="w-full bg-[#E6321C] hover:bg-[#c8220e] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                   >
                     <Plus size={16} />
-                    <span>+ YES, ADD BACK ARTWORK</span>
+                    <span>Yes, Add Back Artwork</span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => proceedToWhatsApp()}
-                    className="w-full bg-[#171717] hover:bg-black text-white py-3 px-4 text-xs font-bold uppercase tracking-wider border-2 border-[#171717] flex items-center justify-center gap-2 transition-all"
+                    onClick={proceedToWhatsApp}
+                    className="w-full bg-[#0F3540] hover:bg-[#0B2831] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                   >
-                    <span>CONTINUE WITH FRONT ONLY →</span>
+                    <span>Continue With Front Only →</span>
                   </button>
                 </div>
               </>
@@ -1239,24 +1285,10 @@ export function CustomizerPage() {
 
             {showPromptModal === 'ask_front' && (
               <>
-                <h3 className="text-xl sm:text-2xl font-black uppercase text-[#171717] mb-2 leading-tight">
-                  ADD A FRONT SIDE DESIGN?
-                </h3>
-                <p className="text-xs sm:text-sm font-medium text-[#171717]/80 mb-5 leading-relaxed">
-                  You have configured artwork for the <strong className="text-[#171717]">back side only</strong>. Would you like to upload a design for the front as well before submitting your quote?
+                <h3 className="font-script text-3xl text-[#0F3540] mb-2 leading-tight">Add a Front Design?</h3>
+                <p className="text-xs sm:text-sm text-[#6F6A63] mb-5 leading-relaxed">
+                  You added artwork for the <strong className="text-[#171717]">back side only</strong>. Want to add a front design before opening WhatsApp?
                 </p>
-
-                <div className="bg-white border-2 border-[#171717] p-3 mb-5 text-xs font-mono flex items-center justify-between">
-                  <div>
-                    <span className="text-[#171717]/60">Front: </span>
-                    <span className="font-bold text-[#E6321C]">Empty</span>
-                  </div>
-                  <div>
-                    <span className="text-[#171717]/60">Back: </span>
-                    <span className="font-bold text-emerald-700">✓ Uploaded</span>
-                  </div>
-                </div>
-
                 <div className="flex flex-col gap-2.5">
                   <button
                     type="button"
@@ -1267,17 +1299,17 @@ export function CustomizerPage() {
                       frontCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                       setTimeout(() => frontFileInputRef.current?.click(), 300);
                     }}
-                    className="w-full bg-[#E6321C] hover:bg-[#ff3b20] text-white py-3.5 px-4 text-xs font-black uppercase tracking-wider border-2 border-[#171717] shadow-[2px_2px_0px_#171717] flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                    className="w-full bg-[#E6321C] hover:bg-[#c8220e] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                   >
                     <Plus size={16} />
-                    <span>+ YES, ADD FRONT ARTWORK</span>
+                    <span>Yes, Add Front Artwork</span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => proceedToWhatsApp()}
-                    className="w-full bg-[#171717] hover:bg-black text-white py-3 px-4 text-xs font-bold uppercase tracking-wider border-2 border-[#171717] flex items-center justify-center gap-2 transition-all"
+                    onClick={proceedToWhatsApp}
+                    className="w-full bg-[#0F3540] hover:bg-[#0B2831] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                   >
-                    <span>CONTINUE WITH BACK ONLY →</span>
+                    <span>Continue With Back Only →</span>
                   </button>
                 </div>
               </>
@@ -1285,13 +1317,10 @@ export function CustomizerPage() {
 
             {showPromptModal === 'ask_empty' && (
               <>
-                <h3 className="text-xl sm:text-2xl font-black uppercase text-[#171717] mb-2 leading-tight">
-                  NO ARTWORK UPLOADED
-                </h3>
-                <p className="text-xs sm:text-sm font-medium text-[#171717]/80 mb-5 leading-relaxed">
-                  You haven't uploaded any artwork yet. You can upload front or back graphics now, or request a quote for blank heavy cotton garments.
+                <h3 className="font-script text-3xl text-[#0F3540] mb-2 leading-tight">No Artwork Uploaded</h3>
+                <p className="text-xs sm:text-sm text-[#6F6A63] mb-5 leading-relaxed">
+                  Upload your PNG artwork now, or request a WhatsApp quote for blank heavyweight garments.
                 </p>
-
                 <div className="flex flex-col gap-2.5">
                   <button
                     type="button"
@@ -1301,17 +1330,17 @@ export function CustomizerPage() {
                       frontCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                       setTimeout(() => frontFileInputRef.current?.click(), 300);
                     }}
-                    className="w-full bg-[#E6321C] hover:bg-[#ff3b20] text-white py-3.5 px-4 text-xs font-black uppercase tracking-wider border-2 border-[#171717] shadow-[2px_2px_0px_#171717] flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                    className="w-full bg-[#E6321C] hover:bg-[#c8220e] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                   >
                     <Upload size={16} />
-                    <span>UPLOAD ARTWORK (FRONT/BACK)</span>
+                    <span>Upload Artwork (PNG)</span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => proceedToWhatsApp()}
-                    className="w-full bg-[#171717] hover:bg-black text-white py-3 px-4 text-xs font-bold uppercase tracking-wider border-2 border-[#171717] flex items-center justify-center gap-2 transition-all"
+                    onClick={proceedToWhatsApp}
+                    className="w-full bg-[#0F3540] hover:bg-[#0B2831] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                   >
-                    <span>ORDER AS BLANK GARMENT →</span>
+                    <span>Request Blank Garment Quote →</span>
                   </button>
                 </div>
               </>
@@ -1320,42 +1349,228 @@ export function CustomizerPage() {
         </div>
       )}
 
-      {/* ═════════════════════════════════════════════════════════════════════
-          WHATSAPP QUOTE SUCCESS REMINDER MODAL
-         ═════════════════════════════════════════════════════════════════════ */}
+      {/* ═══════════════════════════════════════════════════════════════════
+          WHATSAPP QUOTE CONFIRMATION MODAL
+         ═══════════════════════════════════════════════════════════════════ */}
       {quoteSuccessModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#F7EEDB] border-[3px] border-[#171717] shadow-[8px_8px_0px_#171717] max-w-md w-full p-6 text-center">
-            <div className="w-14 h-14 rounded-full bg-[#E6321C] text-white flex items-center justify-center mx-auto mb-4 border-2 border-[#171717] shadow-[2px_2px_0px_#171717]">
-              <MessageCircle size={28} className="fill-current" />
+        <div className="fixed inset-0 z-50 bg-[#0B2831]/65 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#FAF6EE] border border-[#DDD3C5] rounded-3xl shadow-2xl max-w-md w-full p-6 text-center">
+            <div className="w-14 h-14 rounded-full bg-white border border-[#DDD3C5] flex items-center justify-center mx-auto mb-4 shadow-xs">
+              <WhatsAppIcon className="w-7 h-7" />
             </div>
 
-            <h3 className="text-2xl font-black uppercase text-[#171717] mb-2">
-              WHATSAPP OPENED!
-            </h3>
-
-            <p className="text-xs sm:text-sm font-medium text-[#171717]/80 mb-4 leading-relaxed">
-              We pre-filled your custom specs in WhatsApp. Please send your high-resolution PNG artwork files in the chat so our production team can review and begin printing your order.
+            <h3 className="font-script text-3xl text-[#0F3540] mb-2">WhatsApp Opened!</h3>
+            <p className="text-xs sm:text-sm text-[#6F6A63] mb-4 leading-relaxed">
+              Your custom specs are pre-filled in WhatsApp. Attach your PNG artwork files in the chat so our production team can confirm your print.
             </p>
 
-            <div className="bg-white border-2 border-[#171717] p-3 text-left mb-6 text-xs font-mono">
-              <p className="font-bold text-[#171717]">Quotation Summary:</p>
-              <p>• Garment: {currentGarment.name}</p>
-              <p>• Size: {selectedSize} · Color: {activeColor.name}</p>
-              <p>• Estimated Price: ₹{currentGarment.price}</p>
+            <div className="bg-white border border-[#DDD3C5] rounded-2xl p-3.5 text-left mb-6 text-xs space-y-1">
+              <p className="font-bold text-[#0F3540]">Quotation Summary</p>
+              <p className="text-[#171717]">• Garment: {currentGarment.name}</p>
+              <p className="text-[#171717]">• Size: {selectedSize} · Color: {activeColor.name}</p>
+              <p className="text-[#171717]">• Estimated Price: ₹{currentGarment.price}</p>
             </div>
 
             <button
               type="button"
               onClick={() => setQuoteSuccessModal(false)}
-              className="w-full bg-[#171717] text-white py-3 text-xs font-bold uppercase tracking-widest border-2 border-[#171717]"
+              className="w-full bg-[#0F3540] hover:bg-[#0B2831] text-white py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-colors"
             >
-              GOT IT, RETURN TO STUDIO
+              Return to Studio
             </button>
           </div>
         </div>
       )}
     </>
+  );
+}
+
+interface ArtworkUploadCardProps {
+  side: 'front' | 'back';
+  cardRef: RefObject<HTMLDivElement | null>;
+  fileInputRef: RefObject<HTMLInputElement | null>;
+  placement: DesignPlacement;
+  frontPlacement?: 'center' | 'left_chest';
+  onSelectFrontPlacement?: (p: 'center' | 'left_chest') => void;
+  artwork: UploadedArtwork | null;
+  onUpload: (files: FileList | null) => void;
+  onRemove: () => void;
+  onUpdateField: (patch: Partial<Pick<UploadedArtwork, 'scale' | 'offsetY'>>) => void;
+  onFocusSide: () => void;
+}
+
+function ArtworkUploadCard({
+  side,
+  cardRef,
+  fileInputRef,
+  placement,
+  frontPlacement,
+  onSelectFrontPlacement,
+  artwork,
+  onUpload,
+  onRemove,
+  onUpdateField,
+  onFocusSide,
+}: ArtworkUploadCardProps) {
+  const isFront = side === 'front';
+
+  return (
+    <div ref={cardRef} className="bg-white border border-[#DDD3C5] rounded-2xl p-4 shadow-2xs">
+      <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#DDD3C5]">
+        <div className="flex items-center gap-2">
+          <span className={`w-2.5 h-2.5 rounded-full ${isFront ? 'bg-[#E6321C]' : 'bg-[#0F3540]'}`} />
+          <span className="text-xs font-bold uppercase tracking-wider text-[#0F3540]">
+            {isFront ? 'Front Side' : 'Back Side'}
+          </span>
+        </div>
+
+        {isFront && onSelectFrontPlacement ? (
+          <div className="flex items-center border border-[#DDD3C5] rounded-full bg-[#FAF6EE] p-0.5">
+            <button
+              type="button"
+              onClick={() => onSelectFrontPlacement('center')}
+              className={`px-2.5 py-1 rounded-full text-[11px] font-bold uppercase transition-all ${
+                frontPlacement === 'center' ? 'bg-[#0F3540] text-white' : 'text-[#6F6A63] hover:text-[#0F3540]'
+              }`}
+            >
+              Center
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectFrontPlacement('left_chest')}
+              className={`px-2.5 py-1 rounded-full text-[11px] font-bold uppercase transition-all ${
+                frontPlacement === 'left_chest' ? 'bg-[#0F3540] text-white' : 'text-[#6F6A63] hover:text-[#0F3540]'
+              }`}
+            >
+              Left Chest
+            </button>
+          </div>
+        ) : (
+          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-[#DDD3C5] bg-[#FAF6EE] text-[#6F6A63]">
+            {artwork ? 'Print Applied' : 'Optional Back Print'}
+          </span>
+        )}
+      </div>
+
+      {artwork ? (
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-xl border border-[#DDD3C5] bg-[#FAF6EE] flex items-center justify-center p-1 overflow-hidden shrink-0">
+                <img src={artwork.previewUrl} alt={`Uploaded ${side} artwork`} className="max-w-full max-h-full object-contain" />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-[#171717] truncate max-w-[170px] sm:max-w-[220px]">{artwork.name}</p>
+                <p className="text-[11px] text-[#6F6A63]">
+                  {artwork.sizeKb} KB ·{' '}
+                  {placement === 'center' ? 'Center Print' : placement === 'left_chest' ? 'Chest Pocket' : 'Back Center Print'}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onRemove}
+              className="p-1.5 text-[#6F6A63] hover:text-[#E6321C] transition-colors"
+              title={`Remove ${side} artwork`}
+            >
+              <X size={16} />
+            </button>
+          </div>
+
+          <div className="space-y-2 bg-[#FAF6EE] rounded-xl p-3 border border-[#DDD3C5]">
+            <div className="flex items-center justify-between gap-3 text-xs font-bold">
+              <span className="text-[#6F6A63] text-[11px] uppercase tracking-wider">Size</span>
+              <div className="flex items-center gap-2 flex-1 max-w-[210px]">
+                <input
+                  type="range"
+                  min="0.6"
+                  max="1.4"
+                  step="0.05"
+                  value={artwork.scale}
+                  onChange={(e) => onUpdateField({ scale: parseFloat(e.target.value) })}
+                  className="w-full accent-[#0F3540] cursor-pointer"
+                />
+                <span className="text-[11px] w-10 text-right font-bold text-[#0F3540]">
+                  {Math.round(artwork.scale * 100)}%
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 text-xs font-bold">
+              <span className="text-[#6F6A63] text-[11px] uppercase tracking-wider">Position</span>
+              <div className="flex items-center gap-2 flex-1 max-w-[210px]">
+                <input
+                  type="range"
+                  min="-30"
+                  max="30"
+                  step="2"
+                  value={artwork.offsetY}
+                  onChange={(e) => onUpdateField({ offsetY: parseInt(e.target.value, 10) })}
+                  className="w-full accent-[#0F3540] cursor-pointer"
+                />
+                <span className="text-[11px] w-10 text-right font-bold text-[#0F3540]">
+                  {artwork.offsetY > 0 ? `+${artwork.offsetY}` : artwork.offsetY}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[11px] font-bold">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="text-[#0F3540] hover:text-[#E6321C] underline underline-offset-2"
+              >
+                Replace PNG
+              </button>
+              {(artwork.scale !== 1 || artwork.offsetY !== 0) && (
+                <button
+                  type="button"
+                  onClick={() => onUpdateField({ scale: 1, offsetY: 0 })}
+                  className="text-[#6F6A63] hover:text-[#0F3540] inline-flex items-center gap-1"
+                >
+                  <RotateCcw size={11} /> Reset
+                </button>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={onFocusSide}
+              className="text-[#0F3540] flex items-center gap-1 hover:text-[#E6321C]"
+            >
+              <Eye size={12} /> View {isFront ? 'Front' : 'Back'}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div
+          onClick={() => {
+            onFocusSide();
+            fileInputRef.current?.click();
+          }}
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => {
+            e.preventDefault();
+            onUpload(e.dataTransfer.files);
+          }}
+          className="border-2 border-dashed border-[#DDD3C5] hover:border-[#0F3540] rounded-xl bg-[#FAF6EE] hover:bg-[#F7EEDB]/60 p-5 text-center cursor-pointer transition-all group"
+        >
+          <Upload
+            size={22}
+            className="mx-auto text-[#0F3540] group-hover:scale-110 group-hover:text-[#E6321C] transition-all mb-1.5"
+          />
+          <p className="text-xs font-bold text-[#0F3540] uppercase tracking-wider">
+            {isFront
+              ? `Upload Front ${frontPlacement === 'center' ? 'Center' : 'Left Chest'} Artwork`
+              : 'Upload Back Side Artwork'}
+          </p>
+          <p className="text-[11px] text-[#6F6A63] mt-0.5">
+            Click or drag & drop transparent PNG (Max 20MB)
+          </p>
+        </div>
+      )}
+    </div>
   );
 }
 

@@ -5,14 +5,14 @@ import { m, AnimatePresence } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { 
-  ShieldCheck, 
-  CreditCard, 
-  Lock, 
-  MapPin, 
-  Sparkles, 
-  ChevronDown, 
-  ChevronUp, 
+import {
+  ShieldCheck,
+  CreditCard,
+  Lock,
+  MapPin,
+  Sparkles,
+  ChevronDown,
+  ChevronUp,
   ShoppingBag,
   CheckCircle2,
   Zap,
@@ -246,121 +246,120 @@ export function CheckoutPage() {
       const razorpayOrderId = rzpOrder.order_id || rzpOrder.razorpayOrderId;
       const orderDescription = `Order #${order.order_number}`;
 
-        // Configure direct UPI instrument routing
-        const upiAppMapping: Record<string, string> = {
-          phonepe: 'phonepe',
-          gpay: 'google_pay',
-          paytm: 'paytm',
-        };
+      // Configure direct UPI instrument routing
+      const upiAppMapping: Record<string, string> = {
+        phonepe: 'phonepe',
+        gpay: 'google_pay',
+        paytm: 'paytm',
+      };
 
-        const rzpConfig: any = {
-          key: razorpayKey,
-          amount: rzpOrder.amount, // order total in paise
-          currency: rzpOrder.currency || 'INR',
-          name: 'Bingooo Luxury Streetwear',
-          description: orderDescription,
-          order_id: razorpayOrderId,
-            prefill: {
-            name: addressData.name,
-            contact: addressData.phone,
-            email: user?.email || undefined,
-            method: paymentMethod === 'upi' ? 'upi' : undefined,
-          },
+      const rzpConfig: any = {
+        key: razorpayKey,
+        amount: rzpOrder.amount, // order total in paise
+        currency: rzpOrder.currency || 'INR',
+        name: 'Bingooo Luxury Streetwear',
+        description: orderDescription,
+        order_id: razorpayOrderId,
+        prefill: {
+          name: addressData.name,
+          contact: addressData.phone,
+          email: user?.email || undefined,
+          method: paymentMethod === 'upi' ? 'upi' : undefined,
+        },
 
-          theme: { color: '#E6321C' },
-          handler: async (response: any) => {
-            try {
-              setIsProcessing(true);
-              await api.post('/payments/razorpay/verify', {
-                orderId: order.id,
-                order_id: response.razorpay_order_id,
-                payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature,
-                razorpayOrderId: response.razorpay_order_id,
-                razorpayPaymentId: response.razorpay_payment_id,
-                razorpaySignature: response.razorpay_signature,
-              });
-              clearCart();
-              toast({
-                title: 'Payment Confirmed!',
-                description: `Order #${order.order_number} successfully placed.`,
-                variant: 'success',
-              });
-              navigate(`/order-success/${encodeURIComponent(order.order_number)}`, {
-                replace: true,
-                state: { order, paid: true },
-              });
-            } catch (verifyErr: any) {
-              toast({
-                title: 'Payment verification failed',
-                description: verifyErr.message || 'Signature check failed. Contact support if debited.',
-                variant: 'danger',
-              });
-            } finally {
-              setIsProcessing(false);
-            }
+        theme: { color: '#E6321C' },
+        handler: async (response: any) => {
+          try {
+            setIsProcessing(true);
+            await api.post('/payments/razorpay/verify', {
+              orderId: order.id,
+              order_id: response.razorpay_order_id,
+              payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              razorpayOrderId: response.razorpay_order_id,
+              razorpayPaymentId: response.razorpay_payment_id,
+              razorpaySignature: response.razorpay_signature,
+            });
+            clearCart();
+            toast({
+              title: 'Payment Confirmed!',
+              description: `Order #${order.order_number} successfully placed.`,
+              variant: 'success',
+            });
+            navigate(`/order-success/${encodeURIComponent(order.order_number)}`, {
+              replace: true,
+              state: { order, paid: true },
+            });
+          } catch (verifyErr: any) {
+            toast({
+              title: 'Payment verification failed',
+              description: verifyErr.message || 'Signature check failed. Contact support if debited.',
+              variant: 'danger',
+            });
+          } finally {
+            setIsProcessing(false);
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            toast({
+              title: 'Payment Cancelled',
+              description: 'Payment session closed. You can retry anytime.',
+              variant: 'default',
+            });
+            setIsProcessing(false);
           },
-          modal: {
-            ondismiss: () => {
-              toast({
-                title: 'Payment Cancelled',
-                description: 'Payment session closed. You can retry anytime.',
-                variant: 'default',
-              });
-              setIsProcessing(false);
-            },
-          },
-        };
+        },
+      };
 
-        // If specific UPI app selected, optimize Razorpay display
-        if (paymentMethod === 'upi' && selectedUpiApp !== 'any') {
-          const targetApp = upiAppMapping[selectedUpiApp];
-          if (targetApp) {
-            rzpConfig.config = {
-              display: {
-                blocks: {
-                  preferred_upi: {
-                    name: `Pay with ${
-                      selectedUpiApp === 'phonepe'
-                        ? 'PhonePe'
-                        : selectedUpiApp === 'gpay'
-                        ? 'Google Pay'
-                        : 'Paytm'
+      // If specific UPI app selected, optimize Razorpay display
+      if (paymentMethod === 'upi' && selectedUpiApp !== 'any') {
+        const targetApp = upiAppMapping[selectedUpiApp];
+        if (targetApp) {
+          rzpConfig.config = {
+            display: {
+              blocks: {
+                preferred_upi: {
+                  name: `Pay with ${selectedUpiApp === 'phonepe'
+                    ? 'PhonePe'
+                    : selectedUpiApp === 'gpay'
+                      ? 'Google Pay'
+                      : 'Paytm'
                     }`,
-                    instruments: [
-                      {
-                        method: 'upi',
-                        flows: ['intent', 'qr', 'collect'],
-                        apps: [targetApp],
-                      },
-                    ],
-                  },
-                },
-                sequence: ['block.preferred_upi'],
-                preferences: {
-                  show_default_blocks: true,
+                  instruments: [
+                    {
+                      method: 'upi',
+                      flows: ['intent', 'qr', 'collect'],
+                      apps: [targetApp],
+                    },
+                  ],
                 },
               },
-            };
-          }
+              sequence: ['block.preferred_upi'],
+              preferences: {
+                show_default_blocks: true,
+              },
+            },
+          };
         }
+      }
 
-        const rzp = new (window as any).Razorpay(rzpConfig);
+      const rzp = new (window as any).Razorpay(rzpConfig);
 
-        rzp.on('payment.failed', (failResponse: any) => {
-          const desc =
-            failResponse?.error?.description ||
-            failResponse?.error?.reason ||
-            'Payment could not be completed. Please try again.';
-          toast({
-            title: 'Payment Failed',
-            description: desc,
-            variant: 'danger',
-          });
-          setIsProcessing(false);
+      rzp.on('payment.failed', (failResponse: any) => {
+        const desc =
+          failResponse?.error?.description ||
+          failResponse?.error?.reason ||
+          'Payment could not be completed. Please try again.';
+        toast({
+          title: 'Payment Failed',
+          description: desc,
+          variant: 'danger',
         });
+        setIsProcessing(false);
+      });
 
-        rzp.open();
+      rzp.open();
     } catch (err: any) {
       toast({
         title: 'Order failed',
@@ -395,49 +394,49 @@ export function CheckoutPage() {
       />
       <h1 className="sr-only">Secure Checkout</h1>
       <div className="container-bingooo">
-        <div className="mb-4 sm:mb-6 flex items-center justify-between border-b-2 border-[#171717] pb-4">
+        <div className="mb-4 sm:mb-6 flex items-center justify-between border-b border-[#DDD3C5] pb-4">
           <Logo variant="red" size="md" />
-          <div className="flex items-center gap-2 border-2 border-[#171717] bg-white px-2.5 py-1 font-mono text-[10px] font-black uppercase shadow-[2px_2px_0px_#171717]">
-            <Lock size={12} className="text-[#E6321C]" />
-            <span>256-BIT ENCRYPTED</span>
+          <div className="flex items-center gap-2 rounded-full border border-[#DDD3C5] bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0F3540] shadow-xs">
+            <Lock size={12} className="text-[#0F3540]" />
+            <span>256-Bit Encrypted</span>
           </div>
         </div>
 
         {/* Responsive Checkout Stepper: Desktop / Tablet */}
-        <nav aria-label="Checkout Progress" className="hidden sm:flex items-center justify-center gap-4 py-3 mb-6 border-b-2 border-[#171717]">
-          <div className="flex items-center gap-2 font-mono text-xs font-black text-[#171717]">
-            <span className="flex h-6 w-6 items-center justify-center border-2 border-[#171717] bg-white shadow-[1px_1px_0px_#171717]">
+        <nav aria-label="Checkout Progress" className="hidden sm:flex items-center justify-center gap-4 py-3.5 mb-6 border-b border-[#DDD3C5]">
+          <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-[#0F3540]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#DDD3C5] bg-white shadow-xs">
               <Check size={12} strokeWidth={3} className="text-[#238636]" />
             </span>
-            <span>1. BAG</span>
+            <span>1. Bag</span>
           </div>
-          <span className="h-[2px] w-8 bg-[#171717]" />
-          <div className="flex items-center gap-2 font-mono text-xs font-black text-[#E6321C]">
-            <span className="flex h-6 w-6 items-center justify-center border-2 border-[#171717] bg-[#E6321C] text-white shadow-[2px_2px_0px_#171717]">2</span>
-            <span>2. SHIPPING &amp; PAYMENT</span>
+          <span className="h-px w-8 bg-[#DDD3C5]" />
+          <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-[#0F3540]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0F3540] text-white shadow-xs">2</span>
+            <span>2. Shipping &amp; Payment</span>
           </div>
-          <span className="h-[2px] w-8 bg-[#171717]" />
-          <div className="flex items-center gap-2 font-mono text-xs font-black text-[#6F6A63]">
-            <span className="flex h-6 w-6 items-center justify-center border-2 border-[#171717] bg-[#EDE0CC] text-[#6F6A63]">3</span>
-            <span>3. CONFIRMATION</span>
+          <span className="h-px w-8 bg-[#DDD3C5]" />
+          <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-[#6F6A63]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#DDD3C5] bg-[#FAF6EE] text-[#6F6A63]">3</span>
+            <span>3. Confirmation</span>
           </div>
         </nav>
 
         {/* Responsive Checkout Stepper: Compact Mobile (<640px) */}
-        <div className="sm:hidden mb-4 py-2 px-3 border-2 border-[#171717] bg-white shadow-[2px_2px_0px_#171717] flex items-center justify-between">
+        <div className="sm:hidden mb-4 py-2.5 px-3.5 rounded-xl border border-[#DDD3C5] bg-white shadow-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="flex h-5 w-5 items-center justify-center border border-[#171717] bg-[#E6321C] text-white text-[10px] font-black">2</span>
-            <span className="text-[11px] font-black text-[#171717] uppercase tracking-wider font-mono">Step 2: Shipping &amp; Payment</span>
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0F3540] text-white text-[10px] font-bold">2</span>
+            <span className="text-xs font-bold text-[#0F3540]">Step 2: Shipping &amp; Payment</span>
           </div>
-          <span className="text-[10px] font-mono font-black text-[#6F6A63]">NEXT: CONFIRM</span>
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6F6A63]">Next: Confirm</span>
         </div>
 
         {/* Mobile Collapsible Order Summary Accordion (lg:hidden) */}
-        <div className="lg:hidden mb-6 border-2 border-[#171717] bg-white shadow-[3px_3px_0px_#171717] overflow-hidden">
+        <div className="lg:hidden mb-6 rounded-2xl border border-[#DDD3C5] bg-white shadow-sm overflow-hidden">
           <button
             type="button"
             onClick={() => setIsMobileSummaryOpen(!isMobileSummaryOpen)}
-            className="w-full px-4 py-3 flex items-center justify-between bg-[#F7EEDB] text-left border-b-2 border-[#171717] cursor-pointer"
+            className="w-full px-4 py-3.5 flex items-center justify-between bg-[#FAF6EE] text-left border-b border-[#DDD3C5] cursor-pointer"
           >
             <div className="flex items-center gap-2">
               <ShoppingBag size={15} className="text-[#E6321C]" />
@@ -496,27 +495,27 @@ export function CheckoutPage() {
                         meta?.image;
                       const imageUrl = rawImg
                         ? resolveImageUrl(
-                            typeof rawImg === 'string'
-                              ? rawImg
-                              : rawImg.url || rawImg.object_key || rawImg.src || '',
-                          )
+                          typeof rawImg === 'string'
+                            ? rawImg
+                            : rawImg.url || rawImg.object_key || rawImg.src || '',
+                        )
                         : '';
                       const itemPrice =
                         item.total ??
                         (item.unitPrice
                           ? item.unitPrice * item.quantity
                           : item.price
-                          ? item.price * item.quantity
-                          : item.total_price ??
+                            ? item.price * item.quantity
+                            : item.total_price ??
                             (item.unit_price
                               ? item.unit_price * item.quantity
                               : meta?.price
-                              ? meta.price * item.quantity
-                              : 0));
+                                ? meta.price * item.quantity
+                                : 0));
 
                       return (
                         <div key={item.id} className="pt-2.5 first:pt-0 flex gap-3 text-left">
-                          <div className="h-12 w-12 border-2 border-[#171717] bg-[#F7EEDB] flex items-center justify-center shrink-0 overflow-hidden relative shadow-[1px_1px_0px_#171717]">
+                          <div className="h-12 w-12 rounded-lg border border-[#DDD3C5] bg-[#FAF6EE] flex items-center justify-center shrink-0 overflow-hidden relative">
                             {imageUrl ? (
                               <img loading="lazy" decoding="async"
                                 src={imageUrl}
@@ -550,7 +549,7 @@ export function CheckoutPage() {
                     })}
                   </div>
 
-                  <div className="space-y-1.5 border-t-2 border-[#171717] pt-3 text-xs">
+                  <div className="space-y-1.5 border-t border-[#DDD3C5] pt-3 text-xs">
                     <div className="flex justify-between font-mono text-[#6F6A63]">
                       <span>SUBTOTAL</span>
                       <span className="font-black text-[#171717]">₹{subtotal}</span>
@@ -572,7 +571,7 @@ export function CheckoutPage() {
                       <span>TAXES</span>
                       <span className="font-bold text-[#171717]">INCLUSIVE</span>
                     </div>
-                    <div className="border-t-2 border-[#171717] pt-2 flex justify-between font-mono font-black text-[#171717]">
+                    <div className="border-t border-[#DDD3C5] pt-2 flex justify-between font-bold text-[#0F3540]">
                       <span>TOTAL PAYABLE</span>
                       <span className="text-base text-[#E6321C]">₹{total}</span>
                     </div>
@@ -588,20 +587,19 @@ export function CheckoutPage() {
           <div className="space-y-6 lg:col-span-7">
             {/* Saved Addresses Picker */}
             {addresses.length > 0 && (
-              <div className="border-2 border-[#171717] bg-white p-6 shadow-[3px_3px_0px_#171717]">
-                <h3 className="font-mono text-xs font-black uppercase text-[#171717] flex items-center gap-2 mb-3">
-                  <MapPin size={14} className="text-[#E6321C]" /> SELECT SAVED ADDRESS
+              <div className="rounded-2xl border border-[#DDD3C5] bg-white p-6 shadow-sm">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F3540] flex items-center gap-2 mb-3">
+                  <MapPin size={14} className="text-[#0F3540]" /> Select Saved Address
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {addresses.map((addr: any) => (
                     <div
                       key={addr.id}
                       onClick={() => handleSelectSavedAddress(addr)}
-                      className={`p-3 border-2 cursor-pointer transition-all text-left text-xs ${
-                        selectedAddressId === addr.id
-                          ? 'border-[#171717] bg-[#F7EEDB] shadow-[2px_2px_0px_#171717] font-black'
-                          : 'border-[#171717]/30 hover:border-[#171717] text-[#6F6A63]'
-                      }`}
+                      className={`p-3.5 rounded-xl border cursor-pointer transition-all text-left text-xs ${selectedAddressId === addr.id
+                        ? 'border-[#0F3540] bg-[#FAF6EE] ring-1 ring-[#0F3540] font-semibold text-[#171717]'
+                        : 'border-[#DDD3C5] hover:border-[#0F3540]/50 text-[#6F6A63]'
+                        }`}
                     >
                       <div className="font-black text-[#171717] uppercase">{addr.name}</div>
                       <div className="truncate">{addr.line1}</div>
@@ -612,11 +610,10 @@ export function CheckoutPage() {
                   ))}
                   <div
                     onClick={() => setUserSelectedAddressId('custom')}
-                    className={`p-3 border-2 border-dashed cursor-pointer flex items-center justify-center font-mono text-xs font-black uppercase transition-all ${
-                      selectedAddressId === 'custom'
-                        ? 'border-[#171717] bg-[#F7EEDB] text-[#E6321C] shadow-[2px_2px_0px_#171717]'
-                        : 'border-[#171717]/40 hover:border-[#171717] text-[#6F6A63]'
-                    }`}
+                    className={`p-3.5 rounded-xl border border-dashed cursor-pointer flex items-center justify-center text-xs font-bold uppercase tracking-wider transition-all ${selectedAddressId === 'custom'
+                      ? 'border-[#0F3540] bg-[#FAF6EE] text-[#0F3540]'
+                      : 'border-[#DDD3C5] hover:border-[#0F3540]/60 text-[#6F6A63]'
+                      }`}
                   >
                     + Enter New Address
                   </div>
@@ -625,13 +622,13 @@ export function CheckoutPage() {
             )}
 
             {/* Address Details Form */}
-            <div className="border-2 border-[#171717] bg-white p-6 shadow-[3px_3px_0px_#171717]">
-              <div className="flex items-center justify-between pb-3 border-b-2 border-[#171717] mb-4">
-                <h2 className="text-base font-black uppercase tracking-tight text-[#171717]">
-                  1. SHIPPING ADDRESS
+            <div className="rounded-2xl border border-[#DDD3C5] bg-white p-6 shadow-sm">
+              <div className="flex items-center justify-between pb-3 border-b border-[#DDD3C5] mb-4">
+                <h2 className="font-script text-2xl text-[#0F3540]">
+                  1. Shipping Address
                 </h2>
-                <span className="border border-[#171717] bg-[#F7EEDB] px-1.5 py-0.5 font-mono text-[9px] font-black uppercase">
-                  DELIVERY
+                <span className="rounded-full border border-[#DDD3C5] bg-[#FAF6EE] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0F3540]">
+                  Delivery
                 </span>
               </div>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -683,8 +680,8 @@ export function CheckoutPage() {
             </div>
 
             {/* Payment Method Selector */}
-            <div className="border-2 border-[#171717] bg-white p-6 shadow-[3px_3px_0px_#171717] space-y-6">
-              <div className="flex items-center justify-between pb-3 border-b-2 border-[#171717]">
+            <div className="rounded-2xl border border-[#DDD3C5] bg-white p-6 shadow-sm space-y-6">
+              <div className="flex items-center justify-between pb-3 border-b border-[#DDD3C5]">
                 <h2 className="text-base font-black uppercase tracking-tight text-[#171717]">
                   2. CHOOSE PAYMENT METHOD
                 </h2>
@@ -697,11 +694,10 @@ export function CheckoutPage() {
 
               {/* OPTION 1: UPI APPS (PhonePe, Google Pay, Paytm, UPI) */}
               <div
-                className={`border-2 transition-all ${
-                  paymentMethod === 'upi'
-                    ? 'border-[#171717] bg-[#F7EEDB]/30 shadow-[3px_3px_0px_#171717]'
-                    : 'border-[#171717]/40 bg-white hover:border-[#171717]'
-                } p-4`}
+                className={`rounded-xl border transition-all ${paymentMethod === 'upi'
+                  ? 'border-[#0F3540] bg-[#FAF6EE] ring-1 ring-[#0F3540]'
+                  : 'border-[#DDD3C5] bg-white hover:border-[#0F3540]/50'
+                  } p-4`}
               >
                 <div
                   className="flex items-start justify-between cursor-pointer"
@@ -719,10 +715,10 @@ export function CheckoutPage() {
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-sm font-black uppercase tracking-tight text-[#171717]">Instant UPI Payment</span>
-                        <span className="border border-[#171717] bg-[#E6321C] px-1.5 py-0.2 font-mono text-[9px] font-black uppercase text-white shadow-[1px_1px_0px_#171717]">
+                        <span className="rounded-full bg-[#0F3540] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                           RECOMMENDED
                         </span>
-                        <span className="border border-[#171717] bg-emerald-600 px-1.5 py-0.2 font-mono text-[9px] font-black uppercase text-white flex items-center gap-0.5">
+                        <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white flex items-center gap-0.5">
                           <BadgePercent size={9} /> SAVE {prepaidDiscountPct}%
                         </span>
                       </div>
@@ -740,7 +736,7 @@ export function CheckoutPage() {
                 </div>
 
                 {/* Branded UPI Apps Grid */}
-                <div className="mt-4 pt-3 border-t-2 border-[#171717]">
+                <div className="mt-4 pt-3 border-t border-[#DDD3C5]">
                   <span className="font-mono text-[10px] font-black uppercase text-[#171717] block mb-2.5">
                     SELECT PAYMENT APP:
                   </span>
@@ -752,11 +748,10 @@ export function CheckoutPage() {
                         setPaymentMethod('upi');
                         setSelectedUpiApp('phonepe');
                       }}
-                      className={`btn-bauhaus relative flex flex-col items-center justify-center p-3 border-2 transition-all text-center cursor-pointer ${
-                        paymentMethod === 'upi' && selectedUpiApp === 'phonepe'
-                          ? 'border-[#171717] bg-white shadow-[3px_3px_0px_#171717]'
-                          : 'border-[#171717]/40 bg-white hover:border-[#171717] hover:bg-[#F7EEDB]'
-                      }`}
+                      className={`relative flex flex-col items-center justify-center p-3 rounded-xl border transition-all text-center cursor-pointer ${paymentMethod === 'upi' && selectedUpiApp === 'phonepe'
+                        ? 'border-[#0F3540] bg-[#FAF6EE] ring-1 ring-[#0F3540]'
+                        : 'border-[#DDD3C5] bg-white hover:border-[#0F3540]/50 hover:bg-[#FAF6EE]'
+                        }`}
                     >
                       {paymentMethod === 'upi' && selectedUpiApp === 'phonepe' && (
                         <CheckCircle2 size={13} className="absolute top-1.5 right-1.5 text-[#5F259F]" />
@@ -773,11 +768,10 @@ export function CheckoutPage() {
                         setPaymentMethod('upi');
                         setSelectedUpiApp('gpay');
                       }}
-                      className={`btn-bauhaus relative flex flex-col items-center justify-center p-3 border-2 transition-all text-center cursor-pointer ${
-                        paymentMethod === 'upi' && selectedUpiApp === 'gpay'
-                          ? 'border-[#171717] bg-white shadow-[3px_3px_0px_#171717]'
-                          : 'border-[#171717]/40 bg-white hover:border-[#171717] hover:bg-[#F7EEDB]'
-                      }`}
+                      className={`relative flex flex-col items-center justify-center p-3 rounded-xl border transition-all text-center cursor-pointer ${paymentMethod === 'upi' && selectedUpiApp === 'gpay'
+                        ? 'border-[#0F3540] bg-[#FAF6EE] ring-1 ring-[#0F3540]'
+                        : 'border-[#DDD3C5] bg-white hover:border-[#0F3540]/50 hover:bg-[#FAF6EE]'
+                        }`}
                     >
                       {paymentMethod === 'upi' && selectedUpiApp === 'gpay' && (
                         <CheckCircle2 size={13} className="absolute top-1.5 right-1.5 text-[#4285F4]" />
@@ -794,11 +788,10 @@ export function CheckoutPage() {
                         setPaymentMethod('upi');
                         setSelectedUpiApp('paytm');
                       }}
-                      className={`btn-bauhaus relative flex flex-col items-center justify-center p-3 border-2 transition-all text-center cursor-pointer ${
-                        paymentMethod === 'upi' && selectedUpiApp === 'paytm'
-                          ? 'border-[#171717] bg-white shadow-[3px_3px_0px_#171717]'
-                          : 'border-[#171717]/40 bg-white hover:border-[#171717] hover:bg-[#F7EEDB]'
-                      }`}
+                      className={`relative flex flex-col items-center justify-center p-3 rounded-xl border transition-all text-center cursor-pointer ${paymentMethod === 'upi' && selectedUpiApp === 'paytm'
+                        ? 'border-[#0F3540] bg-[#FAF6EE] ring-1 ring-[#0F3540]'
+                        : 'border-[#DDD3C5] bg-white hover:border-[#0F3540]/50 hover:bg-[#FAF6EE]'
+                        }`}
                     >
                       {paymentMethod === 'upi' && selectedUpiApp === 'paytm' && (
                         <CheckCircle2 size={13} className="absolute top-1.5 right-1.5 text-[#002970]" />
@@ -815,11 +808,10 @@ export function CheckoutPage() {
                         setPaymentMethod('upi');
                         setSelectedUpiApp('any');
                       }}
-                      className={`btn-bauhaus relative flex flex-col items-center justify-center p-3 border-2 transition-all text-center cursor-pointer ${
-                        paymentMethod === 'upi' && selectedUpiApp === 'any'
-                          ? 'border-[#171717] bg-white shadow-[3px_3px_0px_#171717]'
-                          : 'border-[#171717]/40 bg-white hover:border-[#171717] hover:bg-[#F7EEDB]'
-                      }`}
+                      className={`relative flex flex-col items-center justify-center p-3 rounded-xl border transition-all text-center cursor-pointer ${paymentMethod === 'upi' && selectedUpiApp === 'any'
+                        ? 'border-[#0F3540] bg-[#FAF6EE] ring-1 ring-[#0F3540]'
+                        : 'border-[#DDD3C5] bg-white hover:border-[#0F3540]/50 hover:bg-[#FAF6EE]'
+                        }`}
                     >
                       {paymentMethod === 'upi' && selectedUpiApp === 'any' && (
                         <CheckCircle2 size={13} className="absolute top-1.5 right-1.5 text-[#171717]" />
@@ -834,11 +826,10 @@ export function CheckoutPage() {
 
               {/* OPTION 2: CARDS / NETBANKING */}
               <div
-                className={`border-2 transition-all cursor-pointer ${
-                  paymentMethod === 'cards'
-                    ? 'border-[#171717] bg-[#F7EEDB]/30 shadow-[3px_3px_0px_#171717]'
-                    : 'border-[#171717]/40 bg-white hover:border-[#171717]'
-                } p-4`}
+                className={`rounded-xl border transition-all cursor-pointer ${paymentMethod === 'cards'
+                  ? 'border-[#0F3540] bg-[#FAF6EE] ring-1 ring-[#0F3540]'
+                  : 'border-[#DDD3C5] bg-white hover:border-[#0F3540]/50'
+                  } p-4`}
                 onClick={() => setPaymentMethod('cards')}
               >
                 <div className="flex items-start justify-between">
@@ -854,7 +845,7 @@ export function CheckoutPage() {
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-sm font-black uppercase tracking-tight text-[#171717]">Cards & NetBanking</span>
-                        <span className="border border-[#171717] bg-emerald-600 px-1.5 py-0.2 font-mono text-[9px] font-black uppercase text-white flex items-center gap-0.5">
+                        <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white flex items-center gap-0.5">
                           <BadgePercent size={9} /> SAVE {prepaidDiscountPct}%
                         </span>
                       </div>
@@ -876,10 +867,10 @@ export function CheckoutPage() {
 
           {/* Right Column: Order Summary (5 cols) */}
           <div className="lg:col-span-5">
-            <div className="sticky top-6 border-2 border-[#171717] bg-white p-6 shadow-[4px_4px_0px_#171717] space-y-5">
-              <div className="flex items-center justify-between pb-3 border-b-2 border-[#171717]">
+            <div className="sticky top-6 rounded-2xl border border-[#DDD3C5] bg-white p-6 shadow-sm space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-[#DDD3C5]">
                 <h2 className="text-base font-black uppercase tracking-tight text-[#171717]">ORDER SUMMARY</h2>
-                <span className="border border-[#171717] bg-[#F7EEDB] px-1.5 py-0.5 font-mono text-[9px] font-black uppercase">
+                <span className="rounded-full border border-[#DDD3C5] bg-[#FAF6EE] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0F3540]">
                   PAYMENT
                 </span>
               </div>
@@ -922,27 +913,27 @@ export function CheckoutPage() {
                     meta?.image;
                   const imageUrl = rawImg
                     ? resolveImageUrl(
-                        typeof rawImg === 'string'
-                          ? rawImg
-                          : rawImg.url || rawImg.object_key || rawImg.src || '',
-                      )
+                      typeof rawImg === 'string'
+                        ? rawImg
+                        : rawImg.url || rawImg.object_key || rawImg.src || '',
+                    )
                     : '';
                   const itemPrice =
                     item.total ??
                     (item.unitPrice
                       ? item.unitPrice * item.quantity
                       : item.price
-                      ? item.price * item.quantity
-                      : item.total_price ??
+                        ? item.price * item.quantity
+                        : item.total_price ??
                         (item.unit_price
                           ? item.unit_price * item.quantity
                           : meta?.price
-                          ? meta.price * item.quantity
-                          : 0));
+                            ? meta.price * item.quantity
+                            : 0));
 
                   return (
                     <div key={item.id} className="pt-3 first:pt-0 flex gap-3 text-left">
-                      <div className="h-14 w-14 border-2 border-[#171717] bg-[#F7EEDB] flex items-center justify-center shrink-0 overflow-hidden relative shadow-[1px_1px_0px_#171717]">
+                      <div className="h-14 w-14 rounded-lg border border-[#DDD3C5] bg-[#FAF6EE] flex items-center justify-center shrink-0 overflow-hidden relative">
                         {imageUrl ? (
                           <img loading="lazy" decoding="async"
                             src={imageUrl}
@@ -968,7 +959,7 @@ export function CheckoutPage() {
                           Size: {size || 'M'} • Qty: {item.quantity}
                         </span>
                         {item.customization && (
-                          <span className="inline-flex items-center gap-1 mt-0.5 border border-[#171717] bg-[#E6321C] text-white px-1 py-0.2 text-[8px] font-mono font-black uppercase">
+                          <span className="inline-flex items-center gap-1 mt-0.5 rounded-full bg-[#0F3540] text-white px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider">
                             <Sparkles size={8} />
                             <span>CUSTOM</span>
                           </span>
@@ -983,7 +974,7 @@ export function CheckoutPage() {
               </div>
 
               {/* Promo Code Input Box */}
-              <div className="border-t border-[#171717]/15 pt-3">
+              <div className="border-t border-[#DDD3C5] pt-3">
                 {activeCoupon ? (
                   <div className="flex items-center justify-between p-2.5 bg-emerald-50 border border-emerald-300 font-mono text-xs">
                     <div className="flex items-center gap-2">
@@ -1006,7 +997,7 @@ export function CheckoutPage() {
                       placeholder="Promo Code (BINGOOO10)"
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value)}
-                      className="admin-input py-1.5 px-2.5 text-xs font-mono uppercase flex-1 border border-[#171717]"
+                      className="rounded-xl py-2 px-3 text-xs font-semibold uppercase flex-1 border border-[#DDD3C5] bg-[#FAF6EE] focus:border-[#0F3540] focus:outline-none"
                     />
                     <button
                       type="button"
@@ -1021,7 +1012,7 @@ export function CheckoutPage() {
               </div>
 
               {/* Calculations Breakdown */}
-              <div className="space-y-2 border-t-2 border-[#171717] pt-4 font-mono text-xs">
+              <div className="space-y-2 border-t border-[#DDD3C5] pt-4 text-xs">
                 <div className="flex justify-between text-[#6F6A63]">
                   <span>SUBTOTAL</span>
                   <span className="font-black text-[#171717]">₹{subtotal}</span>
@@ -1054,7 +1045,7 @@ export function CheckoutPage() {
                   <span className="font-bold text-emerald-700">FREE</span>
                 </div>
 
-                <div className="border-t-2 border-[#171717] pt-3 flex justify-between items-baseline font-mono font-black text-[#171717]">
+                <div className="border-t border-[#DDD3C5] pt-3 flex justify-between items-baseline font-bold text-[#0F3540]">
                   <span className="text-sm">TOTAL AMOUNT</span>
                   <span className="text-2xl text-[#E6321C]">₹{total}</span>
                 </div>
@@ -1064,21 +1055,20 @@ export function CheckoutPage() {
               <button
                 type="submit"
                 disabled={isProcessing}
-                className="btn-bauhaus w-full min-h-[52px] bg-[#E6321C] text-white border-2 border-[#171717] text-xs font-black uppercase tracking-wider shadow-[4px_4px_0px_#171717] hover:bg-[#171717] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all cursor-pointer disabled:opacity-50"
+                className="w-full min-h-[52px] rounded-full bg-[#0F3540] text-white text-sm font-semibold tracking-wide shadow-sm hover:bg-[#0B2831] active:scale-[0.99] transition-all cursor-pointer disabled:opacity-50"
               >
                 {isProcessing
                   ? 'SECURING ORDER...'
                   : paymentMethod === 'upi'
-                  ? `PAY ₹${total} VIA ${
-                      selectedUpiApp === 'phonepe'
-                        ? 'PHONEPE'
-                        : selectedUpiApp === 'gpay'
+                    ? `PAY ₹${total} VIA ${selectedUpiApp === 'phonepe'
+                      ? 'PHONEPE'
+                      : selectedUpiApp === 'gpay'
                         ? 'GOOGLE PAY'
                         : selectedUpiApp === 'paytm'
-                        ? 'PAYTM'
-                        : 'UPI'
+                          ? 'PAYTM'
+                          : 'UPI'
                     }`
-                  : `PAY ₹${total} VIA CARDS / NETBANKING`}
+                    : `PAY ₹${total} VIA CARDS / NETBANKING`}
               </button>
 
               <div className="flex items-center justify-center gap-2 font-mono text-[9px] font-black uppercase text-[#6F6A63]">

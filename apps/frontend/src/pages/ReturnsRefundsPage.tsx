@@ -128,15 +128,15 @@ export function ReturnsRefundsPage() {
       <section className="min-h-[620px] lg:min-h-[680px] grid grid-cols-1 lg:grid-cols-[48%_52%] border-b border-[#DDD3C5]">
         {/* Left Editorial Copy */}
         <div className="flex flex-col justify-center py-12 px-6 sm:px-10 lg:py-[clamp(50px,7vw,100px)] lg:px-[clamp(30px,5vw,80px)] bg-[#F7EEDB]">
-          <div className="inline-flex items-center gap-2 self-start px-2.5 py-1 bg-[#EDE0CC] border border-[#DDD3C5] text-[#E6321C] text-[10px] font-mono font-bold tracking-[0.2em] uppercase rounded-[2px] mb-4">
+          <div className="inline-flex items-center gap-2 self-start px-3 py-1 bg-[#FAF6EE] border border-[#DDD3C5] text-[#0F3540] text-[10px] font-bold tracking-[0.18em] uppercase rounded-full mb-4">
             <Sparkles className="w-3 h-3 text-[#E6321C]" />
-            <span>ATELIER PROMISE • 7-DAY DOORSTEP EXCHANGE</span>
+            <span>Atelier Promise • 7-Day Doorstep Exchange</span>
           </div>
 
-          <h1 className="my-2 mb-6 text-[clamp(44px,6.2vw,92px)] font-extrabold leading-[0.86] tracking-[-0.07em] uppercase text-[#171717]">
-            <span className="block">PERFECT FIT.</span>
-            <span className="block">DOORSTEP PICKUP.</span>
-            <span className="block text-[#E6321C]">ZERO FRICTION.</span>
+          <h1 className="my-2 mb-6 font-script text-[clamp(42px,5.8vw,78px)] leading-[1.04] text-[#0F3540]">
+            <span className="block">Perfect Fit.</span>
+            <span className="block">Doorstep Pickup.</span>
+            <span className="block text-[#E6321C]">Zero Friction.</span>
           </h1>
 
           <p className="max-w-[480px] m-0 mb-8 text-[#6F6A63] text-[13px] leading-[1.8]">
@@ -148,9 +148,9 @@ export function ReturnsRefundsPage() {
             <Link
               to="/account/orders"
               onClick={() => triggerHaptic('light')}
-              className="btn btn-black inline-flex items-center gap-2"
+              className="rounded-full bg-[#0F3540] hover:bg-[#0B2831] text-white px-6 py-3 text-xs font-semibold inline-flex items-center gap-2 transition-colors shadow-sm"
             >
-              <span>INITIATE SIZE EXCHANGE</span>
+              <span>Initiate Size Exchange</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
 
@@ -159,53 +159,53 @@ export function ReturnsRefundsPage() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => triggerHaptic('light')}
-              className="btn btn-outline inline-flex items-center gap-2"
+              className="rounded-full border border-[#DDD3C5] bg-white hover:bg-[#FAF6EE] text-[#0F3540] px-6 py-3 text-xs font-semibold inline-flex items-center gap-2 transition-colors"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
-              <span>WHATSAPP ATELIER</span>
+              <span>WhatsApp Atelier</span>
             </a>
           </div>
 
           {/* Quick SLA Badges */}
           <div className="grid grid-cols-3 gap-2 pt-6 border-t border-[#DDD3C5]">
             <div className="flex flex-col">
-              <span className="font-mono text-[10px] font-bold uppercase text-[#171717]">WINDOW</span>
+              <span className="text-[10px] font-bold uppercase text-[#0F3540]">Window</span>
               <span className="text-[12px] font-bold text-[#6F6A63]">7 Calendar Days</span>
             </div>
             <div className="flex flex-col border-l border-[#DDD3C5] pl-3">
-              <span className="font-mono text-[10px] font-bold uppercase text-[#171717]">PICKUP</span>
+              <span className="text-[10px] font-bold uppercase text-[#0F3540]">Pickup</span>
               <span className="text-[12px] font-bold text-[#6F6A63]">Doorstep Handover</span>
             </div>
             <div className="flex flex-col border-l border-[#DDD3C5] pl-3">
-              <span className="font-mono text-[10px] font-bold uppercase text-[#E6321C]">REFUND</span>
-              <span className="text-[12px] font-bold text-[#171717]">Direct UPI / Source</span>
+              <span className="text-[10px] font-bold uppercase text-[#E6321C]">Refund</span>
+              <span className="text-[12px] font-bold text-[#0F3540]">Direct UPI / Source</span>
             </div>
           </div>
         </div>
 
         {/* Right Imagery Banner */}
-        <div className="relative min-h-[380px] sm:min-h-[480px] lg:min-h-full overflow-hidden bg-[#171717]">
+        <div className="relative min-h-[380px] sm:min-h-[480px] lg:min-h-full overflow-hidden bg-[#0F3540]">
           <Picture
             image={IMAGES.returns}
             sizes="(min-width: 1024px) 52vw, 100vw"
             loading="eager"
             alt="Bingooo atelier garment craftsmanship and doorstep returns"
-            className="w-full h-full object-cover contrast-125 opacity-85"
+            className="w-full h-full object-cover opacity-85"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/80 via-transparent to-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0F3540]/85 via-transparent to-black/15" />
           
           {/* Overlay Atelier Stamp */}
-          <div className="absolute bottom-6 left-6 right-6 p-5 bg-[#171717]/90 backdrop-blur-md border border-white/10 text-white rounded-[2px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="absolute bottom-6 left-6 right-6 p-5 bg-[#0F3540]/90 backdrop-blur-md border border-white/15 text-white rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#E6321C] mb-1">
-                SRIKAKULAM WORKSHOP • VERIFIED PROCESS
+              <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F7EEDB]/80 mb-1">
+                Srikakulam Workshop • Verified Process
               </div>
-              <div className="text-sm font-bold uppercase tracking-tight">
-                100% Defect & Sizing Protection Guaranteed
+              <div className="font-script text-lg text-white">
+                100% Defect &amp; Sizing Protection Guaranteed
               </div>
             </div>
-            <div className="font-mono text-[10px] text-[#DDD3C5]/80 uppercase tracking-widest self-end sm:self-center">
-              ISO-STANDARD QUALITY
+            <div className="text-[10px] font-semibold text-[#F7EEDB]/80 uppercase tracking-widest self-end sm:self-center">
+              ISO-Standard Quality
             </div>
           </div>
         </div>
@@ -283,16 +283,16 @@ export function ReturnsRefundsPage() {
       {/* =======================================================
            THREE-STEP REVERSE LOGISTICS TIMELINE
       ======================================================= */}
-      <section className="py-20 lg:py-28 bg-[#EDE0CC] border-b border-[#DDD3C5]" id="exchange-process">
+      <section className="py-20 lg:py-28 bg-[#FAF6EE] border-b border-[#DDD3C5]" id="exchange-process">
         <div className="container-bingooo">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 gap-6">
             <div>
-              <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6F6A63] mb-2 font-mono">
-                THE LOGISTICS WORKFLOW
+              <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#E6321C] mb-2">
+                The Logistics Workflow
               </div>
-              <h2 className="m-0 text-[clamp(36px,5vw,64px)] leading-[0.88] font-extrabold tracking-[-0.065em] uppercase text-[#171717]">
-                THREE STEPS.<br />
-                ZERO PAPERWORK.
+              <h2 className="m-0 font-script text-[clamp(36px,5vw,56px)] leading-[1.04] text-[#0F3540]">
+                Three Steps.<br />
+                Zero Paperwork.
               </h2>
             </div>
             <p className="max-w-[360px] m-0 text-[#6F6A63] text-[12px] leading-[1.8]">
@@ -300,19 +300,19 @@ export function ReturnsRefundsPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-[1px] bg-[#DDD3C5]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {RETURN_STEPS.map((step) => (
-              <article key={step.step} className="p-8 sm:p-10 bg-[#F7EEDB] flex flex-col justify-between min-h-[320px] transition-transform hover:-translate-y-1">
+              <article key={step.step} className="p-8 sm:p-10 bg-white border border-[#DDD3C5] rounded-2xl flex flex-col justify-between min-h-[300px] shadow-sm transition-transform hover:-translate-y-1">
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <span className="text-[#E6321C] font-mono text-sm font-bold tracking-wider">
-                      STEP {step.step}
+                    <span className="text-[#E6321C] text-xs font-bold tracking-wider uppercase">
+                      Step {step.step}
                     </span>
-                    <span className="font-mono text-[9px] uppercase tracking-widest px-2 py-0.5 bg-[#EDE0CC] border border-[#DDD3C5] text-[#171717]">
+                    <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full bg-[#FAF6EE] border border-[#DDD3C5] text-[#0F3540]">
                       {step.label}
                     </span>
                   </div>
-                  <h3 className="mb-3 text-[22px] font-extrabold tracking-[-0.03em] uppercase text-[#171717]">
+                  <h3 className="mb-3 font-script text-2xl text-[#0F3540]">
                     {step.title}
                   </h3>
                   <p className="text-[#6F6A63] text-[12px] leading-[1.8]">
@@ -320,8 +320,8 @@ export function ReturnsRefundsPage() {
                   </p>
                 </div>
 
-                <div className="mt-8 pt-4 border-t border-[#DDD3C5]/60 flex items-center gap-2 font-mono text-[10px] font-bold text-[#171717]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#238636] shrink-0" />
+                <div className="mt-8 pt-4 border-t border-[#DDD3C5]/60 flex items-center gap-2 text-xs font-semibold text-[#0F3540]">
+                  <CheckCircle2 className="w-4 h-4 text-[#238636] shrink-0" />
                   <span>{step.highlight}</span>
                 </div>
               </article>
@@ -332,10 +332,10 @@ export function ReturnsRefundsPage() {
             <Link
               to="/account/orders"
               onClick={() => triggerHaptic('light')}
-              className="btn btn-black inline-flex items-center gap-2"
+              className="rounded-full bg-[#0F3540] hover:bg-[#0B2831] text-white px-7 py-3 text-xs font-semibold inline-flex items-center gap-2 transition-colors shadow-sm"
             >
               <PackageCheck className="w-4 h-4" />
-              <span>START YOUR EXCHANGE REQUEST NOW</span>
+              <span>Start Your Exchange Request Now</span>
             </Link>
           </div>
         </div>
@@ -347,11 +347,11 @@ export function ReturnsRefundsPage() {
       <section className="py-20 lg:py-28 bg-[#F7EEDB] border-b border-[#DDD3C5]">
         <div className="container-bingooo">
           <div className="text-center max-w-[700px] mx-auto mb-14">
-            <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6F6A63] mb-2 font-mono">
-              PRODUCT COVERAGE CRITERIA
+            <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#E6321C] mb-2">
+              Product Coverage Criteria
             </div>
-            <h2 className="text-[clamp(32px,4.5vw,56px)] font-extrabold leading-[0.9] tracking-[-0.06em] uppercase text-[#171717]">
-              WHAT IS ELIGIBLE FOR RETURN?
+            <h2 className="font-script text-[clamp(32px,4.5vw,52px)] leading-[1.06] text-[#0F3540]">
+              What Is Eligible for Return?
             </h2>
             <p className="text-[#6F6A63] text-[13px] leading-[1.8] mt-4">
               To maintain the highest standards of hygiene and artisanal precision, here is our straightforward breakdown between off-the-rack and bespoke pieces.
@@ -360,21 +360,21 @@ export function ReturnsRefundsPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Card 1: Standard Atelier Garments */}
-            <div className="p-8 sm:p-10 bg-white border border-[#DDD3C5] rounded-[2px] flex flex-col justify-between">
+            <div className="p-8 sm:p-10 bg-white border border-[#DDD3C5] rounded-2xl flex flex-col justify-between shadow-sm">
               <div>
-                <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#F7EEDB] border border-[#DDD3C5] font-mono text-[10px] font-bold uppercase tracking-wider text-[#171717] mb-6">
-                  <RefreshCw className="w-3.5 h-3.5 text-[#171717]" />
-                  <span>OFF-THE-RACK COLLECTION</span>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF6EE] border border-[#DDD3C5] text-[10px] font-bold uppercase tracking-wider text-[#0F3540] mb-6">
+                  <RefreshCw className="w-3.5 h-3.5 text-[#0F3540]" />
+                  <span>Off-the-Rack Collection</span>
                 </div>
 
-                <h3 className="text-2xl font-extrabold uppercase tracking-tight text-[#171717] mb-3">
+                <h3 className="font-script text-3xl text-[#0F3540] mb-3">
                   Standard Heavyweight Menswear
                 </h3>
                 <p className="text-[#6F6A63] text-[13px] leading-[1.8] mb-6">
                   Includes all standard catalog pieces: Heavyweight Crewneck Tees, Oversized Hoodies, Vintage Acid Washed Garments, Boxy Polos, and Sweatpants.
                 </p>
 
-                <ul className="space-y-3 font-mono text-[11px] text-[#171717]">
+                <ul className="space-y-3 text-xs text-[#171717]">
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-[#238636] shrink-0 mt-0.5" />
                     <span><strong>7-Day Window:</strong> Initiate within 7 days of confirmed delivery.</span>
@@ -397,43 +397,43 @@ export function ReturnsRefundsPage() {
               <div className="mt-8 pt-6 border-t border-[#DDD3C5]">
                 <Link
                   to="/account/orders"
-                  className="text-link text-[11px] text-[#171717] hover:text-[#E6321C]"
+                  className="text-xs font-semibold text-[#0F3540] hover:text-[#E6321C] hover:underline"
                 >
-                  VIEW YOUR ELIGIBLE ORDERS →
+                  View Your Eligible Orders →
                 </Link>
               </div>
             </div>
 
             {/* Card 2: On-Demand Custom DTF Pieces */}
-            <div className="p-8 sm:p-10 bg-[#171717] text-white border border-[#171717] rounded-[2px] flex flex-col justify-between">
+            <div className="p-8 sm:p-10 bg-[#0F3540] text-white border border-[#0F3540] rounded-2xl flex flex-col justify-between shadow-sm">
               <div>
-                <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-white/10 border border-white/20 font-mono text-[10px] font-bold uppercase tracking-wider text-[#E6321C] mb-6">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[10px] font-bold uppercase tracking-wider text-[#F7EEDB] mb-6">
                   <Sparkles className="w-3.5 h-3.5 text-[#E6321C]" />
-                  <span>ON-DEMAND CUSTOM WORK</span>
+                  <span>On-Demand Custom Work</span>
                 </div>
 
-                <h3 className="text-2xl font-extrabold uppercase tracking-tight text-white mb-3">
+                <h3 className="font-script text-3xl text-white mb-3">
                   Bespoke DTF Printed Apparel
                 </h3>
-                <p className="text-[#AAA7A1] text-[13px] leading-[1.8] mb-6">
+                <p className="text-[#F7EEDB]/85 text-[13px] leading-[1.8] mb-6">
                   Items tailored and heat-cured specifically to your artwork upload. Because these items are manufactured on demand, they cannot be returned for subjective change of mind.
                 </p>
 
-                <ul className="space-y-3 font-mono text-[11px] text-white/90">
+                <ul className="space-y-3 text-xs text-white/90">
                   <li className="flex items-start gap-2.5">
-                    <ShieldCheck className="w-4 h-4 text-[#E6321C] shrink-0 mt-0.5" />
+                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                     <span><strong>100% Defect Protection:</strong> Misprinted, misaligned, or peeled prints are fully covered.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <ShieldCheck className="w-4 h-4 text-[#E6321C] shrink-0 mt-0.5" />
+                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                     <span><strong>Free Instant Reprint:</strong> Flawed pieces are remade and shipped via express priority air.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <ShieldCheck className="w-4 h-4 text-[#E6321C] shrink-0 mt-0.5" />
+                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                     <span><strong>Zero-Friction Refund:</strong> If a reprint does not satisfy, receive a full 100% refund.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <AlertCircle className="w-4 h-4 text-[#B7791F] shrink-0 mt-0.5" />
+                    <AlertCircle className="w-4 h-4 text-[#F2C94C] shrink-0 mt-0.5" />
                     <span><strong>Sizing Note:</strong> Please consult our precise sizing chart before custom printing.</span>
                   </li>
                 </ul>
@@ -442,7 +442,7 @@ export function ReturnsRefundsPage() {
               <div className="mt-8 pt-6 border-t border-white/15">
                 <Link
                   to="/artwork-guidelines"
-                  className="text-link text-[11px] text-white hover:text-[#E6321C]"
+                  className="text-xs font-semibold text-white hover:text-[#F7EEDB] hover:underline"
                 >
                   REVIEW ARTWORK SPECIFICATIONS →
                 </Link>
@@ -492,7 +492,7 @@ export function ReturnsRefundsPage() {
                   </button>
 
                   {isOpen && (
-                    <div className="px-4 pb-6 pt-1 text-[13px] leading-[1.8] text-[#6F6A63] border-l-2 border-[#E6321C] ml-4 mb-2 bg-[#F7EEDB] p-4 rounded-[2px]">
+                    <div className="px-4 pb-6 pt-1 text-[13px] leading-[1.8] text-[#6F6A63] border-l-2 border-[#E6321C] ml-4 mb-2 bg-[#FAF6EE] p-4 rounded-xl">
                       <p>{faq.answer}</p>
                     </div>
                   )}
@@ -501,11 +501,11 @@ export function ReturnsRefundsPage() {
             })}
           </div>
 
-          <div className="mt-10 p-6 bg-[#F7EEDB] border border-[#DDD3C5] rounded-[2px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="mt-10 p-6 bg-[#FAF6EE] border border-[#DDD3C5] rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
             <div className="flex items-center gap-3">
               <HelpCircle className="w-5 h-5 text-[#E6321C] shrink-0" />
               <div>
-                <div className="font-extrabold uppercase text-xs text-[#171717]">
+                <div className="font-bold uppercase text-xs text-[#0F3540]">
                   Have a question not answered here?
                 </div>
                 <div className="text-[#6F6A63] text-[11px]">
@@ -517,9 +517,9 @@ export function ReturnsRefundsPage() {
               href={getWhatsAppUrl('Hi Bingooo, I have a specific question regarding returns/exchanges.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline text-xs h-10 px-5"
+              className="rounded-full border border-[#DDD3C5] bg-white hover:bg-[#FAF6EE] text-[#0F3540] px-5 py-2.5 text-xs font-semibold transition-colors"
             >
-              CHAT WITH CONCIERGE →
+              Chat with Concierge →
             </a>
           </div>
         </div>
@@ -532,12 +532,12 @@ export function ReturnsRefundsPage() {
         <div className="container-bingooo">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Action 1: Self-Service Order Hub */}
-            <div className="p-8 sm:p-10 bg-white border border-[#DDD3C5] rounded-[2px] flex flex-col justify-between">
+            <div className="p-8 sm:p-10 bg-white border border-[#DDD3C5] rounded-2xl flex flex-col justify-between shadow-sm">
               <div>
-                <div className="font-mono text-[10px] font-bold uppercase text-[#E6321C] tracking-[0.2em] mb-2">
-                  SELF-SERVICE HUB
+                <div className="text-[10px] font-bold uppercase text-[#E6321C] tracking-[0.2em] mb-2">
+                  Self-Service Hub
                 </div>
-                <h3 className="text-2xl font-extrabold uppercase tracking-tight text-[#171717] mb-3">
+                <h3 className="font-script text-3xl text-[#0F3540] mb-3">
                   Manage or Exchange Orders
                 </h3>
                 <p className="text-[#6F6A63] text-[13px] leading-[1.8] mb-6">
@@ -581,12 +581,12 @@ export function ReturnsRefundsPage() {
             </div>
 
             {/* Action 2: Atelier Concierge Desk */}
-            <div className="p-8 sm:p-10 bg-[#EDE0CC] border border-[#DDD3C5] rounded-[2px] flex flex-col justify-between">
+            <div className="p-8 sm:p-10 bg-[#FAF6EE] border border-[#DDD3C5] rounded-2xl flex flex-col justify-between shadow-sm">
               <div>
-                <div className="font-mono text-[10px] font-bold uppercase text-[#171717] tracking-[0.2em] mb-2">
-                  ATELIER ASSISTANCE
+                <div className="text-[10px] font-bold uppercase text-[#E6321C] tracking-[0.2em] mb-2">
+                  Atelier Assistance
                 </div>
-                <h3 className="text-2xl font-extrabold uppercase tracking-tight text-[#171717] mb-3">
+                <h3 className="font-script text-3xl text-[#0F3540] mb-3">
                   Direct Tailor Support Desk
                 </h3>
                 <p className="text-[#6F6A63] text-[13px] leading-[1.8] mb-6">
@@ -595,31 +595,31 @@ export function ReturnsRefundsPage() {
 
                 <div className="space-y-4 text-[12px] mb-8">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[#171717] text-white flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#0F3540] text-white flex items-center justify-center shrink-0">
                       <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
                     </div>
                     <div>
-                      <div className="font-bold text-[#171717] uppercase">WhatsApp Concierge (Fastest)</div>
+                      <div className="font-bold text-[#0F3540] uppercase">WhatsApp Concierge (Fastest)</div>
                       <div className="text-[#6F6A63] font-mono text-[11px]"><a href="https://wa.me/917981787317" target="_blank" rel="noopener noreferrer" className="underline">+91 79817 87317</a> • 9:00 AM – 9:00 PM IST</div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[#171717] text-white flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#0F3540] text-white flex items-center justify-center shrink-0">
                       <Mail className="w-4 h-4 text-white" />
                     </div>
                     <div>
-                      <div className="font-bold text-[#171717] uppercase">Official Email Inquiries</div>
+                      <div className="font-bold text-[#0F3540] uppercase">Official Email Inquiries</div>
                       <div className="text-[#6F6A63] font-mono text-[11px]">bingooo.sklm@gmail.com • 24-hour response</div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[#171717] text-white flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#0F3540] text-white flex items-center justify-center shrink-0">
                       <MapPin className="w-4 h-4 text-[#E6321C]" />
                     </div>
                     <div>
-                      <div className="font-bold text-[#171717] uppercase">Atelier Dispatch Workshop</div>
+                      <div className="font-bold text-[#0F3540] uppercase">Atelier Dispatch Workshop</div>
                       <div className="text-[#6F6A63] font-mono text-[11px]">Srikakulam, Andhra Pradesh 532410, India</div>
                     </div>
                   </div>
@@ -632,10 +632,10 @@ export function ReturnsRefundsPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => triggerHaptic('medium')}
-                  className="btn btn-black inline-flex items-center gap-2 w-full sm:w-auto"
+                  className="rounded-full bg-[#0F3540] hover:bg-[#0B2831] text-white px-6 py-3 text-xs font-semibold inline-flex items-center justify-center gap-2 w-full sm:w-auto transition-colors shadow-sm"
                 >
                   <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
-                  <span>START WHATSAPP CHAT</span>
+                  <span>Start WhatsApp Chat</span>
                 </a>
               </div>
             </div>
@@ -670,18 +670,18 @@ export function ReturnsRefundsPage() {
       {/* =======================================================
            BOTTOM CALLOUT BANNER (Atelier Red)
       ======================================================= */}
-      <section className="py-20 lg:py-24 px-5 bg-[#E6321C] text-white text-center">
+      <section className="py-20 lg:py-24 px-5 bg-[#0F3540] text-white text-center">
         <div className="container-bingooo max-w-[800px] mx-auto">
-          <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-white/80 mb-3 font-mono">
-            DOORSTEP REVERSE LOGISTICS
+          <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#F7EEDB]/80 mb-3">
+            Doorstep Reverse Logistics
           </div>
 
-          <h2 className="my-2 mb-6 text-[clamp(38px,6vw,84px)] leading-[0.88] font-extrabold tracking-[-0.07em] uppercase text-white">
-            NEED A SIZE SWAP<br />
-            OR RAPID REFUND?
+          <h2 className="my-2 mb-6 font-script text-[clamp(38px,6vw,74px)] leading-[1.04] text-white">
+            Need a Size Swap<br />
+            or Rapid Refund?
           </h2>
 
-          <p className="max-w-[480px] mx-auto mb-8 text-white/90 text-[13px] leading-[1.8]">
+          <p className="max-w-[480px] mx-auto mb-8 text-[#F7EEDB]/85 text-[13px] leading-[1.8]">
             We will book your reverse courier within minutes. Experience zero-friction service from India's heavyweight custom apparel atelier.
           </p>
 
@@ -689,10 +689,10 @@ export function ReturnsRefundsPage() {
             <Link
               to="/account/orders"
               onClick={() => triggerHaptic('medium')}
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-8 rounded-[2px] bg-[#171717] text-white text-[11px] font-extrabold uppercase tracking-wider hover:bg-black hover:-translate-y-0.5 transition-all shadow-md"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-8 rounded-full bg-white text-[#0F3540] text-xs font-bold uppercase tracking-wider hover:bg-[#FAF6EE] hover:-translate-y-0.5 transition-all shadow-md"
             >
               <PackageCheck className="w-4 h-4" />
-              <span>MANAGE MY ORDERS →</span>
+              <span>Manage My Orders →</span>
             </Link>
 
             <a
@@ -700,11 +700,11 @@ export function ReturnsRefundsPage() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => triggerHaptic('medium')}
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-8 rounded-[2px] bg-white text-[#171717] text-[11px] font-extrabold uppercase tracking-wider hover:bg-[#F7EEDB] hover:-translate-y-0.5 transition-all shadow-md"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-8 rounded-full border border-white/25 bg-white/10 text-white text-xs font-bold uppercase tracking-wider hover:bg-white/20 hover:-translate-y-0.5 transition-all shadow-md"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
-              <span>WHATSAPP CONCIERGE</span>
-              <ExternalLink className="w-3 h-3 text-[#6F6A63]" />
+              <span>WhatsApp Concierge</span>
+              <ExternalLink className="w-3 h-3 text-white/75" />
             </a>
           </div>
         </div>

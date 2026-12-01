@@ -40,20 +40,20 @@ export function ProductDeliveryTimeline({ className = '' }: ProductDeliveryTimel
 
   return (
     <div
-      className={`w-full my-7 py-5 border-y border-[#ddd3c5]/70 select-none ${className}`}
+      className={`w-full my-7 py-5 border-y border-[#DDD3C5]/70 select-none ${className}`}
       aria-label="Order and delivery estimated timeline"
     >
       <div className="relative w-full">
         {/* Connecting horizontal lines between circular icon badges */}
         {/* Line 1: Ordered -> Order Ready */}
         <div
-          className="absolute top-[22px] sm:top-[24px] left-[calc(16.67%+28px)] right-[calc(50%+28px)] h-[2.5px] bg-[#171717] -translate-y-1/2 z-0 pointer-events-none"
+          className="absolute top-[22px] sm:top-[24px] left-[calc(16.67%+28px)] right-[calc(50%+28px)] h-[2px] bg-[#0F3540]/35 -translate-y-1/2 z-0 pointer-events-none"
           aria-hidden="true"
         />
 
         {/* Line 2: Order Ready -> Delivered */}
         <div
-          className="absolute top-[22px] sm:top-[24px] left-[calc(50%+28px)] right-[calc(16.67%+28px)] h-[2.5px] bg-[#171717] -translate-y-1/2 z-0 pointer-events-none"
+          className="absolute top-[22px] sm:top-[24px] left-[calc(50%+28px)] right-[calc(16.67%+28px)] h-[2px] bg-[#0F3540]/35 -translate-y-1/2 z-0 pointer-events-none"
           aria-hidden="true"
         />
 
@@ -62,7 +62,7 @@ export function ProductDeliveryTimeline({ className = '' }: ProductDeliveryTimel
           {/* Step 1: Ordered */}
           <div className="flex flex-col items-center text-center z-10 px-1">
             <div
-              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#171717] text-white flex items-center justify-center shadow-xs shrink-0 transition-transform hover:scale-105"
+              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#0F3540] text-white flex items-center justify-center shadow-xs shrink-0 transition-transform hover:scale-105"
               title="Order placed"
             >
               <ShoppingBag className="w-5 h-5 text-white" strokeWidth={2} />
@@ -71,7 +71,7 @@ export function ProductDeliveryTimeline({ className = '' }: ProductDeliveryTimel
               Ordered
             </span>
             <span
-              className="mt-1 text-[11px] sm:text-[12px] text-[#171717] font-medium underline decoration-dotted decoration-1 underline-offset-[3px]"
+              className="mt-1 text-[11px] sm:text-[12px] text-[#5C574F] font-medium underline decoration-dotted decoration-1 underline-offset-[3px]"
               title={`Ordered on ${orderedDate}`}
             >
               {orderedDate}
@@ -81,7 +81,7 @@ export function ProductDeliveryTimeline({ className = '' }: ProductDeliveryTimel
           {/* Step 2: Order Ready */}
           <div className="flex flex-col items-center text-center z-10 px-1">
             <div
-              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#171717] text-white flex items-center justify-center shadow-xs shrink-0 transition-transform hover:scale-105"
+              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#0F3540] text-white flex items-center justify-center shadow-xs shrink-0 transition-transform hover:scale-105"
               title="Order handcrafted and packed"
             >
               <Truck className="w-5 h-5 text-white" strokeWidth={2} />
@@ -90,7 +90,7 @@ export function ProductDeliveryTimeline({ className = '' }: ProductDeliveryTimel
               Order Ready
             </span>
             <span
-              className="mt-1 text-[11px] sm:text-[12px] text-[#171717] font-medium underline decoration-dotted decoration-1 underline-offset-[3px]"
+              className="mt-1 text-[11px] sm:text-[12px] text-[#5C574F] font-medium underline decoration-dotted decoration-1 underline-offset-[3px]"
               title={`Dispatched between ${orderReadyDate}`}
             >
               {orderReadyDate}
@@ -100,16 +100,16 @@ export function ProductDeliveryTimeline({ className = '' }: ProductDeliveryTimel
           {/* Step 3: Delivered */}
           <div className="flex flex-col items-center text-center z-10 px-1">
             <div
-              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#171717] text-white flex items-center justify-center shadow-xs shrink-0 transition-transform hover:scale-105"
+              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#0F3540] text-white flex items-center justify-center shadow-xs shrink-0 transition-transform hover:scale-105"
               title="Estimated doorstep delivery"
             >
-              <MapPin className="w-5 h-5 text-white fill-white stroke-[#171717]" strokeWidth={1.5} />
+              <MapPin className="w-5 h-5 text-white fill-white stroke-[#0F3540]" strokeWidth={1.5} />
             </div>
             <span className="mt-2.5 sm:mt-3 text-[12px] sm:text-[13px] font-bold text-[#171717] tracking-tight leading-tight">
               Delivered
             </span>
             <span
-              className="mt-1 text-[11px] sm:text-[12px] text-[#171717] font-medium underline decoration-dotted decoration-1 underline-offset-[3px]"
+              className="mt-1 text-[11px] sm:text-[12px] text-[#5C574F] font-medium underline decoration-dotted decoration-1 underline-offset-[3px]"
               title={`Expected delivery ${deliveredDate}`}
             >
               {deliveredDate}

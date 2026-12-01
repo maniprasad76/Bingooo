@@ -39,7 +39,7 @@ import {
   localBusinessSchema,
   GOOGLE_MAPS_STORE_URL,
 } from '../src/lib/seo/catalog-seo.mjs';
-import { ABOUT_HERO_SIZES, ABOUT_HERO_WIDTHS, HERO_SIZES, HERO_WIDTHS } from '../src/lib/hero-image.mjs';
+import { ABOUT_HERO_SIZES, ABOUT_HERO_WIDTHS } from '../src/lib/hero-image.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '../dist');
@@ -454,10 +454,8 @@ const homeHtml = renderPage({
   description: stripHtml(builtHtml.match(/<meta name="description" content="([^"]*)"/)?.[1] || '').replace(/&amp;/g, '&'),
   canonical: `${SITE_URL}/`,
   keepHomeFaq: true,
-  // The hero photo is the homepage's largest paint, but the app only renders it once
-  // its JavaScript has loaded; preloading starts the download straight away. Browsers
-  // without AVIF skip this and fetch the WebP when the page renders.
-  extraHead: [imagePreload('hero', HERO_WIDTHS, HERO_SIZES)],
+  // Preload the primary storybook meadow artwork straight away for instant hero paint.
+  extraHead: ['<link rel="preload" as="image" href="/art/hero-meadow.jpg" fetchpriority="high" />'],
   bodyHtml: `<h1>Bingooo — Heavyweight Oversized T-Shirts &amp; Streetwear in India</h1><p>240–280 GSM combed cotton oversized t-shirts, hoodies and custom printing, made in Srikakulam, Andhra Pradesh.</p>${policyList()}${catalogOverview(categories, productsByCategory, products)}<p><a href="/shop">Shop all</a> · <a href="/customize">Design your own</a> · <a href="/faq">FAQ</a></p>`,
 });
 fs.writeFileSync(TEMPLATE_PATH, homeHtml, 'utf-8');

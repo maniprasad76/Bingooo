@@ -6,7 +6,7 @@ import { triggerHaptic } from '../lib/native/capacitorBridge';
 
 export function PrivacyPolicyPage() {
   return (
-    <main className="bg-[#f7eedb] text-[#171717] font-sans antialiased">
+    <main className="bg-[#F7EEDB] text-[#171717] font-sans antialiased">
       <SEO
         title="Privacy Policy — BINGOOO"
         description="Learn how Bingooo protects your personal information, secures payment transactions, and safeguards custom design studio uploads."
@@ -17,19 +17,19 @@ export function PrivacyPolicyPage() {
       {/* =======================================================
            HERO SECTION (Matching AboutPage Spacing & Layout)
       ======================================================= */}
-      <section className="min-h-[600px] lg:min-h-[650px] grid grid-cols-1 lg:grid-cols-[45%_55%] bg-[#f7eedb]">
+      <section className="min-h-[600px] lg:min-h-[650px] grid grid-cols-1 lg:grid-cols-[45%_55%] bg-[#F7EEDB]">
         <div className="flex flex-col justify-center py-[65px] px-6 sm:px-10 lg:py-[clamp(50px,8vw,110px)] lg:px-[clamp(25px,6vw,90px)]">
           <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#171717] mb-3">
             BINGOOO / PRIVACY & DATA ETHICS
           </div>
 
-          <h1 className="my-3 mb-6 text-[clamp(52px,7vw,105px)] font-extrabold leading-[0.84] tracking-[-0.075em] uppercase">
-            <span className="block">YOUR DATA.</span>
-            <span className="block">YOUR TRUST.</span>
-            <span className="block text-[#e6321c]">OUR PROMISE.</span>
+          <h1 className="my-3 mb-6 font-script text-[clamp(48px,6.5vw,92px)] leading-[1.04] text-[#0F3540]">
+            <span className="block">Your Data.</span>
+            <span className="block">Your Trust.</span>
+            <span className="block text-[#E6321C]">Our Promise.</span>
           </h1>
 
-          <p className="max-w-[440px] m-0 mb-[30px] text-[#6f6a63] text-[13px] leading-[1.8]">
+          <p className="max-w-[440px] m-0 mb-[30px] text-[#6F6A63] text-[13px] leading-[1.8]">
             At BINGOOO, we treat your personal data with the exact same craftsmanship, integrity, and respect that goes into our heavyweight 240 GSM garments.
           </p>
 
@@ -37,14 +37,14 @@ export function PrivacyPolicyPage() {
             <a
               href="#policy-details"
               onClick={() => triggerHaptic('light')}
-              className="inline-flex items-center justify-center min-h-[48px] px-[23px] rounded-[7px] bg-[#171717] text-white text-[10px] font-bold uppercase tracking-wider hover:bg-black hover:-translate-y-0.5 transition-all cursor-pointer"
+              className="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-[#0F3540] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#0B2831] hover:-translate-y-0.5 transition-all cursor-pointer shadow-sm"
             >
-              READ POLICY ↓
+              Read Policy ↓
             </a>
           </div>
         </div>
 
-        <div className="h-[400px] sm:h-[500px] lg:h-auto overflow-hidden bg-[#ede0cc]">
+        <div className="h-[400px] sm:h-[500px] lg:h-auto overflow-hidden bg-[#EDE0CC]">
           <Picture
             image={IMAGES.privacyHero}
             sizes="(min-width: 1024px) 55vw, 100vw"
@@ -56,17 +56,17 @@ export function PrivacyPolicyPage() {
       </section>
 
       {/* =======================================================
-           STATEMENT (Dark Full-Width Punchline Banner)
+           STATEMENT (Teal Full-Width Punchline Banner)
       ======================================================= */}
-      <section className="py-[clamp(75px,10vw,145px)] px-5 bg-[#171717] text-white text-center">
-        <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#aaaaaa] mb-4">
-          OUR PRIVACY STANDARD
+      <section className="py-[clamp(65px,8vw,120px)] px-5 bg-[#0F3540] text-white text-center">
+        <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#F7EEDB]/75 mb-4">
+          Our Privacy Standard
         </div>
 
-        <h2 className="max-w-[1000px] mx-auto m-0 text-[clamp(40px,7vw,88px)] leading-[0.9] font-extrabold tracking-[-0.07em] uppercase text-white">
-          WE DON'T SELL YOUR <span className="text-[#e6321c]">DATA.</span><br />
-          WE DON'T COMPROMISE YOUR <span className="text-[#e6321c]">TRUST.</span><br />
-          ZERO ADS. ZERO SPAM.
+        <h2 className="max-w-[1000px] mx-auto m-0 font-script text-[clamp(38px,6.2vw,76px)] leading-[1.06] text-white">
+          We don't sell your <span className="text-[#F7EEDB]">data.</span><br />
+          We don't compromise your <span className="text-[#F7EEDB]">trust.</span><br />
+          Zero ads. Zero spam.
         </h2>
       </section>
 
@@ -75,35 +75,35 @@ export function PrivacyPolicyPage() {
       ======================================================= */}
       <section className="py-[clamp(70px,9vw,120px)]" id="policy-details">
         <div className="container-bingooo grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-[clamp(50px,9vw,140px)] items-center">
-          <div className="aspect-[4/5] overflow-hidden bg-[#ede0cc] max-w-[600px] mx-auto lg:mx-0 w-full">
+          <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-[#EDE0CC] max-w-[600px] mx-auto lg:mx-0 w-full shadow-sm">
             <Picture
               image={IMAGES.privacyHero}
               sizes="(min-width: 1024px) 45vw, 100vw"
               alt="Bingooo data ethics"
-              className="w-full h-full object-cover grayscale"
+              className="w-full h-full object-cover"
             />
           </div>
 
           <div>
-            <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6f6a63] mb-2.5">
-              THE PHILOSOPHY
+            <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#E6321C] mb-2.5">
+              The Philosophy
             </div>
 
-            <h2 className="my-2.5 mb-6 text-[clamp(40px,5vw,70px)] leading-[0.88] font-extrabold tracking-[-0.065em] uppercase">
-              HONEST.<br />
-              SIMPLE.<br />
-              <span className="text-[#e6321c]">PROTECTED.</span>
+            <h2 className="my-2.5 mb-6 font-script text-[clamp(38px,5vw,64px)] leading-[1.04] text-[#0F3540]">
+              Honest.<br />
+              Simple.<br />
+              <span className="text-[#E6321C]">Protected.</span>
             </h2>
 
-            <p className="max-w-[600px] m-0 mb-[18px] text-[#6f6a63] text-[13px] leading-[1.85]">
+            <p className="max-w-[600px] m-0 mb-[18px] text-[#6F6A63] text-[13px] leading-[1.85]">
               Modern commerce has made customer data complicated. At BINGOOO, we believe the best privacy policy is simple: we only ask for the information required to build, tailor, and deliver your clothing.
             </p>
 
-            <p className="max-w-[600px] m-0 mb-[18px] text-[#6f6a63] text-[13px] leading-[1.85]">
+            <p className="max-w-[600px] m-0 mb-[18px] text-[#6F6A63] text-[13px] leading-[1.85]">
               Your phone number is used for real-time dispatch alerts, not marketing cold calls. Your address is used solely by our logistics partners to deliver your package directly to your doorstep.
             </p>
 
-            <p className="max-w-[600px] m-0 mb-[18px] text-[#6f6a63] text-[13px] leading-[1.85]">
+            <p className="max-w-[600px] m-0 mb-[18px] text-[#6F6A63] text-[13px] leading-[1.85]">
               You have full ownership of your data at all times. You can inspect, update, or permanently delete your account records with a single request.
             </p>
 
@@ -119,30 +119,30 @@ export function PrivacyPolicyPage() {
       ======================================================= */}
       <section className="pb-[110px]">
         <div className="container-bingooo">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-[#ddd3c5]">
-            <div className="p-[35px_25px] border-b sm:border-b-0 sm:border-r border-[#ddd3c5]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-[#DDD3C5]">
+            <div className="p-[35px_25px] border-b sm:border-b-0 sm:border-r border-[#DDD3C5]">
               <div className="text-[clamp(35px,4vw,58px)] font-extrabold tracking-[-0.06em]">
                 256-BIT
               </div>
-              <div className="mt-[7px] text-[#6f6a63] text-[9px] font-semibold uppercase tracking-[0.12em]">
+              <div className="mt-[7px] text-[#6F6A63] text-[9px] font-semibold uppercase tracking-[0.12em]">
                 SSL Bank-Grade Encryption
               </div>
             </div>
 
-            <div className="p-[35px_25px] border-b sm:border-b-0 lg:border-r border-[#ddd3c5]">
+            <div className="p-[35px_25px] border-b sm:border-b-0 lg:border-r border-[#DDD3C5]">
               <div className="text-[clamp(35px,4vw,58px)] font-extrabold tracking-[-0.06em]">
                 0%
               </div>
-              <div className="mt-[7px] text-[#6f6a63] text-[9px] font-semibold uppercase tracking-[0.12em]">
+              <div className="mt-[7px] text-[#6F6A63] text-[9px] font-semibold uppercase tracking-[0.12em]">
                 Raw Card Details Stored
               </div>
             </div>
 
-            <div className="p-[35px_25px] border-b sm:border-b-0 sm:border-r border-[#ddd3c5]">
+            <div className="p-[35px_25px] border-b sm:border-b-0 sm:border-r border-[#DDD3C5]">
               <div className="text-[clamp(35px,4vw,58px)] font-extrabold tracking-[-0.06em]">
                 100%
               </div>
-              <div className="mt-[7px] text-[#6f6a63] text-[9px] font-semibold uppercase tracking-[0.12em]">
+              <div className="mt-[7px] text-[#6F6A63] text-[9px] font-semibold uppercase tracking-[0.12em]">
                 Artwork IP Belongs To You
               </div>
             </div>
@@ -151,7 +151,7 @@ export function PrivacyPolicyPage() {
               <div className="text-[clamp(35px,4vw,58px)] font-extrabold tracking-[-0.06em] text-[#e6321c]">
                 YOU
               </div>
-              <div className="mt-[7px] text-[#6f6a63] text-[9px] font-semibold uppercase tracking-[0.12em]">
+              <div className="mt-[7px] text-[#6F6A63] text-[9px] font-semibold uppercase tracking-[0.12em]">
                 Full Right To Erasure
               </div>
             </div>
@@ -162,27 +162,26 @@ export function PrivacyPolicyPage() {
       {/* =======================================================
            OUR VALUES / CORE PRINCIPLES
       ======================================================= */}
-      <section className="py-[100px] bg-[#ede0cc]">
+      <section className="py-[100px] bg-[#EDE0CC]">
         <div className="container-bingooo">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-[45px] gap-4">
             <div>
-              <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6f6a63] mb-2">
+              <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6F6A63] mb-2">
                 OUR THREE PILLARS
               </div>
 
-              <h2 className="m-0 text-[clamp(40px,5vw,68px)] leading-[0.88] font-extrabold tracking-[-0.065em] uppercase">
-                HOW WE<br />
-                GUARD YOU.
+              <h2 className="m-0 font-script text-[clamp(36px,5vw,60px)] leading-[1.04] text-[#0F3540]">
+                How We Guard You.
               </h2>
             </div>
 
-            <p className="max-w-[330px] m-0 text-[#6f6a63] text-[11px] leading-[1.7]">
+            <p className="max-w-[330px] m-0 text-[#6F6A63] text-[11px] leading-[1.7]">
               Three clear commitments govern how we collect, store, and secure your personal data.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-[1px] bg-[#ddd3c5]">
-            <article className="min-h-[300px] p-[35px] bg-[#f7eedb] flex flex-col justify-between">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-[1px] bg-[#DDD3C5]">
+            <article className="min-h-[300px] p-[35px] bg-[#F7EEDB] flex flex-col justify-between">
               <div>
                 <div className="text-[#e6321c] font-mono text-[11px] font-bold">
                   01
@@ -191,12 +190,12 @@ export function PrivacyPolicyPage() {
                   Encrypted Payments
                 </h3>
               </div>
-              <p className="max-w-[300px] m-0 text-[#6f6a63] text-[11px] leading-[1.7]">
+              <p className="max-w-[300px] m-0 text-[#6F6A63] text-[11px] leading-[1.7]">
                 We use Razorpay PCI-DSS Level 1 certified gateways. BINGOOO never handles, logs, or stores your credit/debit card numbers or netbanking passwords.
               </p>
             </article>
 
-            <article className="min-h-[300px] p-[35px] bg-[#f7eedb] flex flex-col justify-between">
+            <article className="min-h-[300px] p-[35px] bg-[#F7EEDB] flex flex-col justify-between">
               <div>
                 <div className="text-[#e6321c] font-mono text-[11px] font-bold">
                   02
@@ -205,12 +204,12 @@ export function PrivacyPolicyPage() {
                   Custom Studio Vault
                 </h3>
               </div>
-              <p className="max-w-[300px] m-0 text-[#6f6a63] text-[11px] leading-[1.7]">
+              <p className="max-w-[300px] m-0 text-[#6F6A63] text-[11px] leading-[1.7]">
                 Artwork and typography uploaded to our Custom Studio remain strictly confidential. Your designs are used solely to produce your custom piece.
               </p>
             </article>
 
-            <article className="min-h-[300px] p-[35px] bg-[#f7eedb] flex flex-col justify-between">
+            <article className="min-h-[300px] p-[35px] bg-[#F7EEDB] flex flex-col justify-between">
               <div>
                 <div className="text-[#e6321c] font-mono text-[11px] font-bold">
                   03
@@ -219,7 +218,7 @@ export function PrivacyPolicyPage() {
                   Zero Data Brokering
                 </h3>
               </div>
-              <p className="max-w-[300px] m-0 text-[#6f6a63] text-[11px] leading-[1.7]">
+              <p className="max-w-[300px] m-0 text-[#6F6A63] text-[11px] leading-[1.7]">
                 We never monetize your identity. We do not sell, license, or rent your email or phone number to data aggregators or third-party marketing networks.
               </p>
             </article>
@@ -240,17 +239,17 @@ export function PrivacyPolicyPage() {
           />
         </div>
 
-        <div className="flex flex-col justify-center p-[45px_24px] sm:p-[clamp(45px,7vw,100px)] bg-[#171717] text-white">
-          <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#e6321c] mb-3">
-            INTELLECTUAL PROPERTY & UPLOADS
+        <div className="flex flex-col justify-center p-[45px_24px] sm:p-[clamp(45px,7vw,100px)] bg-[#0F3540] text-white">
+          <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#F7EEDB]/80 mb-3">
+            Intellectual Property &amp; Uploads
           </div>
 
-          <h2 className="my-3 mb-5 text-[clamp(40px,5vw,70px)] font-extrabold leading-[0.88] tracking-[-0.065em] uppercase text-white">
-            YOUR ARTWORK.<br />
-            YOUR RIGHTS.
+          <h2 className="my-3 mb-5 font-script text-[clamp(38px,5vw,64px)] leading-[1.04] text-white">
+            Your Artwork.<br />
+            Your Rights.
           </h2>
 
-          <p className="max-w-[410px] m-0 mb-[30px] text-[#aaa7a1] text-[12px] leading-[1.8]">
+          <p className="max-w-[410px] m-0 mb-[30px] text-[#F7EEDB]/85 text-[13px] leading-[1.8]">
             When you upload illustrations, band logos, or custom text to our Custom Studio, you retain 100% of your copyright. We do not exhibit or reproduce your graphics on public collections without your written consent.
           </p>
 
@@ -258,9 +257,9 @@ export function PrivacyPolicyPage() {
             <Link
               to="/shop"
               onClick={() => triggerHaptic('medium')}
-              className="inline-flex items-center justify-center min-h-[48px] px-[23px] rounded-[7px] bg-[#e6321c] text-white text-[10px] font-bold uppercase tracking-wider hover:bg-[#b91f12] hover:-translate-y-0.5 transition-all"
+              className="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-white text-[#0F3540] text-xs font-bold uppercase tracking-wider hover:bg-[#FAF6EE] hover:-translate-y-0.5 transition-all shadow-sm"
             >
-              EXPLORE THE ATELIER →
+              Explore the Atelier →
             </Link>
           </div>
         </div>
@@ -272,24 +271,24 @@ export function PrivacyPolicyPage() {
       <section className="py-[100px] sm:py-[120px]">
         <div className="container-bingooo max-w-[1000px] mx-auto">
           <div className="text-center mb-[60px]">
-            <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6f6a63] mb-2.5">
+            <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6F6A63] mb-2.5">
               LEGAL CLAUSES
             </div>
             <h2 className="my-2.5 text-[clamp(35px,5vw,65px)] font-extrabold leading-[0.9] tracking-[-0.06em] uppercase">
               POLICY SPECIFICATIONS
             </h2>
-            <p className="text-[11px] font-mono text-[#6f6a63] mt-3">
+            <p className="text-[11px] font-mono text-[#6F6A63] mt-3">
               Last Updated: September 2026 • Compliant with DPDPA 2023 & IT Act India
             </p>
           </div>
 
-          <div className="divide-y divide-[#ddd3c5] border-t border-b border-[#ddd3c5]">
+          <div className="divide-y divide-[#DDD3C5] border-t border-b border-[#DDD3C5]">
             {/* Clause 1 */}
             <article className="py-10 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-6 items-start">
               <div className="font-mono text-[11px] font-bold uppercase text-[#171717] tracking-wider">
                 01. DATA WE COLLECT
               </div>
-              <div className="space-y-3 text-[13px] leading-[1.8] text-[#6f6a63]">
+              <div className="space-y-3 text-[13px] leading-[1.8] text-[#6F6A63]">
                 <p>
                   <strong className="text-[#171717]">Identity & Contact:</strong> Full name, verified mobile number, email address, and doorstep shipping location for courier transit across India.
                 </p>
@@ -307,7 +306,7 @@ export function PrivacyPolicyPage() {
               <div className="font-mono text-[11px] font-bold uppercase text-[#171717] tracking-wider">
                 02. PURPOSE & USE
               </div>
-              <div className="space-y-3 text-[13px] leading-[1.8] text-[#6f6a63]">
+              <div className="space-y-3 text-[13px] leading-[1.8] text-[#6F6A63]">
                 <p>
                   We utilize your collected records strictly for:
                 </p>
@@ -325,7 +324,7 @@ export function PrivacyPolicyPage() {
               <div className="font-mono text-[11px] font-bold uppercase text-[#171717] tracking-wider">
                 03. PAYMENT INTEGRITY
               </div>
-              <div className="space-y-3 text-[13px] leading-[1.8] text-[#6f6a63]">
+              <div className="space-y-3 text-[13px] leading-[1.8] text-[#6F6A63]">
                 <p>
                   All digital payments (UPI, Credit Cards, Debit Cards, Net Banking) are conducted through certified PCI-DSS Level 1 compliant gateway partners (Razorpay).
                 </p>
@@ -340,7 +339,7 @@ export function PrivacyPolicyPage() {
               <div className="font-mono text-[11px] font-bold uppercase text-[#171717] tracking-wider">
                 04. COOKIES & SESSIONS
               </div>
-              <div className="space-y-3 text-[13px] leading-[1.8] text-[#6f6a63]">
+              <div className="space-y-3 text-[13px] leading-[1.8] text-[#6F6A63]">
                 <p>
                   We use strictly essential cookies and local storage tokens to retain your active shopping bag, preserve wishlist selections, and keep you securely signed in to your account.
                 </p>
@@ -355,7 +354,7 @@ export function PrivacyPolicyPage() {
               <div className="font-mono text-[11px] font-bold uppercase text-[#171717] tracking-wider">
                 05. RETENTION & IN-APP ACCOUNT DELETION
               </div>
-              <div className="space-y-3 text-[13px] leading-[1.8] text-[#6f6a63]">
+              <div className="space-y-3 text-[13px] leading-[1.8] text-[#6F6A63]">
                 <p>
                   Your profile and custom design studio configurations remain preserved in your account for easy reorders. You have the absolute right to request complete data erasure at any time.
                 </p>
@@ -370,7 +369,7 @@ export function PrivacyPolicyPage() {
               <div className="font-mono text-[11px] font-bold uppercase text-[#171717] tracking-wider">
                 06. YOUR RIGHTS (DPDPA 2023)
               </div>
-              <div className="space-y-3 text-[13px] leading-[1.8] text-[#6f6a63]">
+              <div className="space-y-3 text-[13px] leading-[1.8] text-[#6F6A63]">
                 <p>
                   Under the Digital Personal Data Protection Act (DPDPA 2023) and global store standards, you hold the right to:
                 </p>
@@ -390,47 +389,45 @@ export function PrivacyPolicyPage() {
       {/* =======================================================
            MANIFESTO BANNER (Matching AboutPage Style)
       ======================================================= */}
-      <section className="py-[110px] px-5 bg-[#f7eedb] border-t border-[#ddd3c5]">
+      <section className="py-[110px] px-5 bg-[#F7EEDB] border-t border-[#DDD3C5]">
         <div className="max-w-[1100px] mx-auto text-center">
-          <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6f6a63] mb-2.5">
+          <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6F6A63] mb-2.5">
             THE BINGOOO PRIVACY CHARTER
           </div>
 
-          <h2 className="my-2.5 mb-[35px] text-[clamp(42px,6vw,80px)] leading-[0.9] font-extrabold tracking-[-0.07em] uppercase">
-            INTEGRITY IN<br />
-            <span className="text-[#e6321c]">EVERY</span><br />
-            THREAD.
+          <h2 className="my-2.5 mb-[35px] font-script text-[clamp(40px,6vw,72px)] leading-[1.04] text-[#0F3540]">
+            Integrity in <span className="text-[#E6321C]">Every</span> Thread.
           </h2>
 
-          <p className="max-w-[650px] mx-auto text-[#6f6a63] text-[13px] leading-[1.8]">
+          <p className="max-w-[650px] mx-auto text-[#6F6A63] text-[13px] leading-[1.8]">
             Trust isn't an afterthought or fine print. It is the bedrock of our relationship with you. We protect your privacy with the same uncompromising standard we hold for every single stitch.
           </p>
         </div>
       </section>
 
       {/* =======================================================
-           FINAL CTA (Red Full-Width Banner Matching AboutPage)
+           FINAL CTA (Teal Full-Width Banner)
       ======================================================= */}
-      <section className="py-[100px] px-5 bg-[#e6321c] text-white text-center">
-        <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-white/80 mb-2">
-          NEED ASSISTANCE?
+      <section className="py-[100px] px-5 bg-[#0F3540] text-white text-center">
+        <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#F7EEDB]/80 mb-2">
+          Need Assistance?
         </div>
 
-        <h2 className="my-2 mb-[25px] text-[clamp(45px,7vw,90px)] leading-[0.85] font-extrabold tracking-[-0.07em] uppercase text-white">
-          HAVE A QUESTION<br />
-          ABOUT YOUR PRIVACY?
+        <h2 className="my-2 mb-[25px] font-script text-[clamp(42px,6.5vw,76px)] leading-[1.04] text-white">
+          Have a Question<br />
+          About Your Privacy?
         </h2>
 
-        <p className="max-w-[480px] mx-auto mb-[30px] text-white/90 text-[12px] leading-[1.7]">
+        <p className="max-w-[480px] mx-auto mb-[30px] text-[#F7EEDB]/85 text-[13px] leading-[1.7]">
           Our dedicated data concierge and grievance desk in Srikakulam are here to assist with any access, update or erasure requests.
         </p>
 
         <Link
           to="/contact"
           onClick={() => triggerHaptic('medium')}
-          className="inline-flex items-center justify-center min-h-[48px] px-[23px] rounded-[7px] bg-[#171717] text-white text-[10px] font-bold uppercase tracking-wider hover:bg-black hover:-translate-y-0.5 transition-all"
+          className="inline-flex items-center justify-center min-h-[48px] px-8 rounded-full bg-white text-[#0F3540] text-xs font-bold uppercase tracking-wider hover:bg-[#FAF6EE] hover:-translate-y-0.5 transition-all shadow-sm"
         >
-          TALK TO OUR PRIVACY CONCIERGE →
+          Talk to Our Privacy Concierge →
         </Link>
       </section>
     </main>

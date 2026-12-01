@@ -74,25 +74,25 @@ function RecentlyViewedCard({
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="group flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-[2px] bg-white border border-[#DDD3C5] shadow-xs hover:shadow-md transition-all text-left"
+        className="group flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#DDD3C5] shadow-sm hover:shadow-md transition-all text-left"
       >
         <div className="flex items-center gap-4 min-w-0 w-full sm:w-auto">
           {/* Thumbnail */}
           <Link
             to={`/product/${item.slug}`}
-            className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-[2px] bg-[#EDE0CC] border border-[#DDD3C5] overflow-hidden shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform"
+            className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-xl bg-[#FAF6EE] border border-[#DDD3C5] overflow-hidden shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform"
           >
             {mainImage ? (
               <img loading="lazy" decoding="async" src={mainImage} alt={item.title} className="h-full w-full object-cover" />
             ) : (
-              <Shirt size={32} className="text-[#171717]/40" />
+              <Shirt size={32} className="text-[#0F3540]/40" />
             )}
           </Link>
 
           {/* Details */}
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap mb-1">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E6321C]">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#E6321C]">
                 {item.category?.name || 'Menswear'}
               </span>
               <span className="text-[#DDD3C5]">•</span>
@@ -101,21 +101,21 @@ function RecentlyViewedCard({
                 {formatRelativeTime(item.viewedAt)}
               </span>
               {item.customizationEnabled && (
-                <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#171717] text-white text-[9px] font-bold uppercase">
+                <span className="inline-flex items-center gap-0.5 px-2.5 py-0.5 rounded-full bg-[#0F3540] text-white text-[9px] font-bold uppercase">
                   <Sparkles size={9} /> Custom
                 </span>
               )}
             </div>
 
             <Link to={`/product/${item.slug}`}>
-              <h3 className="font-heading font-bold text-sm sm:text-base text-[#171717] hover:text-[#E6321C] transition-colors truncate">
+              <h3 className="font-bold text-sm sm:text-base text-[#0F3540] hover:text-[#E6321C] transition-colors truncate">
                 {item.title}
               </h3>
             </Link>
 
             <div className="mt-1 flex items-center gap-3">
               <div className="flex items-baseline gap-1.5">
-                <span className="font-heading font-extrabold text-sm sm:text-base text-[#171717]">
+                <span className="font-extrabold text-sm sm:text-base text-[#E6321C]">
                   ₹{item.basePrice.toLocaleString('en-IN')}
                 </span>
                 {item.compareAtPrice && item.compareAtPrice > item.basePrice && (
@@ -124,7 +124,7 @@ function RecentlyViewedCard({
                   </span>
                 )}
                 {discountPct && (
-                  <span className="text-[10px] font-bold text-[#E6321C] bg-[#FAF0EE] px-1.5 py-0.2 rounded">
+                  <span className="text-[10px] font-bold text-[#E6321C] bg-[#FAF0EE] px-2 py-0.5 rounded-full">
                     {discountPct}% OFF
                   </span>
                 )}
@@ -132,7 +132,7 @@ function RecentlyViewedCard({
 
               <div className="flex items-center gap-1 text-xs text-[#6F6A63]">
                 <Star size={12} className="fill-[#E6321C] text-[#E6321C]" />
-                <span className="font-bold text-[#171717]">{item.rating || 4.8}</span>
+                <span className="font-bold text-[#0F3540]">{item.rating || 4.8}</span>
               </div>
             </div>
           </div>
@@ -143,7 +143,7 @@ function RecentlyViewedCard({
           <button
             type="button"
             onClick={() => toggleWishlist(item.id, inWishlist)}
-            className="p-2.5 rounded-[2px] border border-[#DDD3C5] hover:border-[#E6321C] text-[#171717] hover:text-[#E6321C] transition-colors"
+            className="p-2.5 rounded-full border border-[#DDD3C5] hover:border-[#0F3540] text-[#0F3540] hover:text-[#E6321C] transition-colors"
             aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
           >
             <Heart size={16} className={inWishlist ? 'fill-[#E6321C] text-[#E6321C]' : ''} />
@@ -152,16 +152,16 @@ function RecentlyViewedCard({
           <button
             type="button"
             onClick={() => onAddToCart(item)}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-[2px] bg-[#E6321C] hover:bg-[#B91F12] text-white font-sans font-bold text-xs uppercase tracking-wider transition-colors shadow-xs"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0F3540] hover:bg-[#0B2831] text-white font-sans font-semibold text-xs uppercase tracking-wider transition-colors shadow-xs"
           >
             <ShoppingBag size={14} />
-            <span>ADD TO BAG</span>
+            <span>Add to Bag</span>
           </button>
 
           <button
             type="button"
             onClick={() => onRemove(item.id)}
-            className="p-2.5 rounded-[2px] border border-[#DDD3C5] hover:border-[#171717] text-[#6F6A63] hover:text-[#E6321C] transition-colors"
+            className="p-2.5 rounded-full border border-[#DDD3C5] hover:border-[#E6321C] text-[#6F6A63] hover:text-[#E6321C] transition-colors"
             title="Remove from history"
             aria-label={`Remove ${item.title} from recently viewed`}
           >
@@ -181,9 +181,9 @@ function RecentlyViewedCard({
       className="h-full"
     >
       <InteractiveTilt maxTilt={6} className="h-full">
-        <div className="group relative flex h-full flex-col justify-between rounded-[2px] bg-white border border-[#DDD3C5] p-3 sm:p-4 shadow-sm hover:shadow-md transition-all duration-300 text-left">
+        <div className="group relative flex h-full flex-col justify-between rounded-2xl bg-white border border-[#DDD3C5] p-3 sm:p-4 shadow-sm hover:shadow-md transition-all duration-300 text-left">
           {/* Top Image Box */}
-          <div className="relative aspect-[4/5] rounded-[2px] bg-[#EDE0CC] overflow-hidden flex items-center justify-center">
+          <div className="relative aspect-[4/5] rounded-xl bg-[#FAF6EE] overflow-hidden flex items-center justify-center">
             <Link
               to={`/product/${item.slug}`}
               className="w-full h-full flex items-center justify-center group-hover:scale-105 transition-transform duration-500"
@@ -197,8 +197,8 @@ function RecentlyViewedCard({
                 />
               ) : (
                 <div className="flex flex-col items-center justify-center p-4 text-center">
-                  <Shirt size={48} className="text-[#171717]/40 mb-2" />
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#6F6A63]">
+                  <Shirt size={48} className="text-[#0F3540]/40 mb-2" />
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#6F6A63]">
                     {item.title}
                   </span>
                 </div>
@@ -207,16 +207,16 @@ function RecentlyViewedCard({
 
             {/* Badges Top-Left */}
             <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10">
-              <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#171717] text-white text-[9px] font-mono font-bold uppercase tracking-wider shadow-xs">
-                ESSENTIAL
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0F3540] text-white text-[9px] font-bold uppercase tracking-wider shadow-xs">
+                Essential
               </span>
               {item.customizationEnabled && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#E6321C] text-white text-[9px] font-mono font-bold uppercase tracking-wider shadow-xs">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E6321C] text-white text-[9px] font-bold uppercase tracking-wider shadow-xs">
                   <Sparkles size={10} /> Custom
                 </span>
               )}
               {discountPct && (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#FAF0EE] text-[#B91F12] border border-[#F5C7C1] text-[9px] font-mono font-bold tracking-wider shadow-xs">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FAF0EE] text-[#B91F12] border border-[#F5C7C1] text-[9px] font-bold tracking-wider shadow-xs">
                   {discountPct}% OFF
                 </span>
               )}
@@ -241,7 +241,7 @@ function RecentlyViewedCard({
                 whileHover={{ scale: 1.15 }}
                 whileTap={{ scale: 0.85 }}
                 onClick={() => toggleWishlist(item.id, inWishlist)}
-                className="h-7 w-7 rounded-full bg-white/90 hover:bg-white text-[#171717] shadow-xs flex items-center justify-center transition-colors"
+                className="h-7 w-7 rounded-full bg-white/90 hover:bg-white text-[#0F3540] shadow-xs flex items-center justify-center transition-colors"
                 title={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
                 aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
               >
@@ -251,7 +251,7 @@ function RecentlyViewedCard({
 
             {/* Bottom Time Stamp Pill */}
             <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between pointer-events-none z-10">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#171717]/75 backdrop-blur-xs text-white text-[9px] font-sans font-medium">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#0F3540]/80 backdrop-blur-xs text-white text-[9px] font-sans font-medium">
                 <Clock size={10} />
                 {formatRelativeTime(item.viewedAt)}
               </span>
@@ -261,22 +261,22 @@ function RecentlyViewedCard({
           {/* Product Meta */}
           <div className="mt-3 flex flex-col flex-1 justify-between">
             <div>
-              <div className="flex items-center justify-between gap-1 text-[10px] font-mono font-bold uppercase tracking-wider text-[#6F6A63] mb-1">
+              <div className="flex items-center justify-between gap-1 text-[10px] font-bold uppercase tracking-wider text-[#6F6A63] mb-1">
                 <span>{item.category?.name || 'Heavyweight Drop'}</span>
-                <div className="flex items-center gap-0.5 text-[#171717]">
+                <div className="flex items-center gap-0.5 text-[#0F3540]">
                   <Star size={11} className="fill-[#E6321C] text-[#E6321C]" />
                   <span>{item.rating || 4.8}</span>
                 </div>
               </div>
 
               <Link to={`/product/${item.slug}`}>
-                <h3 className="font-heading font-bold text-xs sm:text-sm text-[#171717] hover:text-[#E6321C] transition-colors line-clamp-1 leading-snug">
+                <h3 className="font-bold text-xs sm:text-sm text-[#0F3540] hover:text-[#E6321C] transition-colors line-clamp-1 leading-snug">
                   {item.title}
                 </h3>
               </Link>
 
               <div className="mt-2 flex items-baseline gap-2">
-                <span className="font-heading font-extrabold text-sm sm:text-base text-[#171717]">
+                <span className="font-extrabold text-sm sm:text-base text-[#E6321C]">
                   ₹{item.basePrice.toLocaleString('en-IN')}
                 </span>
                 {item.compareAtPrice && item.compareAtPrice > item.basePrice && (
@@ -294,10 +294,10 @@ function RecentlyViewedCard({
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => onAddToCart(item)}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-[2px] bg-[#E6321C] hover:bg-[#B91F12] text-white text-[11px] font-sans font-bold uppercase tracking-wider transition-colors shadow-xs"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-[#0F3540] hover:bg-[#0B2831] text-white text-[11px] font-sans font-semibold uppercase tracking-wider transition-colors shadow-xs"
               >
                 <ShoppingBag size={13} />
-                <span>ADD TO BAG</span>
+                <span>Add to Bag</span>
               </m.button>
             </div>
           </div>
@@ -393,19 +393,19 @@ export function RecentlyViewedPage() {
           <span className="text-[#171717] font-medium">Recently Viewed</span>
         </nav>
 
-        {/* ─── Page Header with Atelier Styling ─── */}
+        {/* ─── Page Header ─── */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#DDD3C5]">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#EDE0CC] text-[#171717] font-mono text-[10px] font-bold uppercase tracking-widest">
-                YOUR BROWSING HISTORY
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="px-3 py-0.5 rounded-full bg-[#FAF6EE] border border-[#DDD3C5] text-[#0F3540] text-[10px] font-bold uppercase tracking-widest">
+                Your Browsing History
               </span>
             </div>
-            <h1 className="font-heading font-extrabold text-3xl sm:text-4xl text-[#171717] uppercase tracking-tight flex items-baseline gap-2">
-              <span>RECENTLY VIEWED</span>
-              <span className="text-2xl text-[#6F6A63] font-bold">({count})</span>
+            <h1 className="font-script text-4xl sm:text-5xl text-[#0F3540] flex items-baseline gap-2">
+              <span>Recently Viewed</span>
+              <span className="text-2xl font-sans text-[#6F6A63] font-bold">({count})</span>
             </h1>
-            <p className="mt-1 text-xs sm:text-sm text-[#6F6A63] font-sans max-w-2xl">
+            <p className="mt-1.5 text-xs sm:text-sm text-[#6F6A63] font-sans max-w-2xl">
               Garments and atelier pieces you explored across Bingooo. Pick up right where you left off or send them to your bag.
             </p>
           </div>
@@ -415,7 +415,7 @@ export function RecentlyViewedPage() {
               <button
                 type="button"
                 onClick={() => setIsClearModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[2px] border border-[#DDD3C5] bg-white hover:border-[#E6321C] hover:text-[#E6321C] text-xs font-sans font-bold uppercase tracking-wider transition-colors shadow-2xs text-[#6F6A63]"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#DDD3C5] bg-white hover:border-[#E6321C] hover:text-[#E6321C] text-xs font-sans font-semibold transition-colors shadow-2xs text-[#6F6A63]"
               >
                 <Trash2 size={13} />
                 <span>Clear History</span>
@@ -432,11 +432,10 @@ export function RecentlyViewedPage() {
               <button
                 type="button"
                 onClick={() => setSelectedCategory('all')}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-heading font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
-                  selectedCategory === 'all'
-                    ? 'bg-[#171717] text-white shadow-xs'
-                    : 'bg-white border border-[#DDD3C5] text-[#6F6A63] hover:text-[#171717]'
-                }`}
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all ${selectedCategory === 'all'
+                  ? 'bg-[#0F3540] text-white shadow-xs'
+                  : 'bg-white border border-[#DDD3C5] text-[#6F6A63] hover:text-[#0F3540]'
+                  }`}
               >
                 All ({count})
               </button>
@@ -449,11 +448,10 @@ export function RecentlyViewedPage() {
                     key={cat}
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-heading font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
-                      isSelected
-                        ? 'bg-[#171717] text-white shadow-xs'
-                        : 'bg-white border border-[#DDD3C5] text-[#6F6A63] hover:text-[#171717]'
-                    }`}
+                    className={`px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-all ${isSelected
+                      ? 'bg-[#0F3540] text-white shadow-xs'
+                      : 'bg-white border border-[#DDD3C5] text-[#6F6A63] hover:text-[#0F3540]'
+                      }`}
                   >
                     {cat} ({catCount})
                   </button>
@@ -464,13 +462,13 @@ export function RecentlyViewedPage() {
             {/* Sort Dropdown and Grid/List view toggle */}
             <div className="flex items-center gap-3 shrink-0">
               <div className="flex items-center gap-1.5 text-xs font-sans text-[#6F6A63]">
-                <ArrowUpDown size={14} className="text-[#171717]" />
+                <ArrowUpDown size={14} className="text-[#0F3540]" />
                 <label htmlFor="sort-by" className="sr-only">Sort by</label>
                 <select
                   id="sort-by"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
-                  className="bg-white border border-[#DDD3C5] rounded-[2px] px-2.5 py-1.5 text-xs font-semibold text-[#171717] focus:outline-none focus:border-[#E6321C] cursor-pointer"
+                  className="bg-white border border-[#DDD3C5] rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#0F3540] focus:outline-none focus:border-[#0F3540] cursor-pointer"
                 >
                   <option value="recent">Most Recently Viewed</option>
                   <option value="price-asc">Price: Low to High</option>
@@ -480,13 +478,12 @@ export function RecentlyViewedPage() {
               </div>
 
               {/* View Toggle */}
-              <div className="hidden sm:flex items-center rounded-[2px] bg-white border border-[#DDD3C5] p-0.5">
+              <div className="hidden sm:flex items-center rounded-full bg-white border border-[#DDD3C5] p-0.5">
                 <button
                   type="button"
                   onClick={() => setViewMode('grid')}
-                  className={`p-1.5 rounded-lg transition-colors ${
-                    viewMode === 'grid' ? 'bg-[#171717] text-white' : 'text-[#6F6A63] hover:text-[#171717]'
-                  }`}
+                  className={`p-1.5 rounded-full transition-colors ${viewMode === 'grid' ? 'bg-[#0F3540] text-white' : 'text-[#6F6A63] hover:text-[#0F3540]'
+                    }`}
                   aria-label="Grid view"
                 >
                   <Grid size={15} />
@@ -494,9 +491,8 @@ export function RecentlyViewedPage() {
                 <button
                   type="button"
                   onClick={() => setViewMode('list')}
-                  className={`p-1.5 rounded-lg transition-colors ${
-                    viewMode === 'list' ? 'bg-[#171717] text-white' : 'text-[#6F6A63] hover:text-[#171717]'
-                  }`}
+                  className={`p-1.5 rounded-full transition-colors ${viewMode === 'list' ? 'bg-[#0F3540] text-white' : 'text-[#6F6A63] hover:text-[#0F3540]'
+                    }`}
                   aria-label="List view"
                 >
                   <List size={15} />
@@ -520,9 +516,9 @@ export function RecentlyViewedPage() {
             />
           </div>
         ) : filteredItems.length === 0 ? (
-          <div className="py-12 bg-white rounded-[2px] border border-[#DDD3C5] text-center p-8 space-y-3">
-            <Filter size={32} className="mx-auto text-[#6F6A63]" />
-            <h3 className="font-heading font-bold text-lg text-[#171717] uppercase">
+          <div className="py-12 bg-white rounded-2xl border border-[#DDD3C5] text-center p-8 space-y-3 shadow-sm">
+            <Filter size={32} className="mx-auto text-[#0F3540]/60" />
+            <h3 className="font-script text-2xl text-[#0F3540]">
               No garments found for "{selectedCategory}"
             </h3>
             <p className="text-xs text-[#6F6A63] font-sans max-w-sm mx-auto">
@@ -531,7 +527,7 @@ export function RecentlyViewedPage() {
             <button
               type="button"
               onClick={() => setSelectedCategory('all')}
-              className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] bg-[#171717] text-white text-xs font-bold uppercase tracking-wider"
+              className="mt-2 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0F3540] text-white text-xs font-semibold uppercase tracking-wider"
             >
               Show All Categories
             </button>
@@ -560,36 +556,36 @@ export function RecentlyViewedPage() {
 
         {/* ─── Atelier Trust Badges Strip ─── */}
         <div className="mt-16 pt-10 border-t border-[#DDD3C5] grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 text-center">
-          <div className="p-4 rounded-[2px] bg-white border border-[#DDD3C5] shadow-xs flex flex-col items-center">
-            <Shirt size={22} className="text-[#E6321C] mb-2" />
-            <span className="font-heading font-bold text-xs uppercase text-[#171717]">
-              240 GSM COMBED COTTON
+          <div className="p-5 rounded-2xl bg-white border border-[#DDD3C5] shadow-sm flex flex-col items-center">
+            <Shirt size={22} className="text-[#0F3540] mb-2" />
+            <span className="font-bold text-xs uppercase text-[#0F3540]">
+              240 GSM Combed Cotton
             </span>
-            <span className="text-[10px] text-[#6F6A63] font-sans mt-0.5">Heavyweight Luxury Drape</span>
+            <span className="text-[11px] text-[#6F6A63] font-sans mt-0.5">Heavyweight Luxury Drape</span>
           </div>
 
-          <div className="p-4 rounded-[2px] bg-white border border-[#DDD3C5] shadow-xs flex flex-col items-center">
-            <RotateCcw size={22} className="text-[#E6321C] mb-2" />
-            <span className="font-heading font-bold text-xs uppercase text-[#171717]">
-              7-DAY EASY RETURNS
+          <div className="p-5 rounded-2xl bg-white border border-[#DDD3C5] shadow-sm flex flex-col items-center">
+            <RotateCcw size={22} className="text-[#0F3540] mb-2" />
+            <span className="font-bold text-xs uppercase text-[#0F3540]">
+              7-Day Easy Returns
             </span>
-            <span className="text-[10px] text-[#6F6A63] font-sans mt-0.5">Doorstep Pickup Exchanges</span>
+            <span className="text-[11px] text-[#6F6A63] font-sans mt-0.5">Doorstep Pickup Exchanges</span>
           </div>
 
-          <div className="p-4 rounded-[2px] bg-white border border-[#DDD3C5] shadow-xs flex flex-col items-center">
-            <ShieldCheck size={22} className="text-[#E6321C] mb-2" />
-            <span className="font-heading font-bold text-xs uppercase text-[#171717]">
-              100% PROTECTED CHECKOUT
+          <div className="p-5 rounded-2xl bg-white border border-[#DDD3C5] shadow-sm flex flex-col items-center">
+            <ShieldCheck size={22} className="text-[#0F3540] mb-2" />
+            <span className="font-bold text-xs uppercase text-[#0F3540]">
+              100% Protected Checkout
             </span>
-            <span className="text-[10px] text-[#6F6A63] font-sans mt-0.5">Razorpay Encrypted Security</span>
+            <span className="text-[11px] text-[#6F6A63] font-sans mt-0.5">Razorpay Encrypted Security</span>
           </div>
 
-          <div className="p-4 rounded-[2px] bg-white border border-[#DDD3C5] shadow-xs flex flex-col items-center">
-            <Truck size={22} className="text-[#E6321C] mb-2" />
-            <span className="font-heading font-bold text-xs uppercase text-[#171717]">
-              EXPRESS 3–7 DAY DISPATCH
+          <div className="p-5 rounded-2xl bg-white border border-[#DDD3C5] shadow-sm flex flex-col items-center">
+            <Truck size={22} className="text-[#0F3540] mb-2" />
+            <span className="font-bold text-xs uppercase text-[#0F3540]">
+              Express 3–7 Day Dispatch
             </span>
-            <span className="text-[10px] text-[#6F6A63] font-sans mt-0.5">Direct from Srikakulam</span>
+            <span className="text-[11px] text-[#6F6A63] font-sans mt-0.5">Direct from Srikakulam</span>
           </div>
         </div>
       </div>
@@ -602,14 +598,14 @@ export function RecentlyViewedPage() {
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-xl border border-[#DDD3C5] text-left space-y-4"
+              className="w-full max-w-sm rounded-2xl bg-[#FAF6EE] p-6 shadow-xl border border-[#DDD3C5] text-left space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-full bg-[#FAF0EE] text-[#E6321C] flex items-center justify-center shrink-0">
                   <AlertTriangle size={20} />
                 </div>
                 <div>
-                  <h3 className="font-heading font-bold text-base text-[#171717]">
+                  <h3 className="font-script text-xl text-[#0F3540]">
                     Clear Browsing History?
                   </h3>
                   <p className="text-xs text-[#6F6A63] font-sans">
@@ -622,14 +618,14 @@ export function RecentlyViewedPage() {
                 <button
                   type="button"
                   onClick={() => setIsClearModalOpen(false)}
-                  className="px-4 py-2 rounded-[2px] border border-[#DDD3C5] text-xs font-bold text-[#171717] hover:bg-[#EDE0CC]/40 transition-colors"
+                  className="px-4 py-2 rounded-full border border-[#DDD3C5] bg-white text-xs font-semibold text-[#171717] hover:bg-[#FAF6EE] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleClearConfirm}
-                  className="px-4 py-2 rounded-[2px] bg-[#E6321C] hover:bg-[#B91F12] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-xs"
+                  className="px-5 py-2 rounded-full bg-[#E6321C] hover:bg-[#B91F12] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-xs"
                 >
                   Clear All
                 </button>

@@ -28,7 +28,7 @@ export function OfflineBanner() {
           animate={{ height: 'auto', opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="bg-[#171717] text-[#F7EEDB] border-b border-[#DDD3C5]/20 px-4 py-2 text-xs font-mono flex items-center justify-center gap-2 z-50 sticky top-0"
+          className="bg-[#0F3540] text-[#F7EEDB] border-b border-white/10 px-4 py-2 text-xs font-medium flex items-center justify-center gap-2 z-50 sticky top-0"
         >
           <WifiOff size={14} className="text-[#E6321C] shrink-0 animate-pulse" />
           <span>You are currently offline. Showing cached atelier collection.</span>

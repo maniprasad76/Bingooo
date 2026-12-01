@@ -77,11 +77,11 @@ export function ArtworkGuidelinesPage() {
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6321C]/10 text-[#E6321C] text-xs font-mono font-bold uppercase tracking-wider">
-                <FileCheck size={13} /> Print Preparation Standards
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF6EE] border border-[#DDD3C5] text-[#0F3540] text-xs font-bold uppercase tracking-wider">
+                <FileCheck size={13} className="text-[#E6321C]" /> Print Preparation Standards
               </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#171717] font-heading uppercase leading-none">
-                PREPARE YOUR ARTWORK FOR FLAWLESS TEXTILE PRINTS
+              <h1 className="font-script text-3xl sm:text-5xl text-[#0F3540] leading-tight">
+                Prepare Your Artwork for Flawless Textile Prints
               </h1>
               <p className="text-sm sm:text-base text-[#6F6A63] leading-relaxed">
                 Our 1440 DPI Japanese DTF printers can reproduce photorealistic details, razor-sharp typography, and rich gradients. Follow these standards to guarantee your physical print matches your screen vision perfectly.
@@ -90,7 +90,7 @@ export function ArtworkGuidelinesPage() {
 
             <Link
               to="/shop"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#E6321C] hover:bg-[#B91F12] text-white text-xs font-semibold uppercase tracking-wide transition-colors shadow-xs shrink-0 self-start lg:self-auto"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0F3540] hover:bg-[#0B2831] text-white text-xs font-semibold uppercase tracking-wide transition-colors shadow-sm shrink-0 self-start lg:self-auto"
             >
               <span>Explore Garments</span>
             </Link>
@@ -99,11 +99,11 @@ export function ArtworkGuidelinesPage() {
 
         {/* ─── The Golden Rules (3 Key Technical Standards) ─── */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          <div className="p-6 rounded-[2px] bg-white border border-[#DDD3C5] shadow-2xs space-y-3">
-            <div className="w-10 h-10 rounded-[2px] bg-[#FDF0EE] text-[#E6321C] flex items-center justify-center">
+          <div className="p-6 rounded-2xl bg-white border border-[#DDD3C5] shadow-sm space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-[#FAF6EE] border border-[#DDD3C5] text-[#0F3540] flex items-center justify-center">
               <Maximize2 size={20} />
             </div>
-            <h3 className="text-sm font-bold uppercase font-heading text-[#171717]">
+            <h3 className="font-script text-xl text-[#0F3540]">
               300 DPI Resolution
             </h3>
             <p className="text-xs text-[#6F6A63] leading-relaxed">
@@ -111,11 +111,11 @@ export function ArtworkGuidelinesPage() {
             </p>
           </div>
 
-          <div className="p-6 rounded-[2px] bg-white border border-[#DDD3C5] shadow-2xs space-y-3">
-            <div className="w-10 h-10 rounded-[2px] bg-[#FDF0EE] text-[#E6321C] flex items-center justify-center">
+          <div className="p-6 rounded-2xl bg-white border border-[#DDD3C5] shadow-sm space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-[#FAF6EE] border border-[#DDD3C5] text-[#0F3540] flex items-center justify-center">
               <ImageIcon size={20} />
             </div>
-            <h3 className="text-sm font-bold uppercase font-heading text-[#171717]">
+            <h3 className="font-script text-xl text-[#0F3540]">
               Transparent Background
             </h3>
             <p className="text-xs text-[#6F6A63] leading-relaxed">
@@ -123,12 +123,12 @@ export function ArtworkGuidelinesPage() {
             </p>
           </div>
 
-          <div className="p-6 rounded-[2px] bg-white border border-[#DDD3C5] shadow-2xs space-y-3">
-            <div className="w-10 h-10 rounded-[2px] bg-[#FDF0EE] text-[#E6321C] flex items-center justify-center">
+          <div className="p-6 rounded-2xl bg-white border border-[#DDD3C5] shadow-sm space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-[#FAF6EE] border border-[#DDD3C5] text-[#0F3540] flex items-center justify-center">
               <Palette size={20} />
             </div>
-            <h3 className="text-sm font-bold uppercase font-heading text-[#171717]">
-              Color Profiles & Ink
+            <h3 className="font-script text-xl text-[#0F3540]">
+              Color Profiles &amp; Ink
             </h3>
             <p className="text-xs text-[#6F6A63] leading-relaxed">
               Design using sRGB or Adobe RGB. Our atelier RIP software automatically calculates white underbase density to ensure your colors pop with vivid contrast on dark charcoal and black blanks.
@@ -139,10 +139,10 @@ export function ArtworkGuidelinesPage() {
         {/* ─── Do's and Don'ts Comparison ─── */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Do's */}
-          <div className="p-6 sm:p-8 rounded-[2px] bg-white border border-[#DDD3C5] shadow-xs space-y-5">
+          <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#DDD3C5] shadow-sm space-y-5">
             <div className="flex items-center gap-2 text-emerald-700">
               <CheckCircle2 size={20} />
-              <h3 className="text-base font-bold uppercase font-heading text-[#171717]">
+              <h3 className="font-script text-2xl text-[#0F3540]">
                 Best Practices (DO)
               </h3>
             </div>
@@ -157,10 +157,10 @@ export function ArtworkGuidelinesPage() {
           </div>
 
           {/* Don'ts */}
-          <div className="p-6 sm:p-8 rounded-[2px] bg-white border border-[#DDD3C5] shadow-xs space-y-5">
+          <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#DDD3C5] shadow-sm space-y-5">
             <div className="flex items-center gap-2 text-[#E6321C]">
               <XCircle size={20} />
-              <h3 className="text-base font-bold uppercase font-heading text-[#171717]">
+              <h3 className="font-script text-2xl text-[#0F3540]">
                 Common Mistakes (AVOID)
               </h3>
             </div>
@@ -178,18 +178,18 @@ export function ArtworkGuidelinesPage() {
         {/* ─── Print Zones & Maximum Dimensions Table ─── */}
         <div className="space-y-6">
           <div className="text-left space-y-1">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#E6321C] font-mono">
-              PLACEMENT & SCALING
+            <span className="text-xs font-bold uppercase tracking-widest text-[#E6321C]">
+              Placement &amp; Scaling
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black uppercase font-heading text-[#171717]">
-              Atelier Print Zones & Dimensions
+            <h2 className="font-script text-3xl sm:text-4xl text-[#0F3540]">
+              Atelier Print Zones &amp; Dimensions
             </h2>
           </div>
 
-          <div className="overflow-x-auto rounded-[2px] border border-[#DDD3C5] bg-white shadow-2xs">
+          <div className="overflow-x-auto rounded-2xl border border-[#DDD3C5] bg-white shadow-sm">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#F7EEDB] border-b border-[#DDD3C5] font-heading font-extrabold uppercase text-[#171717]">
+                <tr className="bg-[#FAF6EE] border-b border-[#DDD3C5] font-bold uppercase text-[#0F3540]">
                   <th className="p-4 sm:p-5 w-1/4">Print Location</th>
                   <th className="p-4 sm:p-5 w-1/5">Max Dimensions</th>
                   <th className="p-4 sm:p-5 w-1/5">Pixel Size @ 300 DPI</th>
@@ -198,8 +198,8 @@ export function ArtworkGuidelinesPage() {
               </thead>
               <tbody className="divide-y divide-[#DDD3C5]/60">
                 {PRINT_ZONES.map((zone, i) => (
-                  <tr key={i} className="hover:bg-[#FAF8F5]/50 transition-colors">
-                    <td className="p-4 sm:p-5 font-bold text-[#171717] font-heading uppercase text-[11px]">
+                  <tr key={i} className="hover:bg-[#FAF6EE]/60 transition-colors">
+                    <td className="p-4 sm:p-5 font-bold text-[#0F3540] uppercase text-[11px]">
                       {zone.location}
                     </td>
                     <td className="p-4 sm:p-5 font-mono font-bold text-[#E6321C]">
@@ -219,10 +219,10 @@ export function ArtworkGuidelinesPage() {
         </div>
 
         {/* ─── Need Help Preparing Your Files? CTA Box ─── */}
-        <div className="p-6 sm:p-8 rounded-[2px] bg-[#F7EEDB] border border-[#DDD3C5] space-y-4">
+        <div className="p-6 sm:p-8 rounded-2xl bg-[#FAF6EE] border border-[#DDD3C5] space-y-4 shadow-sm">
           <div className="flex items-center gap-2">
             <ShieldAlert size={18} className="text-[#E6321C]" />
-            <h3 className="text-sm font-bold uppercase tracking-wider font-heading text-[#171717]">
+            <h3 className="font-script text-2xl text-[#0F3540]">
               Unsure if your artwork is print-ready?
             </h3>
           </div>
@@ -234,14 +234,14 @@ export function ArtworkGuidelinesPage() {
               href={getWhatsAppUrl('Hi Bingooo Atelier, could you please check if my artwork is print-ready for a custom tee?')}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] bg-[#25D366] text-white hover:bg-[#1EBE5D] text-xs font-bold uppercase tracking-wider shadow-2xs transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] text-white hover:bg-[#1EBE5D] text-xs font-semibold tracking-wide shadow-sm transition-colors"
             >
               <Phone size={14} />
               <span>Send Artwork for Free Verification</span>
             </a>
             <Link
               to="/shop"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#171717] hover:text-[#E6321C]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F3540] hover:text-[#E6321C]"
             >
               <span>Browse Garments</span>
               <ArrowRight size={13} />

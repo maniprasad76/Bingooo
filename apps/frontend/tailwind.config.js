@@ -47,6 +47,11 @@ export default {
           hover: '#B91F12',
           light: '#FDF0EE',
         },
+        teal: {
+          DEFAULT: '#0F3540',
+          dark: '#0B2831',
+          light: '#E6F0F2',
+        },
         // ── Semantic Surface ──
         surface: '#FFFFFF',
         canvas: '#F7EEDB',
@@ -74,6 +79,7 @@ export default {
         display: ['Manrope', 'sans-serif'],
         heading: ['Manrope', 'sans-serif'],
         manrope: ['Manrope', 'sans-serif'],
+        script: ['"Kaushan Script"', 'cursive'],
       },
       fontSize: {
         'display-xl': ['3.25rem', { lineHeight: '1.1', fontWeight: '800' }],

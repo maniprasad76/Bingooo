@@ -134,12 +134,12 @@ export function Logo({
     >
       <div
         className={cn(
-          'font-sans font-extrabold uppercase leading-none',
+          'font-sans font-extrabold leading-none',
           config.text,
           textColor
         )}
       >
-        BINGOOO<span className={dotColor}>.</span>
+        Bingooo<span className={dotColor}>.</span>
       </div>
       {withTagline && (
         <div

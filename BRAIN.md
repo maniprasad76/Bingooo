@@ -117,6 +117,19 @@ python -m graphify update .
 
 ## 6. Changelog & Recent Decisions
 
+- **2026-12-01: Custom Studio Completion & Storybook Overhaul**
+  - Generated 6 transparent studio garment PNGs (`apps/frontend/public/studio/{tshirt,hoodie,polo}-{front,back}.png`), upgraded `GarmentStage.tsx` with color-tinted mockup fallbacks whenever admin garment photos are missing, added vertical artwork positioning (`offsetY`), default style measurement charts, and a direct `Save & Request Quote` inquiry flow (`POST /customizations/requirements` + authenticated `POST /customizations`) in `CustomizerPage.tsx` under the Storybook `#F7EEDB` / `#FAF6EE` / `#0F3540` palette.
+  - Also removed the Home `Shop by Category` card grid per user request (`HomePage.tsx`).
+
+- **2026-12-01: Fix Dev Port Mismatch, Proxy 502 Handling, and API Retry Storm**
+  - Updated `apps/backend/src/main.ts` to default to port `3000` in non-production environments (matching Vite `/api` proxies) while preserving `8080` in production, added clean `503` JSON `LOCAL_API_UNAVAILABLE` error handlers to `apps/frontend/vite.config.ts` and `apps/admin/vite.config.ts`, hardened `apps/frontend/src/lib/api/client.ts` against non-JSON gateway responses (`502`/`503`/`504`) and Render cold-start timeouts (`70s` in prod), eliminated `3 × 2` duplicate retries between `client.ts` and `apps/frontend/src/app/App.tsx`, and restricted `<SpeedInsights />` to production builds.
+
+- **2026-12-01: Full-Storefront Storybook Editorial Completion**
+  - Overhauled all remaining customer-facing storefront pages (`CartPage`, `CheckoutPage`, `TrackOrderPage`, `WishlistPage`, `OrderSuccessPage`, `AccountPage`, `OrderDetailPage`, `AddressesPage`, `LoginPage`, `SignupPage`, `ForgotPasswordPage`, `ResetPasswordPage`, `AuthCallbackPage`, `ProductPage`, `SearchPage`, `RecentlyViewedPage`, `NotFoundPage`, `FaqPage`, `SizeGuidePage`, `ArtworkGuidelinesPage`, `PoliciesPage`, `CancellationPolicyPage`, `PrivacyPolicyPage`, `ReturnsRefundsPage`, `ShippingPolicyPage`, `TermsPage`, `ContactPage`) and shared UI primitives (`Button`, `Card`, `Input`, `Badge`, `Drawer`, `Toast`, `Skeleton`, `EmptyState`, `Breadcrumbs`, `CartDrawer`, `MobileNav`, `SmartSearchModal`, `StickyMobileActionBar`, `ProductDeliveryTimeline`, `CommunityInvitePopup`, `OfflineBanner`, `SocialFab`, `GarmentStage`) to match the warm cream (`#F7EEDB`/`#FAF6EE`), deep ocean teal (`#0F3540`), rounded cards/pills, and `Kaushan Script` typography.
+
+- **2026-12-01: Storybook Editorial Storefront Redesign**
+  - Redesigned `apps/frontend` with painterly storybook meadow/sky artwork (`/art/*.jpg`), deep teal `#0F3540` accents, warm cream `#F7EEDB`, and `Kaushan Script` + `Manrope` typography; deployed live to `https://www.bingooo.co.in`.
+
 - **2026-10-06: WhatsApp Cloud API & Email Order Confirmations**
   - Integrated Meta WhatsApp Cloud API and webhook fallback in `WhatsAppService` with named template support (`order_confirmed`).
   - Automated WhatsApp and Resend email order confirmations dispatched on payment capture; updated `OrderSuccessPage` with live parcel tracking timeline and luxury receipt.

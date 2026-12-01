@@ -16,8 +16,8 @@ export function RouteErrorBoundary() {
   const errorMessage = isRouteErrorResponse(error)
     ? `${error.status} ${error.statusText}`
     : error instanceof Error
-    ? error.message
-    : 'An unexpected application error occurred.';
+      ? error.message
+      : 'An unexpected application error occurred.';
 
   const handleReload = () => {
     window.location.reload();

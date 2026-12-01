@@ -171,15 +171,15 @@ export function SizeGuidePage() {
       <section className="min-h-[600px] lg:min-h-[660px] grid grid-cols-1 lg:grid-cols-[48%_52%] border-b border-[#DDD3C5]">
         {/* Left Editorial Copy */}
         <div className="flex flex-col justify-center py-12 px-6 sm:px-10 lg:py-[clamp(50px,7vw,100px)] lg:px-[clamp(30px,5vw,80px)] bg-[#F7EEDB]">
-          <div className="inline-flex items-center gap-2 self-start px-2.5 py-1 bg-[#EDE0CC] border border-[#DDD3C5] text-[#E6321C] text-[10px] font-mono font-bold tracking-[0.2em] uppercase rounded-[2px] mb-4">
+          <div className="inline-flex items-center gap-2 self-start px-3 py-1 bg-[#FAF6EE] border border-[#DDD3C5] text-[#0F3540] text-[10px] font-bold tracking-[0.18em] uppercase rounded-full mb-4">
             <Sparkles className="w-3 h-3 text-[#E6321C]" />
-            <span>PATTERN DRAFTING & FIT ENGINEERING</span>
+            <span>Pattern Drafting &amp; Fit Engineering</span>
           </div>
 
-          <h1 className="my-2 mb-6 text-[clamp(44px,6.2vw,92px)] font-extrabold leading-[0.86] tracking-[-0.07em] uppercase text-[#171717]">
-            <span className="block">HEAVYWEIGHT FIT.</span>
-            <span className="block">PRECISE DRAPE.</span>
-            <span className="block text-[#E6321C]">ZERO GUESSWORK.</span>
+          <h1 className="my-2 mb-6 font-script text-[clamp(42px,5.8vw,78px)] leading-[1.04] text-[#0F3540]">
+            <span className="block">Heavyweight Fit.</span>
+            <span className="block">Precise Drape.</span>
+            <span className="block text-[#E6321C]">Zero Guesswork.</span>
           </h1>
 
           <p className="max-w-[480px] m-0 mb-8 text-[#6F6A63] text-[13px] leading-[1.8]">
@@ -191,9 +191,9 @@ export function SizeGuidePage() {
             <a
               href="#size-calculator"
               onClick={() => triggerHaptic('light')}
-              className="btn btn-black inline-flex items-center gap-2"
+              className="rounded-full bg-[#0F3540] hover:bg-[#0B2831] text-white px-6 py-3 text-xs font-semibold inline-flex items-center gap-2 transition-colors shadow-sm"
             >
-              <span>FIND MY SIZE CALCULATOR</span>
+              <span>Find My Size Calculator</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
 
@@ -202,53 +202,53 @@ export function SizeGuidePage() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => triggerHaptic('light')}
-              className="btn btn-outline inline-flex items-center gap-2"
+              className="rounded-full border border-[#DDD3C5] bg-white hover:bg-[#FAF6EE] text-[#0F3540] px-6 py-3 text-xs font-semibold inline-flex items-center gap-2 transition-colors"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
-              <span>WHATSAPP SIZING DESK</span>
+              <span>WhatsApp Sizing Desk</span>
             </a>
           </div>
 
           {/* Quick SLA Badges */}
           <div className="grid grid-cols-3 gap-2 pt-6 border-t border-[#DDD3C5]">
             <div className="flex flex-col">
-              <span className="font-mono text-[10px] font-bold uppercase text-[#171717]">FABRIC WEIGHT</span>
+              <span className="text-[10px] font-bold uppercase text-[#0F3540]">Fabric Weight</span>
               <span className="text-[12px] font-bold text-[#6F6A63]">240+ GSM Cotton</span>
             </div>
             <div className="flex flex-col border-l border-[#DDD3C5] pl-3">
-              <span className="font-mono text-[10px] font-bold uppercase text-[#171717]">SHRINKAGE</span>
+              <span className="text-[10px] font-bold uppercase text-[#0F3540]">Shrinkage</span>
               <span className="text-[12px] font-bold text-[#238636]">0% Pre-Shrunk</span>
             </div>
             <div className="flex flex-col border-l border-[#DDD3C5] pl-3">
-              <span className="font-mono text-[10px] font-bold uppercase text-[#E6321C]">EXCHANGE</span>
-              <span className="text-[12px] font-bold text-[#171717]">7-Day Doorstep Swap</span>
+              <span className="text-[10px] font-bold uppercase text-[#E6321C]">Exchange</span>
+              <span className="text-[12px] font-bold text-[#0F3540]">7-Day Doorstep Swap</span>
             </div>
           </div>
         </div>
 
         {/* Right Imagery Banner */}
-        <div className="relative min-h-[380px] sm:min-h-[480px] lg:min-h-full overflow-hidden bg-[#171717]">
+        <div className="relative min-h-[380px] sm:min-h-[480px] lg:min-h-full overflow-hidden bg-[#0F3540]">
           <Picture
             image={IMAGES.sizeGuide}
             sizes="(min-width: 1024px) 52vw, 100vw"
             loading="eager"
             alt="Bingooo atelier pattern drafting and garment fit measurement"
-            className="w-full h-full object-cover contrast-125 opacity-85"
+            className="w-full h-full object-cover opacity-85"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/85 via-transparent to-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0F3540]/85 via-transparent to-black/15" />
 
           {/* Overlay Atelier Stamp */}
-          <div className="absolute bottom-6 left-6 right-6 p-5 bg-[#171717]/90 backdrop-blur-md border border-white/10 text-white rounded-[2px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="absolute bottom-6 left-6 right-6 p-5 bg-[#0F3540]/90 backdrop-blur-md border border-white/15 text-white rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#E6321C] mb-1">
-                SRIKAKULAM WORKSHOP • PATTERN MASTERY
+              <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F7EEDB]/80 mb-1">
+                Srikakulam Workshop • Pattern Mastery
               </div>
-              <div className="text-sm font-bold uppercase tracking-tight">
+              <div className="font-script text-lg text-white">
                 Calibrated Drop-Shoulder Streetwear Specifications
               </div>
             </div>
-            <div className="font-mono text-[10px] text-[#DDD3C5]/80 uppercase tracking-widest self-end sm:self-center">
-              TRUE-TO-DRAPE METRICS
+            <div className="text-[10px] font-semibold text-[#F7EEDB]/80 uppercase tracking-widest self-end sm:self-center">
+              True-to-Drape Metrics
             </div>
           </div>
         </div>
@@ -328,31 +328,31 @@ export function SizeGuidePage() {
       ======================================================= */}
       <section className="py-16 bg-[#EDE0CC] border-b border-[#DDD3C5]" id="size-calculator">
         <div className="container-bingooo max-w-[900px] mx-auto">
-          <div className="p-8 sm:p-10 bg-white border border-[#DDD3C5] rounded-[2px] shadow-xs text-left">
+          <div className="p-8 sm:p-10 bg-white border border-[#DDD3C5] rounded-2xl shadow-sm text-left">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DDD3C5] pb-4 mb-6">
               <div>
-                <div className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#E6321C] mb-1">
-                  INTERACTIVE FIT ADVISOR
+                <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E6321C] mb-1">
+                  Interactive Fit Advisor
                 </div>
-                <h3 className="text-2xl font-extrabold uppercase tracking-tight text-[#171717]">
+                <h3 className="font-script text-3xl text-[#0F3540]">
                   Calculate Your Sizing Profile
                 </h3>
               </div>
-              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#E6321C] bg-[#EDE0CC] px-3 py-1 rounded-[2px]">
-                <Calculator className="w-4 h-4" />
-                <span>ALGORITHMIC TAILOR</span>
+              <div className="flex items-center gap-2 text-xs font-bold text-[#0F3540] bg-[#FAF6EE] border border-[#DDD3C5] px-3.5 py-1.5 rounded-full">
+                <Calculator className="w-4 h-4 text-[#E6321C]" />
+                <span>Algorithmic Tailor</span>
               </div>
             </div>
 
             <form onSubmit={calculateRecommendedSize} className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
               <div>
-                <label className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#171717] mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#0F3540] mb-1.5">
                   Height (Feet / Inches)
                 </label>
                 <select
                   value={calcHeight}
                   onChange={(e) => setCalcHeight(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-[2px] border border-[#DDD3C5] bg-[#F7EEDB]/40 font-mono text-xs text-[#171717] focus:outline-none focus:border-[#E6321C]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD3C5] bg-[#FAF6EE] text-xs font-semibold text-[#171717] focus:outline-none focus:border-[#0F3540]"
                 >
                   <option value="5ft 4in">5ft 4in (162 cm)</option>
                   <option value="5ft 6in">5ft 6in (167 cm)</option>
@@ -365,7 +365,7 @@ export function SizeGuidePage() {
               </div>
 
               <div>
-                <label className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#171717] mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#0F3540] mb-1.5">
                   Body Weight (kg)
                 </label>
                 <input
@@ -374,19 +374,19 @@ export function SizeGuidePage() {
                   max={130}
                   value={calcWeight}
                   onChange={(e) => setCalcWeight(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-[2px] border border-[#DDD3C5] bg-[#F7EEDB]/40 font-mono text-xs text-[#171717] focus:outline-none focus:border-[#E6321C]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD3C5] bg-[#FAF6EE] text-xs font-semibold text-[#171717] focus:outline-none focus:border-[#0F3540]"
                   placeholder="e.g. 72"
                 />
               </div>
 
               <div>
-                <label className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#171717] mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#0F3540] mb-1.5">
                   Preferred Silhouette
                 </label>
                 <select
                   value={calcPreference}
                   onChange={(e: any) => setCalcPreference(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-[2px] border border-[#DDD3C5] bg-[#F7EEDB]/40 font-mono text-xs text-[#171717] focus:outline-none focus:border-[#E6321C]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD3C5] bg-[#FAF6EE] text-xs font-semibold text-[#171717] focus:outline-none focus:border-[#0F3540]"
                 >
                   <option value="oversized">Boxy Oversized (Streetwear Drape)</option>
                   <option value="regular">Regular Classic (True to size)</option>
@@ -394,13 +394,13 @@ export function SizeGuidePage() {
               </div>
             </form>
 
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 rounded-[2px] bg-[#EDE0CC] border border-[#DDD3C5]">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 rounded-xl bg-[#FAF6EE] border border-[#DDD3C5]">
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-[2px] bg-[#171717] text-[#F7EEDB] font-mono text-2xl font-black flex items-center justify-center shrink-0">
+                <div className="w-14 h-14 rounded-xl bg-[#0F3540] text-[#F7EEDB] font-script text-2xl flex items-center justify-center shrink-0">
                   {calculatedSize}
                 </div>
                 <div>
-                  <div className="font-extrabold uppercase text-sm text-[#171717]">
+                  <div className="font-bold uppercase text-sm text-[#0F3540]">
                     Recommended Size: {calculatedSize}
                   </div>
                   <div className="text-xs text-[#6F6A63] mt-0.5">
@@ -411,9 +411,9 @@ export function SizeGuidePage() {
               <button
                 type="button"
                 onClick={() => calculateRecommendedSize()}
-                className="btn btn-black text-xs h-10 px-5 rounded-[2px] shrink-0"
+                className="rounded-full bg-[#0F3540] hover:bg-[#0B2831] text-white text-xs font-semibold h-10 px-6 shrink-0 transition-colors cursor-pointer"
               >
-                RECALCULATE →
+                Recalculate →
               </button>
             </div>
           </div>
@@ -427,27 +427,26 @@ export function SizeGuidePage() {
         <div className="container-bingooo">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-6">
             <div>
-              <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6F6A63] mb-2 font-mono">
-                DIMENSIONAL MATRIX
+              <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#E6321C] mb-2">
+                Dimensional Matrix
               </div>
-              <h2 className="m-0 text-[clamp(36px,5vw,64px)] leading-[0.88] font-extrabold tracking-[-0.065em] uppercase text-[#171717]">
-                GARMENT SPECIFICATIONS
+              <h2 className="m-0 font-script text-[clamp(36px,5vw,56px)] leading-[1.04] text-[#0F3540]">
+                Garment Specifications
               </h2>
             </div>
 
             {/* Unit Toggle: Inches vs Centimeters */}
-            <div className="inline-flex items-center p-1 rounded-[2px] bg-[#EDE0CC] border border-[#DDD3C5]">
+            <div className="inline-flex items-center p-1 rounded-full bg-[#FAF6EE] border border-[#DDD3C5]">
               <button
                 type="button"
                 onClick={() => {
                   triggerHaptic('light');
                   setUnit('in');
                 }}
-                className={`px-4 py-1.5 rounded-[2px] text-xs font-mono font-bold uppercase transition-all ${
-                  unit === 'in' ? 'bg-[#171717] text-white shadow-xs' : 'text-[#6F6A63] hover:text-[#171717]'
-                }`}
+                className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase transition-all ${unit === 'in' ? 'bg-[#0F3540] text-white shadow-xs' : 'text-[#6F6A63] hover:text-[#0F3540]'
+                  }`}
               >
-                INCHES (IN)
+                Inches (in)
               </button>
               <button
                 type="button"
@@ -455,11 +454,10 @@ export function SizeGuidePage() {
                   triggerHaptic('light');
                   setUnit('cm');
                 }}
-                className={`px-4 py-1.5 rounded-[2px] text-xs font-mono font-bold uppercase transition-all ${
-                  unit === 'cm' ? 'bg-[#171717] text-white shadow-xs' : 'text-[#6F6A63] hover:text-[#171717]'
-                }`}
+                className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase transition-all ${unit === 'cm' ? 'bg-[#0F3540] text-white shadow-xs' : 'text-[#6F6A63] hover:text-[#0F3540]'
+                  }`}
               >
-                CENTIMETERS (CM)
+                Centimeters (cm)
               </button>
             </div>
           </div>
@@ -478,11 +476,10 @@ export function SizeGuidePage() {
                   triggerHaptic('light');
                   setActiveTab(tab.id as 'oversized' | 'acidwash' | 'hoodie');
                 }}
-                className={`px-5 py-3 rounded-[2px] text-xs font-mono font-bold uppercase transition-all ${
-                  activeTab === tab.id
-                    ? 'bg-[#171717] text-white'
-                    : 'bg-white text-[#6F6A63] hover:text-[#171717] border border-[#DDD3C5]'
-                }`}
+                className={`px-5 py-2.5 rounded-full text-xs font-semibold uppercase transition-all ${activeTab === tab.id
+                  ? 'bg-[#0F3540] text-white shadow-xs'
+                  : 'bg-white text-[#0F3540] hover:bg-[#FAF6EE] border border-[#DDD3C5]'
+                  }`}
               >
                 {tab.label}
               </button>
@@ -490,17 +487,17 @@ export function SizeGuidePage() {
           </div>
 
           {/* Matrix Table */}
-          <div className="border border-[#DDD3C5] bg-white rounded-[2px] overflow-hidden shadow-xs">
-            <div className="p-6 border-b border-[#DDD3C5] bg-[#EDE0CC]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="border border-[#DDD3C5] bg-white rounded-2xl overflow-hidden shadow-sm">
+            <div className="p-6 border-b border-[#DDD3C5] bg-[#FAF6EE] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 className="font-extrabold uppercase text-lg text-[#171717]">
+                <h3 className="font-script text-2xl text-[#0F3540]">
                   {currentTable.title}
                 </h3>
                 <p className="text-xs text-[#6F6A63] mt-0.5">
                   {currentTable.desc}
                 </p>
               </div>
-              <span className="font-mono text-[10px] font-bold uppercase px-3 py-1 bg-[#171717] text-white rounded-[2px] self-start sm:self-auto">
+              <span className="text-[10px] font-bold uppercase px-3 py-1 bg-[#0F3540] text-white rounded-full self-start sm:self-auto">
                 {currentTable.gsm}
               </span>
             </div>
@@ -570,11 +567,11 @@ export function SizeGuidePage() {
       <section className="py-20 lg:py-28 bg-[#EDE0CC] border-b border-[#DDD3C5]">
         <div className="container-bingooo">
           <div className="text-center max-w-[700px] mx-auto mb-14">
-            <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6F6A63] mb-2 font-mono">
-              ANATOMICAL MEASUREMENT
+            <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#E6321C] mb-2">
+              Anatomical Measurement
             </div>
-            <h2 className="text-[clamp(32px,4.5vw,56px)] font-extrabold leading-[0.9] tracking-[-0.06em] uppercase text-[#171717]">
-              HOW TO MEASURE FOR THE PERFECT FIT
+            <h2 className="font-script text-[clamp(32px,4.5vw,52px)] leading-[1.06] text-[#0F3540]">
+              How to Measure for the Perfect Fit
             </h2>
             <p className="text-[#6F6A63] text-[13px] leading-[1.8] mt-4">
               Take 2 minutes to measure your favorite t-shirt laid flat to ensure your Bingooo delivery fits with runway perfection.
@@ -582,33 +579,33 @@ export function SizeGuidePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-6 bg-white border border-[#DDD3C5] rounded-[2px] shadow-xs space-y-2 text-left">
-              <div className="font-mono text-[10px] font-bold uppercase text-[#E6321C]">01. CHEST WIDTH</div>
-              <h4 className="font-extrabold uppercase text-sm text-[#171717]">Pit-to-Pit Circumference</h4>
+            <div className="p-6 bg-white border border-[#DDD3C5] rounded-2xl shadow-sm space-y-2 text-left">
+              <div className="text-[10px] font-bold uppercase text-[#E6321C]">01. Chest Width</div>
+              <h4 className="font-bold text-sm text-[#0F3540]">Pit-to-Pit Circumference</h4>
               <p className="text-xs text-[#6F6A63] leading-relaxed">
                 Measure straight across the chest from armpit to armpit seam, then double the measurement for total circumference.
               </p>
             </div>
 
-            <div className="p-6 bg-white border border-[#DDD3C5] rounded-[2px] shadow-xs space-y-2 text-left">
-              <div className="font-mono text-[10px] font-bold uppercase text-[#E6321C]">02. GARMENT LENGTH</div>
-              <h4 className="font-extrabold uppercase text-sm text-[#171717]">High Shoulder to Hem</h4>
+            <div className="p-6 bg-white border border-[#DDD3C5] rounded-2xl shadow-sm space-y-2 text-left">
+              <div className="text-[10px] font-bold uppercase text-[#E6321C]">02. Garment Length</div>
+              <h4 className="font-bold text-sm text-[#0F3540]">High Shoulder to Hem</h4>
               <p className="text-xs text-[#6F6A63] leading-relaxed">
                 Measure straight down from the highest point of the neck rib seam to the bottom hem of the shirt.
               </p>
             </div>
 
-            <div className="p-6 bg-white border border-[#DDD3C5] rounded-[2px] shadow-xs space-y-2 text-left">
-              <div className="font-mono text-[10px] font-bold uppercase text-[#E6321C]">03. SHOULDER SPAN</div>
-              <h4 className="font-extrabold uppercase text-sm text-[#171717]">Drop-Shoulder Span</h4>
+            <div className="p-6 bg-white border border-[#DDD3C5] rounded-2xl shadow-sm space-y-2 text-left">
+              <div className="text-[10px] font-bold uppercase text-[#E6321C]">03. Shoulder Span</div>
+              <h4 className="font-bold text-sm text-[#0F3540]">Drop-Shoulder Span</h4>
               <p className="text-xs text-[#6F6A63] leading-relaxed">
                 Measure across the back from the tip of one shoulder seam to the opposite seam across shoulder blades.
               </p>
             </div>
 
-            <div className="p-6 bg-white border border-[#DDD3C5] rounded-[2px] shadow-xs space-y-2 text-left">
-              <div className="font-mono text-[10px] font-bold uppercase text-[#E6321C]">04. STREETWEAR TIP</div>
-              <h4 className="font-extrabold uppercase text-sm text-[#171717]">Drape vs Fitted</h4>
+            <div className="p-6 bg-white border border-[#DDD3C5] rounded-2xl shadow-sm space-y-2 text-left">
+              <div className="text-[10px] font-bold uppercase text-[#E6321C]">04. Streetwear Tip</div>
+              <h4 className="font-bold text-sm text-[#0F3540]">Drape vs Fitted</h4>
               <p className="text-xs text-[#6F6A63] leading-relaxed">
                 Our 240 GSM line features natural drop shoulders. Order true-to-size for streetwear drape, or 1 size down for standard snugness.
               </p>
@@ -623,26 +620,26 @@ export function SizeGuidePage() {
       <section className="py-20 lg:py-28 bg-[#F7EEDB] border-b border-[#DDD3C5]">
         <div className="container-bingooo max-w-[900px] mx-auto">
           <div className="text-center mb-12">
-            <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6F6A63] mb-2 font-mono">
-              FREQUENTLY ASKED QUESTIONS
+            <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#E6321C] mb-2">
+              Frequently Asked Questions
             </div>
-            <h2 className="text-[clamp(32px,4.5vw,56px)] font-extrabold leading-[0.9] tracking-[-0.06em] uppercase text-[#171717]">
-              COMMON FIT & MEASUREMENT QUESTIONS
+            <h2 className="font-script text-[clamp(32px,4.5vw,52px)] leading-[1.06] text-[#0F3540]">
+              Common Fit &amp; Measurement Questions
             </h2>
             <p className="text-[#6F6A63] text-[13px] leading-[1.8] mt-3">
               Helpful advice on cotton shrinkage, custom print sizing, and doorstep exchange protection.
             </p>
           </div>
 
-          <div className="border-t border-[#DDD3C5] divide-y divide-[#DDD3C5]">
+          <div className="border-t border-[#DDD3C5] divide-y divide-[#DDD3C5] bg-white rounded-2xl border overflow-hidden shadow-sm">
             {FAQS.map((faq, idx) => {
               const isOpen = activeFaq === idx;
               return (
-                <div key={idx} className="transition-colors hover:bg-[#EDE0CC]/40">
+                <div key={idx} className="transition-colors hover:bg-[#FAF6EE]/60">
                   <button
                     type="button"
                     onClick={() => toggleFaq(idx)}
-                    className="w-full py-5 px-4 text-left flex items-center justify-between gap-4 font-extrabold uppercase tracking-tight text-sm sm:text-base text-[#171717] focus:outline-none"
+                    className="w-full py-5 px-5 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#0F3540] focus:outline-none"
                     aria-expanded={isOpen}
                   >
                     <span className="flex items-center gap-3">
@@ -650,14 +647,13 @@ export function SizeGuidePage() {
                       <span>{faq.question}</span>
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-[#171717] shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#E6321C]' : ''
-                      }`}
+                      className={`w-4 h-4 text-[#0F3540] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#E6321C]' : ''
+                        }`}
                     />
                   </button>
 
                   {isOpen && (
-                    <div className="px-4 pb-6 pt-1 text-[13px] leading-[1.8] text-[#6F6A63] border-l-2 border-[#E6321C] ml-4 mb-2 bg-[#EDE0CC]/50 p-4 rounded-[2px]">
+                    <div className="px-5 pb-6 pt-2 text-[13px] leading-[1.8] text-[#6F6A63] border-l-2 border-[#E6321C] ml-5 mb-3 bg-[#FAF6EE] p-4 rounded-xl">
                       <p>{faq.answer}</p>
                     </div>
                   )}
@@ -666,7 +662,7 @@ export function SizeGuidePage() {
             })}
           </div>
 
-          <div className="mt-10 p-6 bg-[#EDE0CC] border border-[#DDD3C5] rounded-[2px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="mt-10 p-6 bg-[#FAF6EE] border border-[#DDD3C5] rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
             <div className="flex items-center gap-3">
               <HelpCircle className="w-5 h-5 text-[#E6321C] shrink-0" />
               <div>
@@ -693,18 +689,18 @@ export function SizeGuidePage() {
       {/* =======================================================
            BOTTOM CALLOUT BANNER (Atelier Red)
       ======================================================= */}
-      <section className="py-20 lg:py-24 px-5 bg-[#E6321C] text-white text-center">
+      <section className="py-20 lg:py-24 px-5 bg-[#0F3540] text-white text-center">
         <div className="container-bingooo max-w-[800px] mx-auto">
-          <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-white/80 mb-3 font-mono">
-            CONFIDENT IN YOUR MEASUREMENTS?
+          <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#F7EEDB]/80 mb-3">
+            Confident in Your Measurements?
           </div>
 
-          <h2 className="my-2 mb-6 text-[clamp(38px,6vw,84px)] leading-[0.88] font-extrabold tracking-[-0.07em] uppercase text-white">
-            EXPLORE HEAVYWEIGHT<br />
-            STREETWEAR PIECES.
+          <h2 className="my-2 mb-6 font-script text-[clamp(38px,6vw,74px)] leading-[1.04] text-white">
+            Explore Heavyweight<br />
+            Streetwear Pieces.
           </h2>
 
-          <p className="max-w-[480px] mx-auto mb-8 text-white/90 text-[13px] leading-[1.8]">
+          <p className="max-w-[480px] mx-auto mb-8 text-[#F7EEDB]/85 text-[13px] leading-[1.8]">
             Backed by our 7-day hassle-free doorstep size exchange. Order your true size with complete confidence.
           </p>
 
@@ -712,10 +708,10 @@ export function SizeGuidePage() {
             <Link
               to="/shop"
               onClick={() => triggerHaptic('medium')}
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-8 rounded-[2px] bg-[#171717] text-white text-[11px] font-extrabold uppercase tracking-wider hover:bg-black hover:-translate-y-0.5 transition-all shadow-md"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-8 rounded-full bg-white text-[#0F3540] text-xs font-bold uppercase tracking-wider hover:bg-[#FAF6EE] hover:-translate-y-0.5 transition-all shadow-md"
             >
               <ShoppingBag className="w-4 h-4" />
-              <span>SHOP THE COLLECTION →</span>
+              <span>Shop the Collection →</span>
             </Link>
           </div>
         </div>

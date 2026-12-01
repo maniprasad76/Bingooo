@@ -118,25 +118,25 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-[min(640px,100%)] max-h-[92vh] overflow-y-auto bg-[#F7EEDB] border-2 border-[#171717] shadow-[8px_8px_0px_#171717] p-6 sm:p-8 relative">
+      <div className="w-[min(640px,100%)] max-h-[92vh] overflow-y-auto bg-white border border-[#E5E5E5] rounded-2xl shadow-2xl p-6 sm:p-8 relative">
         {/* Header */}
-        <div className="flex items-start justify-between border-b-2 border-[#171717] pb-4 mb-6">
+        <div className="flex items-start justify-between border-b border-[#E5E5E5] pb-4 mb-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#E6321C] text-white text-[9px] font-mono font-black uppercase tracking-widest border border-[#171717] mb-1.5 shadow-[1px_1px_0px_#171717]">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E6321C] text-white text-[9px] font-mono font-bold uppercase tracking-widest mb-1.5">
               <Sparkles size={11} /> ATELIER FIT ADVISOR
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#171717] font-sans">
+            <h2 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#0A0A0A] font-sans">
               FIND YOUR <span className="text-[#E6321C]">FIT.</span>
             </h2>
-            <p className="text-xs text-[#6F6A63] font-mono mt-1">
+            <p className="text-xs text-[#525252] font-mono mt-1">
               Engineered for Bingooo {garmentType === 'hoodie' ? '430 GSM Heavyweight Hoodie' : '240 GSM drop-shoulder streetwear'} silhouettes.
               {initialSize && (
-                <span className="block mt-0.5 text-[#171717]">
+                <span className="block mt-0.5 text-[#0A0A0A]">
                   Currently selected: <strong>Size {initialSize}</strong>
                 </span>
               )}
@@ -149,7 +149,7 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
               triggerHaptic('light');
               onClose();
             }}
-            className="w-9 h-9 border-2 border-[#171717] bg-white text-[#171717] hover:bg-[#E6321C] hover:text-white transition-colors cursor-pointer flex items-center justify-center font-bold shadow-[2px_2px_0px_#171717]"
+            className="w-9 h-9 rounded-lg border border-[#E5E5E5] bg-white text-[#0A0A0A] hover:bg-[#E6321C] hover:text-white hover:border-[#E6321C] transition-colors cursor-pointer flex items-center justify-center font-bold"
             aria-label="Close fit advisor"
           >
             <X size={18} />
@@ -158,22 +158,20 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
 
         {/* Units Switch */}
         <div className="flex justify-end mb-4">
-          <div className="inline-flex border-2 border-[#171717] bg-white p-0.5 shadow-[2px_2px_0px_#171717]">
+          <div className="inline-flex border border-[#E5E5E5] rounded-lg bg-[#FAFAFA] p-1">
             <button
               type="button"
               onClick={() => setUnitSystem('metric')}
-              className={`px-3 py-1 text-[10px] font-mono font-black uppercase transition-all cursor-pointer ${
-                unitSystem === 'metric' ? 'bg-[#171717] text-white' : 'text-[#6F6A63] hover:text-[#171717]'
-              }`}
+              className={`px-3 py-1 rounded-md text-[10px] font-mono font-bold uppercase transition-all cursor-pointer ${unitSystem === 'metric' ? 'bg-[#0A0A0A] text-white' : 'text-[#525252] hover:text-[#0A0A0A]'
+                }`}
             >
               CM / KG
             </button>
             <button
               type="button"
               onClick={() => setUnitSystem('imperial')}
-              className={`px-3 py-1 text-[10px] font-mono font-black uppercase transition-all cursor-pointer ${
-                unitSystem === 'imperial' ? 'bg-[#171717] text-white' : 'text-[#6F6A63] hover:text-[#171717]'
-              }`}
+              className={`px-3 py-1 rounded-md text-[10px] font-mono font-bold uppercase transition-all cursor-pointer ${unitSystem === 'imperial' ? 'bg-[#0A0A0A] text-white' : 'text-[#525252] hover:text-[#0A0A0A]'
+                }`}
             >
               FT / LBS
             </button>
@@ -181,15 +179,15 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
         </div>
 
         {/* Sliders Container */}
-        <div className="space-y-5 bg-white border-2 border-[#171717] p-4 sm:p-5 shadow-[3px_3px_0px_#171717] mb-6">
+        <div className="space-y-5 bg-[#FAFAFA] border border-[#E5E5E5] rounded-xl p-4 sm:p-5 mb-6">
           {/* Height Slider */}
           <div>
             <div className="flex justify-between items-center mb-1.5">
-              <label className="text-[11px] font-mono font-black uppercase text-[#171717] flex items-center gap-1.5">
+              <label className="text-[11px] font-mono font-bold uppercase text-[#0A0A0A] flex items-center gap-1.5">
                 <Ruler size={13} className="text-[#E6321C]" />
                 Your Height
               </label>
-              <span className="font-mono text-sm font-black text-[#171717] bg-[#F7EEDB] px-2 py-0.5 border border-[#171717]">
+              <span className="font-mono text-sm font-bold text-[#0A0A0A] bg-white px-2.5 py-0.5 rounded-md border border-[#E5E5E5]">
                 {unitSystem === 'metric' ? `${heightCm} CM` : heightFeetInches}
               </span>
             </div>
@@ -199,9 +197,9 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
               max={205}
               value={heightCm}
               onChange={(e) => setHeightCm(Number(e.target.value))}
-              className="w-full accent-[#E6321C] cursor-pointer h-2 bg-[#EDE0CC] rounded-none border border-[#171717]"
+              className="w-full accent-[#E6321C] cursor-pointer h-2 bg-[#E5E5E5] rounded-full"
             />
-            <div className="flex justify-between text-[9px] font-mono text-[#6F6A63] mt-1">
+            <div className="flex justify-between text-[9px] font-mono text-[#737373] mt-1">
               <span>150 cm (4'11")</span>
               <span>175 cm (5'9")</span>
               <span>205 cm (6'8")</span>
@@ -211,11 +209,11 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
           {/* Weight Slider */}
           <div>
             <div className="flex justify-between items-center mb-1.5">
-              <label className="text-[11px] font-mono font-black uppercase text-[#171717] flex items-center gap-1.5">
+              <label className="text-[11px] font-mono font-bold uppercase text-[#0A0A0A] flex items-center gap-1.5">
                 <Info size={13} className="text-[#E6321C]" />
                 Your Weight
               </label>
-              <span className="font-mono text-sm font-black text-[#171717] bg-[#F7EEDB] px-2 py-0.5 border border-[#171717]">
+              <span className="font-mono text-sm font-bold text-[#0A0A0A] bg-white px-2.5 py-0.5 rounded-md border border-[#E5E5E5]">
                 {unitSystem === 'metric' ? `${weightKg} KG` : `${weightLbs} LBS`}
               </span>
             </div>
@@ -225,9 +223,9 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
               max={125}
               value={weightKg}
               onChange={(e) => setWeightKg(Number(e.target.value))}
-              className="w-full accent-[#E6321C] cursor-pointer h-2 bg-[#EDE0CC] rounded-none border border-[#171717]"
+              className="w-full accent-[#E6321C] cursor-pointer h-2 bg-[#E5E5E5] rounded-full"
             />
-            <div className="flex justify-between text-[9px] font-mono text-[#6F6A63] mt-1">
+            <div className="flex justify-between text-[9px] font-mono text-[#737373] mt-1">
               <span>45 kg (100 lbs)</span>
               <span>70 kg (154 lbs)</span>
               <span>125 kg (275 lbs)</span>
@@ -236,7 +234,7 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
 
           {/* Fit Preference Buttons */}
           <div>
-            <label className="text-[11px] font-mono font-black uppercase text-[#171717] block mb-2">
+            <label className="text-[11px] font-mono font-bold uppercase text-[#0A0A0A] block mb-2">
               Preferred Streetwear Drape
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -252,19 +250,17 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
                     triggerHaptic('light');
                     setFitPref(fit.id as FitPreference);
                   }}
-                  className={`p-2.5 text-center border-2 border-[#171717] transition-all cursor-pointer ${
-                    fitPref === fit.id
-                      ? 'bg-[#171717] text-white shadow-[2px_2px_0px_#E6321C]'
-                      : 'bg-white text-[#171717] shadow-[2px_2px_0px_#171717] hover:bg-[#F7EEDB]'
-                  }`}
+                  className={`p-2.5 text-center rounded-lg border transition-all cursor-pointer ${fitPref === fit.id
+                    ? 'bg-[#0A0A0A] text-white border-[#0A0A0A] ring-2 ring-[#E6321C] ring-offset-1'
+                    : 'bg-white text-[#0A0A0A] border-[#E5E5E5] hover:border-[#0A0A0A]'
+                    }`}
                 >
-                  <span className="block text-[10px] font-black uppercase tracking-wider font-mono">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider font-mono">
                     {fit.label}
                   </span>
                   <span
-                    className={`block text-[8px] font-mono mt-0.5 ${
-                      fitPref === fit.id ? 'text-[#F7EEDB]/70' : 'text-[#6F6A63]'
-                    }`}
+                    className={`block text-[8px] font-mono mt-0.5 ${fitPref === fit.id ? 'text-white/70' : 'text-[#737373]'
+                      }`}
                   >
                     {fit.desc}
                   </span>
@@ -275,39 +271,39 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
         </div>
 
         {/* Result Recommendation Card */}
-        <div className="bg-[#EDE0CC] border-2 border-[#171717] p-5 shadow-[4px_4px_0px_#171717] mb-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#171717]/20 pb-4 mb-4">
+        <div className="bg-[#0A0A0A] text-white rounded-xl p-5 mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/15 pb-4 mb-4">
             <div>
-              <span className="text-[9px] font-mono font-black uppercase tracking-widest text-[#E6321C] block">
+              <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#E6321C] block">
                 RECOMMENDED SILHOUETTE
               </span>
               <div className="flex items-baseline gap-2.5 mt-0.5">
-                <span className="text-4xl font-black font-mono text-[#171717]">
+                <span className="text-4xl font-extrabold font-mono text-white">
                   SIZE {recommendation.size}
                 </span>
-                <span className="text-xs font-mono font-bold text-[#6F6A63]">
+                <span className="text-xs font-mono font-bold text-white/70">
                   Chest: {recommendation.chest}
                 </span>
               </div>
             </div>
 
-            <div className="px-3 py-1.5 bg-[#238636] text-white text-[10px] font-mono font-black uppercase tracking-wider border border-[#171717] self-start sm:self-auto shadow-[1.5px_1.5px_0px_#171717]">
+            <div className="px-3 py-1.5 rounded-full bg-[#16A34A] text-white text-[10px] font-mono font-bold uppercase tracking-wider self-start sm:self-auto">
               ✓ 99% PERFECT FIT CONFIDENCE
             </div>
           </div>
 
-          <p className="text-xs font-mono text-[#171717] leading-relaxed mb-4">
+          <p className="text-xs font-mono text-white/80 leading-relaxed mb-4">
             {recommendation.drape}
           </p>
 
           <div className="grid grid-cols-2 gap-3 text-[11px] font-mono">
-            <div className="bg-white border border-[#171717] p-2">
-              <span className="text-[9px] text-[#6F6A63] uppercase block">Garment Length</span>
-              <strong className="text-[#171717] font-black">{recommendation.length}</strong>
+            <div className="bg-white/5 border border-white/15 rounded-lg p-2.5">
+              <span className="text-[9px] text-white/60 uppercase block">Garment Length</span>
+              <strong className="text-white font-bold">{recommendation.length}</strong>
             </div>
-            <div className="bg-white border border-[#171717] p-2">
-              <span className="text-[9px] text-[#6F6A63] uppercase block">Fabric Weight</span>
-              <strong className="text-[#171717] font-black">240 GSM Combed Cotton</strong>
+            <div className="bg-white/5 border border-white/15 rounded-lg p-2.5">
+              <span className="text-[9px] text-white/60 uppercase block">Fabric Weight</span>
+              <strong className="text-white font-bold">240 GSM Combed Cotton</strong>
             </div>
           </div>
         </div>
@@ -317,14 +313,14 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-3 border-2 border-[#171717] bg-white text-[#171717] font-mono font-bold text-xs uppercase hover:bg-[#EDE0CC] transition-colors cursor-pointer"
+            className="px-4 py-3 rounded-lg border border-[#E5E5E5] bg-white text-[#0A0A0A] font-mono font-bold text-xs uppercase hover:border-[#0A0A0A] transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={handleApply}
-            className="flex-1 py-3 px-6 bg-[#E6321C] hover:bg-[#171717] text-white font-mono font-black text-xs uppercase tracking-widest border-2 border-[#171717] shadow-[3px_3px_0px_#171717] transition-all cursor-pointer flex items-center justify-center gap-2"
+            className="flex-1 py-3 px-6 rounded-lg bg-[#E6321C] hover:bg-[#C8220E] text-white font-mono font-bold text-xs uppercase tracking-widest transition-all cursor-pointer flex items-center justify-center gap-2 shadow-xs"
           >
             <Check size={16} />
             <span>SELECT SIZE {recommendation.size}</span>

@@ -255,13 +255,13 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-[65px] sm:py-[100px] border-t border-[#ddd3c5]" id="reviews">
+    <section ref={sectionRef} className="py-[65px] sm:py-[100px] border-t border-[#E5E5E5] bg-white" id="reviews">
       <div className="container-bingooo">
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-5 mb-[45px]">
           <div>
-            <div className="eyebrow text-[#171717]">VERIFIED FEEDBACK</div>
-            <h2 className="m-0 mt-2 text-[clamp(36px,5vw,60px)] font-extrabold leading-[0.9] tracking-[-0.06em] uppercase text-[#171717]">
+            <div className="eyebrow text-[#0A0A0A]">VERIFIED FEEDBACK</div>
+            <h2 className="m-0 mt-2 text-[clamp(36px,5vw,60px)] font-extrabold leading-[0.9] tracking-[-0.04em] uppercase text-[#0A0A0A]">
               REAL REVIEWS.
               <br />
               REAL BUYERS.
@@ -270,21 +270,21 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
             {total > 0 && (
-              <div className="flex items-center gap-[15px] bg-[#FAF8F5] border border-[#DDD3C5] px-4 py-2.5 rounded-[4px]">
-                <div className="text-[38px] font-extrabold leading-none text-[#171717]">
+              <div className="flex items-center gap-[15px] bg-[#FAFAFA] border border-[#E5E5E5] px-4 py-2.5 rounded-xl">
+                <div className="text-[38px] font-extrabold leading-none text-[#0A0A0A]">
                   {averageRating.toFixed(1)}
                 </div>
                 <div>
-                  <div className="flex items-center gap-0.5 text-[#171717]">
+                  <div className="flex items-center gap-0.5 text-[#E6321C]">
                     {[1, 2, 3, 4, 5].map((s) => (
                       <Star
                         key={s}
                         size={13}
-                        className={s <= Math.round(averageRating) ? 'fill-[#171717] text-[#171717]' : 'text-[#DDD3C5]'}
+                        className={s <= Math.round(averageRating) ? 'fill-[#E6321C] text-[#E6321C]' : 'text-[#E5E5E5]'}
                       />
                     ))}
                   </div>
-                  <div className="text-[#6F6A63] text-[10px] font-mono mt-0.5">
+                  <div className="text-[#525252] text-[10px] font-mono mt-0.5">
                     {total} {total === 1 ? 'verified review' : 'verified reviews'}
                   </div>
                 </div>
@@ -294,7 +294,7 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
             <button
               type="button"
               onClick={handleOpenDrawer}
-              className="inline-flex items-center justify-center gap-2 h-[48px] px-6 rounded-[4px] bg-[#171717] text-white text-[11px] font-extrabold uppercase tracking-wider hover:bg-black active:scale-[0.98] transition-all cursor-pointer shadow-xs"
+              className="inline-flex items-center justify-center gap-2 h-[48px] px-6 rounded-xl bg-[#0A0A0A] text-white text-[11px] font-bold uppercase tracking-wider hover:bg-[#E6321C] active:scale-[0.98] transition-all cursor-pointer shadow-xs"
             >
               <Sparkles size={14} className="text-[#E6321C]" />
               <span>WRITE A REVIEW</span>
@@ -304,10 +304,10 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
 
         {/* Real Metrics Summary if reviews exist */}
         {total > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-6 bg-[#FAF8F5] border border-[#DDD3C5] rounded-[4px] mb-[45px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-6 bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl mb-[45px]">
             {/* Real Rating Distribution */}
             <div>
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#171717] mb-3">
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#0A0A0A] mb-3">
                 Rating Breakdown
               </div>
               <div className="space-y-1.5 max-w-[380px]">
@@ -315,17 +315,17 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                   const count = distribution[stars] || 0;
                   const pct = total > 0 ? Math.round((count / total) * 100) : 0;
                   return (
-                    <div key={stars} className="grid grid-cols-[45px_1fr_40px] items-center gap-2 text-[10px] text-[#171717]">
+                    <div key={stars} className="grid grid-cols-[45px_1fr_40px] items-center gap-2 text-[10px] text-[#0A0A0A]">
                       <span className="inline-flex items-center gap-1 font-mono font-medium">
-                        {stars} <Star size={10} className="fill-[#171717] text-[#171717]" />
+                        {stars} <Star size={10} className="fill-[#0A0A0A] text-[#0A0A0A]" />
                       </span>
-                      <div className="h-[6px] bg-[#DDD3C5]/60 rounded-full overflow-hidden">
+                      <div className="h-[6px] bg-[#E5E5E5] rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-[#171717] transition-all duration-500"
+                          className="h-full bg-[#0A0A0A] transition-all duration-500"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
-                      <span className="font-mono text-[#6F6A63] text-right">{count}</span>
+                      <span className="font-mono text-[#525252] text-right">{count}</span>
                     </div>
                   );
                 })}
@@ -333,35 +333,35 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
             </div>
 
             {/* Fit Feedback Indicator */}
-            <div className="border-t md:border-t-0 md:border-l border-[#DDD3C5] pt-4 md:pt-0 md:pl-8 flex flex-col justify-center">
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#171717] mb-2 flex items-center gap-1.5">
-                <ShieldCheck size={14} className="text-[#238636]" />
+            <div className="border-t md:border-t-0 md:border-l border-[#E5E5E5] pt-4 md:pt-0 md:pl-8 flex flex-col justify-center">
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#0A0A0A] mb-2 flex items-center gap-1.5">
+                <ShieldCheck size={14} className="text-[#16A34A]" />
                 <span>Verified Fit Telemetry</span>
               </div>
-              <p className="text-[11px] text-[#6F6A63] leading-relaxed mb-4">
+              <p className="text-[11px] text-[#525252] leading-relaxed mb-4">
                 Fit ratings submitted strictly by customers who have purchased and received this garment:
               </p>
 
               <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="p-3 bg-white border border-[#DDD3C5] rounded-[2px]">
-                  <div className="text-base font-extrabold text-[#171717] font-mono">
+                <div className="p-3 bg-white border border-[#E5E5E5] rounded-xl">
+                  <div className="text-base font-extrabold text-[#0A0A0A] font-mono">
                     {fitBreakdown.runsSmallPct}%
                   </div>
-                  <div className="text-[9px] uppercase font-bold text-[#6F6A63] mt-0.5">Runs Small</div>
+                  <div className="text-[9px] uppercase font-bold text-[#525252] mt-0.5">Runs Small</div>
                 </div>
 
-                <div className="p-3 bg-white border border-[#238636] rounded-[2px] shadow-2xs">
-                  <div className="text-base font-extrabold text-[#238636] font-mono">
+                <div className="p-3 bg-white border border-[#16A34A] rounded-xl shadow-2xs">
+                  <div className="text-base font-extrabold text-[#16A34A] font-mono">
                     {fitBreakdown.trueToSizePct}%
                   </div>
-                  <div className="text-[9px] uppercase font-extrabold text-[#238636] mt-0.5">True To Size</div>
+                  <div className="text-[9px] uppercase font-extrabold text-[#16A34A] mt-0.5">True To Size</div>
                 </div>
 
-                <div className="p-3 bg-white border border-[#DDD3C5] rounded-[2px]">
-                  <div className="text-base font-extrabold text-[#171717] font-mono">
+                <div className="p-3 bg-white border border-[#E5E5E5] rounded-xl">
+                  <div className="text-base font-extrabold text-[#0A0A0A] font-mono">
                     {fitBreakdown.runsLargePct}%
                   </div>
-                  <div className="text-[9px] uppercase font-bold text-[#6F6A63] mt-0.5">Runs Large</div>
+                  <div className="text-[9px] uppercase font-bold text-[#525252] mt-0.5">Runs Large</div>
                 </div>
               </div>
             </div>
@@ -370,20 +370,20 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
 
         {/* Reviews Listing or Honest Zero State */}
         {isLoading ? (
-          <div className="py-16 text-center text-[#6F6A63] flex flex-col items-center gap-2">
+          <div className="py-16 text-center text-[#525252] flex flex-col items-center gap-2">
             <LoaderCircle size={22} className="animate-spin text-[#E6321C]" />
             <span className="text-xs uppercase tracking-wider font-mono">Verifying review records…</span>
           </div>
         ) : reviews.length === 0 ? (
-          <div className="p-8 sm:p-14 border border-dashed border-[#DDD3C5] bg-[#FAF8F5] text-center max-w-xl mx-auto rounded-[4px] space-y-4">
-            <div className="w-12 h-12 rounded-full bg-[#F7EEDB] border border-[#DDD3C5] grid place-items-center mx-auto text-[#171717]">
+          <div className="p-8 sm:p-14 border border-dashed border-[#D4D4D4] bg-[#FAFAFA] text-center max-w-xl mx-auto rounded-2xl space-y-4">
+            <div className="w-12 h-12 rounded-full bg-white border border-[#E5E5E5] grid place-items-center mx-auto text-[#0A0A0A]">
               <Sparkles size={20} className="text-[#E6321C]" />
             </div>
             <div>
-              <h3 className="text-sm font-extrabold uppercase tracking-wide text-[#171717]">
+              <h3 className="text-sm font-extrabold uppercase tracking-wide text-[#0A0A0A]">
                 No Reviews Yet
               </h3>
-              <p className="text-xs text-[#6F6A63] leading-relaxed mt-1.5 max-w-md mx-auto">
+              <p className="text-xs text-[#525252] leading-relaxed mt-1.5 max-w-md mx-auto">
                 We believe in genuine, unfiltered authenticity. Only customers who have ordered and received this piece can review it.
               </p>
             </div>
@@ -391,7 +391,7 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
               <button
                 type="button"
                 onClick={handleOpenDrawer}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#171717] text-white text-[11px] font-bold uppercase tracking-wider hover:bg-black transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A0A0A] text-white text-[11px] font-bold uppercase tracking-wider hover:bg-[#E6321C] transition-all cursor-pointer"
               >
                 <span>BE THE FIRST VERIFIED REVIEWER</span>
               </button>
@@ -402,15 +402,15 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
             {reviews.map((rev) => (
               <article
                 key={rev.id}
-                className="p-6 bg-[#FAF8F5] border border-[#DDD3C5] rounded-[4px] flex flex-col justify-between shadow-2xs hover:border-[#171717] transition-colors"
+                className="p-6 bg-[#FAFAFA] border border-[#E5E5E5] rounded-2xl flex flex-col justify-between shadow-2xs hover:border-[#0A0A0A] transition-colors"
               >
                 <div>
                   <div className="flex justify-between items-start mb-3">
                     <div>
-                      <div className="text-[12px] font-extrabold text-[#171717] uppercase tracking-wide">
+                      <div className="text-[12px] font-extrabold text-[#0A0A0A] uppercase tracking-wide">
                         {rev.customerName}
                       </div>
-                      <div className="text-[9px] text-[#6F6A63] font-mono mt-0.5">
+                      <div className="text-[9px] text-[#737373] font-mono mt-0.5">
                         {new Date(rev.created_at).toLocaleDateString('en-IN', {
                           day: 'numeric',
                           month: 'short',
@@ -420,51 +420,51 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                     </div>
 
                     {rev.verifiedBuyer && (
-                      <span className="inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider text-[#238636] bg-[#238636]/10 px-2 py-0.5 rounded-[2px] border border-[#238636]/20">
+                      <span className="inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider text-[#16A34A] bg-[#F0FDF4] px-2 py-0.5 rounded-full border border-[#BBF7D0]">
                         <CheckCircle2 size={10} />
                         <span>Verified Buyer</span>
                       </span>
                     )}
                   </div>
 
-                  <div className="flex items-center gap-1 mb-2.5 text-[#171717]">
+                  <div className="flex items-center gap-1 mb-2.5 text-[#0A0A0A]">
                     {[1, 2, 3, 4, 5].map((s) => (
                       <Star
                         key={s}
                         size={12}
-                        className={s <= rev.rating ? 'fill-[#171717] text-[#171717]' : 'text-[#DDD3C5]'}
+                        className={s <= rev.rating ? 'fill-[#0A0A0A] text-[#0A0A0A]' : 'text-[#E5E5E5]'}
                       />
                     ))}
                     {rev.fitFeedback && (
-                      <span className="ml-2 text-[9px] font-mono uppercase bg-[#F7EEDB] text-[#6F6A63] px-1.5 py-0.5 rounded-[2px]">
+                      <span className="ml-2 text-[9px] font-mono uppercase bg-white border border-[#E5E5E5] text-[#525252] px-1.5 py-0.5 rounded">
                         Fit:{' '}
-                        <strong className="text-[#171717]">
+                        <strong className="text-[#0A0A0A]">
                           {rev.fitFeedback === 'runs_small'
                             ? 'Runs Small'
                             : rev.fitFeedback === 'runs_large'
-                            ? 'Runs Large'
-                            : 'True to Size'}
+                              ? 'Runs Large'
+                              : 'True to Size'}
                         </strong>
                       </span>
                     )}
                   </div>
 
-                  <h4 className="m-0 mb-1.5 text-[13px] font-extrabold text-[#171717]">
+                  <h4 className="m-0 mb-1.5 text-[13px] font-extrabold text-[#0A0A0A]">
                     {rev.title}
                   </h4>
 
-                  <p className="m-0 text-[#6F6A63] text-[11px] leading-[1.7]">
+                  <p className="m-0 text-[#525252] text-[11px] leading-[1.7]">
                     {rev.body}
                   </p>
                 </div>
 
                 {/* Attached Customer Photo */}
                 {rev.imageUrl && (
-                  <div className="mt-4 pt-3 border-t border-[#DDD3C5]">
+                  <div className="mt-4 pt-3 border-t border-[#E5E5E5]">
                     <button
                       type="button"
                       onClick={() => setLightboxImage(rev.imageUrl!)}
-                      className="group relative block w-16 h-16 rounded-[2px] overflow-hidden border border-[#DDD3C5] bg-white cursor-pointer"
+                      className="group relative block w-16 h-16 rounded-lg overflow-hidden border border-[#E5E5E5] bg-white cursor-pointer"
                       title="Click to view full photo"
                     >
                       <img loading="lazy" decoding="async"
@@ -495,22 +495,22 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
 
           {/* Drawer Panel */}
           <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
-            <div className="w-screen max-w-md bg-[#FAF8F5] border-l border-[#DDD3C5] shadow-2xl flex flex-col justify-between animate-in slide-in-from-right duration-300">
+            <div className="w-screen max-w-md bg-white border-l border-[#E5E5E5] shadow-2xl flex flex-col justify-between animate-in slide-in-from-right duration-300">
               {/* Drawer Header */}
-              <div className="p-6 border-b border-[#DDD3C5] flex items-center justify-between bg-white">
+              <div className="p-6 border-b border-[#E5E5E5] flex items-center justify-between bg-white">
                 <div className="flex items-center gap-3">
                   {productThumbnail && (
                     <img loading="lazy" decoding="async"
                       src={productThumbnail}
                       alt={productTitle}
-                      className="w-10 h-10 object-cover rounded-[2px] border border-[#DDD3C5]"
+                      className="w-10 h-10 object-cover rounded-lg border border-[#E5E5E5]"
                     />
                   )}
                   <div>
                     <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#E6321C] block">
                       VERIFIED REVIEW
                     </span>
-                    <h3 className="text-xs font-extrabold uppercase text-[#171717] line-clamp-1">
+                    <h3 className="text-xs font-extrabold uppercase text-[#0A0A0A] line-clamp-1">
                       {productTitle}
                     </h3>
                   </div>
@@ -519,7 +519,7 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                 <button
                   type="button"
                   onClick={() => setIsDrawerOpen(false)}
-                  className="w-8 h-8 rounded-full border border-[#DDD3C5] grid place-items-center text-[#6F6A63] hover:text-[#171717] hover:border-[#171717] transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-full border border-[#E5E5E5] grid place-items-center text-[#525252] hover:text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors cursor-pointer"
                   aria-label="Close review drawer"
                 >
                   <X size={16} />
@@ -529,28 +529,28 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
               {/* Drawer Content */}
               <div className="flex-1 overflow-y-auto p-6 space-y-6">
                 {isCheckingEligibility ? (
-                  <div className="py-12 text-center text-[#6F6A63] flex flex-col items-center gap-2">
+                  <div className="py-12 text-center text-[#525252] flex flex-col items-center gap-2">
                     <LoaderCircle size={20} className="animate-spin text-[#E6321C]" />
                     <span className="text-xs font-mono">Verifying purchase eligibility…</span>
                   </div>
                 ) : eligibility && !eligibility.eligible ? (
-                  <div className="p-5 rounded-[4px] bg-[#FFF8EB] border border-[#F3DBB1] space-y-3">
-                    <div className="flex items-center gap-2 text-[#9A6700] font-bold text-xs uppercase tracking-wide">
-                      <Lock size={15} />
+                  <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
+                    <div className="flex items-center gap-2 text-[#0A0A0A] font-bold text-xs uppercase tracking-wide">
+                      <Lock size={15} className="text-[#E6321C]" />
                       <span>Verified Purchase Required</span>
                     </div>
-                    <p className="text-xs text-[#6F6A63] leading-relaxed">
+                    <p className="text-xs text-[#525252] leading-relaxed">
                       {eligibility.hasReviewedAlready
                         ? 'You have already submitted a review for this garment. Thank you for your feedback!'
                         : eligibility.reason === 'AUTHENTICATION_REQUIRED'
-                        ? 'Please sign in with your customer account to submit a review for garments you have purchased.'
-                        : 'Our platform strictly displays 100% authentic buyer reviews. Only customers who have placed an order for this piece can submit a review.'}
+                          ? 'Please sign in with your customer account to submit a review for garments you have purchased.'
+                          : 'Our platform strictly displays 100% authentic buyer reviews. Only customers who have placed an order for this piece can submit a review.'}
                     </p>
                     {eligibility.reason === 'AUTHENTICATION_REQUIRED' && (
                       <Link
                         to="/login"
                         state={{ from: { pathname: location.pathname, search: '?review=1' } }}
-                        className="inline-block mt-2 px-4 py-2 bg-[#171717] text-white text-[10px] font-bold uppercase tracking-wider rounded-[2px] no-underline"
+                        className="inline-block mt-2 px-4 py-2 bg-[#0A0A0A] hover:bg-[#E6321C] text-white text-[10px] font-bold uppercase tracking-wider rounded-lg no-underline transition-colors"
                       >
                         Sign In To Review →
                       </Link>
@@ -558,14 +558,14 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
-                    <div className="p-3 bg-[#E6F4EA] border border-[#CEEAD6] rounded-[2px] flex items-center gap-2 text-[#137333] text-xs font-semibold">
+                    <div className="p-3 bg-[#F0FDF4] border border-[#BBF7D0] rounded-xl flex items-center gap-2 text-[#166534] text-xs font-semibold">
                       <ShieldCheck size={16} className="shrink-0" />
                       <span>Verified Purchase Confirmed. Share your honest impressions.</span>
                     </div>
 
                     {/* Star Rating */}
                     <div>
-                      <label className="text-[10px] font-bold uppercase tracking-wider text-[#171717] block mb-2">
+                      <label className="text-[10px] font-bold uppercase tracking-wider text-[#0A0A0A] block mb-2">
                         Overall Rating
                       </label>
                       <div className="flex items-center gap-2">
@@ -586,29 +586,29 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                               size={24}
                               className={
                                 (hoverRating || rating) >= star
-                                  ? 'fill-[#171717] text-[#171717]'
-                                  : 'text-[#DDD3C5]'
+                                  ? 'fill-[#E6321C] text-[#E6321C]'
+                                  : 'text-[#E5E5E5]'
                               }
                             />
                           </button>
                         ))}
-                        <span className="text-[11px] font-mono font-bold text-[#6F6A63] ml-2">
+                        <span className="text-[11px] font-mono font-bold text-[#525252] ml-2">
                           {rating === 5
                             ? '5/5 — Exceptional'
                             : rating === 4
-                            ? '4/5 — Great Quality'
-                            : rating === 3
-                            ? '3/5 — Average'
-                            : rating === 2
-                            ? '2/5 — Below Expectation'
-                            : '1/5 — Unsatisfactory'}
+                              ? '4/5 — Great Quality'
+                              : rating === 3
+                                ? '3/5 — Average'
+                                : rating === 2
+                                  ? '2/5 — Below Expectation'
+                                  : '1/5 — Unsatisfactory'}
                         </span>
                       </div>
                     </div>
 
                     {/* Fit Feedback */}
                     <div>
-                      <label className="text-[10px] font-bold uppercase tracking-wider text-[#171717] block mb-2">
+                      <label className="text-[10px] font-bold uppercase tracking-wider text-[#0A0A0A] block mb-2">
                         How Did It Fit You?
                       </label>
                       <div className="grid grid-cols-3 gap-2">
@@ -624,11 +624,10 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                               triggerHaptic('light');
                               setFitFeedback(option.id as any);
                             }}
-                            className={`py-2 px-3 text-[10px] font-bold uppercase tracking-wider border rounded-[2px] transition-all cursor-pointer ${
-                              fitFeedback === option.id
-                                ? 'bg-[#171717] text-white border-[#171717]'
-                                : 'bg-white text-[#6F6A63] border-[#DDD3C5] hover:border-[#171717]'
-                            }`}
+                            className={`py-2 px-3 text-[10px] font-bold uppercase tracking-wider border rounded-lg transition-all cursor-pointer ${fitFeedback === option.id
+                              ? 'bg-[#0A0A0A] text-white border-[#0A0A0A]'
+                              : 'bg-white text-[#525252] border-[#E5E5E5] hover:border-[#0A0A0A]'
+                              }`}
                           >
                             {option.label}
                           </button>
@@ -638,7 +637,7 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
 
                     {/* Display Name */}
                     <div>
-                      <label className="text-[10px] font-bold uppercase tracking-wider text-[#171717] block mb-1.5">
+                      <label className="text-[10px] font-bold uppercase tracking-wider text-[#0A0A0A] block mb-1.5">
                         Your Name / Display Name
                       </label>
                       <input
@@ -647,13 +646,13 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                         onChange={(e) => setCustomerName(e.target.value)}
                         placeholder="e.g. Vikramaditya R."
                         maxLength={50}
-                        className="w-full h-11 px-3 bg-white border border-[#DDD3C5] text-xs text-[#171717] outline-none focus:border-[#171717] rounded-[2px]"
+                        className="w-full h-11 px-3 bg-white border border-[#E5E5E5] text-xs text-[#0A0A0A] outline-none focus:border-[#0A0A0A] rounded-lg"
                       />
                     </div>
 
                     {/* Headline */}
                     <div>
-                      <label className="text-[10px] font-bold uppercase tracking-wider text-[#171717] block mb-1.5">
+                      <label className="text-[10px] font-bold uppercase tracking-wider text-[#0A0A0A] block mb-1.5">
                         Headline / Summary
                       </label>
                       <input
@@ -663,13 +662,13 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                         onChange={(e) => setTitle(e.target.value)}
                         placeholder="e.g. Incredible 240 GSM drop and finish"
                         maxLength={100}
-                        className="w-full h-11 px-3 bg-white border border-[#DDD3C5] text-xs text-[#171717] outline-none focus:border-[#171717] rounded-[2px]"
+                        className="w-full h-11 px-3 bg-white border border-[#E5E5E5] text-xs text-[#0A0A0A] outline-none focus:border-[#0A0A0A] rounded-lg"
                       />
                     </div>
 
                     {/* Review Body */}
                     <div>
-                      <label className="text-[10px] font-bold uppercase tracking-wider text-[#171717] block mb-1.5">
+                      <label className="text-[10px] font-bold uppercase tracking-wider text-[#0A0A0A] block mb-1.5">
                         Written Review
                       </label>
                       <textarea
@@ -679,18 +678,18 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                         onChange={(e) => setBody(e.target.value)}
                         placeholder="Share details on the fabric texture, collar ribbing, sizing, and post-wash drape…"
                         maxLength={1500}
-                        className="w-full p-3 bg-white border border-[#DDD3C5] text-xs text-[#171717] outline-none focus:border-[#171717] rounded-[2px] leading-relaxed resize-none"
+                        className="w-full p-3 bg-white border border-[#E5E5E5] text-xs text-[#0A0A0A] outline-none focus:border-[#0A0A0A] rounded-lg leading-relaxed resize-none"
                       />
                     </div>
 
                     {/* Photo Upload with Client-Side Canvas Compression */}
                     <div>
-                      <label className="text-[10px] font-bold uppercase tracking-wider text-[#171717] block mb-1.5">
+                      <label className="text-[10px] font-bold uppercase tracking-wider text-[#0A0A0A] block mb-1.5">
                         Attach Product Photo (Optional)
                       </label>
 
                       {previewImage ? (
-                        <div className="relative inline-block border border-[#DDD3C5] rounded-[2px] overflow-hidden">
+                        <div className="relative inline-block border border-[#E5E5E5] rounded-lg overflow-hidden">
                           <img
                             src={previewImage}
                             alt="Uploaded preview"
@@ -719,7 +718,7 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                           />
                           <label
                             htmlFor="review-photo-upload"
-                            className="flex items-center justify-center gap-2 p-4 border border-dashed border-[#DDD3C5] bg-white rounded-[2px] hover:border-[#171717] cursor-pointer transition-colors text-xs text-[#6F6A63]"
+                            className="flex items-center justify-center gap-2 p-4 border border-dashed border-[#D4D4D4] bg-[#FAFAFA] rounded-xl hover:border-[#0A0A0A] cursor-pointer transition-colors text-xs text-[#525252]"
                           >
                             {isCompressing ? (
                               <>
@@ -728,8 +727,8 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                               </>
                             ) : (
                               <>
-                                <Camera size={16} className="text-[#171717]" />
-                                <span className="font-semibold text-[#171717]">Upload a photo</span>
+                                <Camera size={16} className="text-[#0A0A0A]" />
+                                <span className="font-semibold text-[#0A0A0A]">Upload a photo</span>
                                 <span>(JPEG, PNG, WebP)</span>
                               </>
                             )}
@@ -743,7 +742,7 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                       <button
                         type="submit"
                         disabled={submitReviewMutation.isPending || isCompressing}
-                        className="w-full h-12 rounded-[4px] bg-[#E6321C] hover:bg-[#B91F12] text-white text-xs font-extrabold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 shadow-xs disabled:opacity-50"
+                        className="w-full h-12 rounded-xl bg-[#E6321C] hover:bg-[#C8220E] text-white text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 shadow-xs disabled:opacity-50"
                       >
                         {submitReviewMutation.isPending ? (
                           <>

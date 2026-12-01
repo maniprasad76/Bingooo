@@ -255,7 +255,7 @@ export function FaqPage() {
       ======================================================== */}
       <section className="relative min-h-[380px] sm:min-h-[450px] overflow-hidden flex items-center bg-[#F7EEDB] border-b border-[#DDD3C5]">
         <div className="w-[min(calc(100%-32px),1440px)] sm:w-[min(calc(100%-80px),1440px)] mx-auto relative z-[3] py-10 sm:py-[70px] pb-14 sm:pb-[55px]">
-          
+
           {/* KICKER */}
           <div className="w-[120px] mb-4 sm:mb-[25px] text-[9px] sm:text-[10px] leading-[1.9] font-extrabold tracking-[3px] uppercase text-[#171717]">
             QUESTIONS
@@ -267,13 +267,13 @@ export function FaqPage() {
           </div>
 
           {/* GIANT TITLE */}
-          <h1 className="text-[clamp(80px,15vw,205px)] leading-[0.75] sm:leading-[0.72] tracking-[-4px] sm:tracking-[-10px] font-extrabold uppercase text-[#171717] select-none">
+          <h1 className="font-script text-[clamp(76px,13vw,175px)] leading-[0.88] text-[#0F3540] select-none">
             FAQ
           </h1>
 
           {/* CAPTION */}
-          <div className="mt-4 sm:mt-[18px] ml-1 sm:ml-2 text-[11px] sm:text-[13px] tracking-[3px] sm:tracking-[4px] font-extrabold uppercase text-[#171717]">
-            WE'RE HERE TO HELP.
+          <div className="mt-4 sm:mt-[18px] ml-1 sm:ml-2 text-[11px] sm:text-[13px] tracking-[3px] sm:tracking-[4px] font-bold uppercase text-[#0F3540]">
+            We're here to help.
           </div>
 
           {/* SIDE TEXT */}
@@ -320,7 +320,7 @@ export function FaqPage() {
       ======================================================== */}
       <main>
         <div className="w-[min(calc(100%-32px),1440px)] sm:w-[min(calc(100%-80px),1440px)] mx-auto">
-          
+
           {/* BREADCRUMB */}
           <nav
             aria-label="Breadcrumbs"
@@ -340,7 +340,7 @@ export function FaqPage() {
           {/* FAQ SECTION */}
           <section className="pb-14 sm:pb-[80px]">
             <div className="grid grid-cols-1 lg:grid-cols-[265px_minmax(0,1fr)] gap-7 lg:gap-[38px] items-start">
-              
+
               {/* =================================================
                    SIDEBAR
               ================================================== */}
@@ -361,11 +361,10 @@ export function FaqPage() {
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => handleCategoryChange(cat.id)}
-                        className={`w-auto lg:w-full min-h-[40px] lg:min-h-[56px] px-3.5 lg:px-[17px] flex items-center justify-between border shrink-0 text-left text-[11px] lg:text-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6321C] ${
-                          isActive
-                            ? 'bg-[#171717] text-white font-extrabold border-[#171717]'
-                            : 'bg-white/35 lg:bg-transparent text-[#171717] hover:bg-[#EDE0CC] font-semibold border-[#DDD3C5]'
-                        } ${!isLast ? 'lg:border-b lg:border-[#DDD3C5]' : 'lg:border-b-0'}`}
+                        className={`w-auto lg:w-full min-h-[40px] lg:min-h-[54px] px-4 lg:px-5 rounded-xl lg:rounded-none flex items-center justify-between border shrink-0 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3540] ${isActive
+                          ? 'bg-[#0F3540] text-white font-bold border-[#0F3540]'
+                          : 'bg-white/60 lg:bg-transparent text-[#0F3540] hover:bg-[#FAF6EE] font-semibold border-[#DDD3C5]'
+                          } ${!isLast ? 'lg:border-b lg:border-[#DDD3C5]' : 'lg:border-b-0'}`}
                       >
                         <span>{cat.label}</span>
                         <span className="hidden lg:inline text-[17px] font-normal opacity-70 ml-2" aria-hidden="true">
@@ -377,19 +376,19 @@ export function FaqPage() {
                 </div>
 
                 {/* SUPPORT CARD (Desktop / Tablet) */}
-                <div className="hidden lg:block mt-6 p-6 bg-[#EDE0CC] rounded-[2px] border border-[#DDD3C5]/60">
-                  <h3 className="text-[23px] leading-tight tracking-[-1px] font-extrabold text-[#171717] mb-2">
-                    STILL NEED HELP?
+                <div className="hidden lg:block mt-6 p-6 bg-[#FAF6EE] rounded-2xl border border-[#DDD3C5] shadow-sm">
+                  <h3 className="font-script text-2xl text-[#0F3540] mb-2">
+                    Still Need Help?
                   </h3>
-                  <p className="text-[11px] text-[#4f4a44] mb-5 leading-relaxed">
+                  <p className="text-[12px] text-[#6F6A63] mb-5 leading-relaxed">
                     Our concierge support team is here for you.
                   </p>
 
                   <Link
                     to="/contact"
-                    className="inline-flex h-10 px-5 items-center justify-center bg-[#171717] text-white text-[9px] font-extrabold tracking-[0.7px] uppercase hover:bg-[#E6321C] transition-colors focus-visible:ring-2 focus-visible:ring-[#E6321C]"
+                    className="inline-flex h-10 px-6 items-center justify-center rounded-full bg-[#0F3540] text-white text-[11px] font-semibold tracking-wider uppercase hover:bg-[#0B2831] transition-colors focus-visible:ring-2 focus-visible:ring-[#0F3540]"
                   >
-                    CONTACT US →
+                    Contact Us →
                   </Link>
 
                   <div className="grid gap-2.5 mt-5 pt-4 border-t border-[#DDD3C5]/70">
@@ -445,10 +444,10 @@ export function FaqPage() {
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search your question..."
                     autoComplete="off"
-                    className="w-full h-[48px] sm:h-[53px] pl-4 sm:pl-[17px] pr-12 bg-white/35 border border-[#DDD3C5] outline-none text-[#171717] text-[11px] sm:text-[12px] focus:border-[#171717] placeholder:text-[#8c867e] transition-colors"
+                    className="w-full h-[48px] sm:h-[53px] pl-5 pr-12 rounded-full bg-white border border-[#DDD3C5] outline-none text-[#171717] text-xs sm:text-[13px] focus:border-[#0F3540] placeholder:text-[#8c867e] transition-colors shadow-xs"
                   />
                   <svg
-                    className="absolute right-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-[#171717] pointer-events-none"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-[#0F3540] pointer-events-none"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -461,7 +460,7 @@ export function FaqPage() {
                 </div>
 
                 {/* ACCORDION LIST */}
-                <div className="border border-[#DDD3C5] bg-white/[0.22]" id="faqList">
+                <div className="rounded-2xl border border-[#DDD3C5] bg-white overflow-hidden shadow-xs" id="faqList">
                   {filteredItems.length > 0 ? (
                     filteredItems.map((item, idx) => {
                       const isOpen = !!openItems[item.id];
@@ -470,9 +469,8 @@ export function FaqPage() {
                       return (
                         <div
                           key={item.id}
-                          className={`border-b border-[#DDD3C5] transition-colors ${
-                            isLast ? 'border-b-0' : ''
-                          }`}
+                          className={`border-b border-[#DDD3C5] transition-colors ${isLast ? 'border-b-0' : ''
+                            }`}
                         >
                           <button
                             type="button"
@@ -517,18 +515,18 @@ export function FaqPage() {
                 </div>
 
                 {/* MOBILE SUPPORT CARD */}
-                <div className="block lg:hidden mt-8 p-5 bg-[#EDE0CC] rounded-[2px] border border-[#DDD3C5]">
-                  <h3 className="text-[20px] font-extrabold text-[#171717] mb-1">
-                    STILL NEED HELP?
+                <div className="block lg:hidden mt-8 p-5 bg-[#FAF6EE] rounded-2xl border border-[#DDD3C5] shadow-sm">
+                  <h3 className="font-script text-2xl text-[#0F3540] mb-1">
+                    Still Need Help?
                   </h3>
-                  <p className="text-[11px] text-[#4f4a44] mb-4">
+                  <p className="text-[12px] text-[#6F6A63] mb-4">
                     Our concierge support team is here for you.
                   </p>
                   <Link
                     to="/contact"
-                    className="inline-flex h-9 px-4 items-center justify-center bg-[#171717] text-white text-[9px] font-extrabold tracking-[0.7px] uppercase hover:bg-[#E6321C] transition-colors"
+                    className="inline-flex h-10 px-5 items-center justify-center rounded-full bg-[#0F3540] text-white text-[11px] font-semibold tracking-wider uppercase hover:bg-[#0B2831] transition-colors"
                   >
-                    CONTACT US →
+                    Contact Us →
                   </Link>
                   <div className="flex flex-col gap-2 mt-4 pt-3 border-t border-[#DDD3C5]">
                     <span className="text-[10px] font-semibold text-[#171717]">
@@ -556,7 +554,7 @@ export function FaqPage() {
         <section className="border-t border-b border-[#DDD3C5] py-7 sm:py-[28px] mt-1 bg-[#F7EEDB]">
           <div className="w-[min(calc(100%-32px),1440px)] sm:w-[min(calc(100%-80px),1440px)] mx-auto">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-[30px]">
-              
+
               {/* FAST DELIVERY */}
               <div className="flex items-center gap-3 sm:gap-[13px]">
                 <svg

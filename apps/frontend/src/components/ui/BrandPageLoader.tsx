@@ -15,26 +15,25 @@ export function BrandPageLoader({
 }: BrandPageLoaderProps) {
   return (
     <div
-      className={`flex flex-col items-center justify-center bg-[#F7EEDB] z-50 select-none ${
-        fullScreen ? 'fixed inset-0 min-h-screen w-screen' : 'min-h-[400px] w-full py-16'
-      }`}
+      className={`flex flex-col items-center justify-center bg-white z-50 select-none ${fullScreen ? 'fixed inset-0 min-h-screen w-screen' : 'min-h-[400px] w-full py-16'
+        }`}
       role="status"
       aria-label="Loading content"
     >
-      {/* Brand Monogram with Luxury Pulse Effect */}
+      {/* Brand Monogram with Minimalist Pulse Effect */}
       <div className="relative flex items-center justify-center">
         {/* Glowing Aura Ring */}
         <m.div
           animate={{
             scale: [1, 1.4, 1],
-            opacity: [0.35, 0.08, 0.35],
+            opacity: [0.3, 0.08, 0.3],
           }}
           transition={{
             duration: 2.2,
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className="absolute h-24 w-24 rounded-full bg-[#E6321C]/20 blur-xl"
+          className="absolute h-24 w-24 rounded-full bg-[#E6321C]/15 blur-xl"
         />
 
         {/* Outer Rotating Border Accent */}
@@ -48,7 +47,7 @@ export function BrandPageLoader({
         <m.div
           animate={{ scale: [0.96, 1.04, 0.96] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="relative flex h-16 w-16 items-center justify-center rounded-2xl overflow-hidden shadow-2xl border border-[#D6C8AE]"
+          className="relative flex h-16 w-16 items-center justify-center rounded-2xl overflow-hidden shadow-lg border border-[#E5E5E5] bg-white"
         >
           <Picture image={IMAGES.submark} sizes="64px" loading="eager" alt="Bingooo Submark" className="h-full w-full object-cover select-none" />
         </m.div>
@@ -61,16 +60,16 @@ export function BrandPageLoader({
         transition={{ delay: 0.1, duration: 0.4 }}
         className="mt-6 text-center"
       >
-        <span className="text-xs font-black uppercase tracking-[0.25em] text-[#171717]">
+        <span className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#0A0A0A]">
           BINGOOO <span className="text-[#E6321C]">MEN'S WEAR</span>
         </span>
-        <p className="mt-2 text-sm font-medium text-[#6F6A63] tracking-wide">
+        <p className="mt-2 text-sm font-medium text-[#525252] tracking-wide">
           {message}
         </p>
       </m.div>
 
-      {/* Elegant Indeterminate Progress Line */}
-      <div className="mt-5 h-[3px] w-44 overflow-hidden rounded-full bg-[#DDD3C5]">
+      {/* Progress Line */}
+      <div className="mt-5 h-[3px] w-44 overflow-hidden rounded-full bg-[#E5E5E5]">
         <m.div
           animate={{
             x: ['-100%', '100%'],

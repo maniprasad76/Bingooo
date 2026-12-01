@@ -1,12 +1,16 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootNodeModules = path.resolve(__dirname, '../../node_modules');
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, __dirname, ['VITE_']);
+  const devProxyTarget = env.VITE_DEV_PROXY_TARGET?.trim() || 'http://localhost:3000';
+
+  return {
   plugins: [react()],
   envPrefix: ['VITE_'],
   resolve: {
@@ -26,8 +30,24 @@ export default defineConfig({
     port: 5174,
     proxy: {
       '/api': {
-        target: 'http://localhost:3000',
+        target: devProxyTarget,
         changeOrigin: true,
+        configure: (proxy) => {
+          proxy.on('error', (_err, _req, res) => {
+            if (res && 'writeHead' in res && typeof res.writeHead === 'function' && !res.headersSent) {
+              res.writeHead(503, { 'Content-Type': 'application/json' });
+              res.end(
+                JSON.stringify({
+                  success: false,
+                  error: {
+                    code: 'LOCAL_API_UNAVAILABLE',
+                    message: `Local backend is unavailable at ${devProxyTarget}. Run "npm run dev:all" from the repository root.`,
+                  },
+                }),
+              );
+            }
+          });
+        },
       },
     },
   },
@@ -54,4 +74,5 @@ export default defineConfig({
       },
     },
   },
+  };
 });

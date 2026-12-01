@@ -78,7 +78,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
     if (matched) {
       const gsmVal =
         (product.title || '').toLowerCase().includes('hoodie') ||
-        (product.category?.name || '').toLowerCase().includes('hoodie')
+          (product.category?.name || '').toLowerCase().includes('hoodie')
           ? '430 GSM'
           : '240 GSM';
 
@@ -121,19 +121,19 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="relative z-10 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[2px] bg-white border border-border shadow-2xl"
+            className="relative z-10 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white border border-[#E5E5E5] shadow-2xl"
           >
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-paper text-ink transition-transform hover:scale-110 active:scale-95"
+              className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F5F5] text-[#0A0A0A] border border-[#E5E5E5] transition-colors hover:bg-[#E6321C] hover:text-white hover:border-[#E6321C]"
             >
               <X size={18} />
             </button>
 
             <div className="grid grid-cols-1 md:grid-cols-12">
               {/* Left Column: Garment Preview (7 cols) */}
-              <div className="md:col-span-7 bg-paper/60 p-8 flex flex-col items-center justify-center relative border-b md:border-b-0 md:border-r border-border">
+              <div className="md:col-span-7 bg-[#F5F5F5] p-8 flex flex-col items-center justify-center relative border-b md:border-b-0 md:border-r border-[#E5E5E5]">
                 {/* Product Image Showcase */}
                 <div className="w-full max-w-sm aspect-[4/5] flex items-center justify-center p-4">
                   <img loading="lazy" decoding="async"
@@ -147,7 +147,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                   <span className="flex items-center gap-1">
                     <ShieldCheck size={14} className="text-brand-red" />{' '}
                     {(product.title || '').toLowerCase().includes('hoodie') ||
-                    (product.category?.name || '').toLowerCase().includes('hoodie')
+                      (product.category?.name || '').toLowerCase().includes('hoodie')
                       ? '430 GSM HEAVYWEIGHT'
                       : '240 GSM LOOPKNIT COTTON'}
                   </span>
@@ -196,18 +196,16 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                           <button
                             key={idx}
                             onClick={() => setSelectedColorHex(hex)}
-                            className={`relative h-9 w-9 rounded-full border-2 transition-all ${
-                              isSelected ? 'border-brand-red scale-110 shadow-md' : 'border-border hover:scale-105'
-                            }`}
+                            className={`relative h-9 w-9 rounded-full border-2 transition-all ${isSelected ? 'border-brand-red scale-110 shadow-md' : 'border-border hover:scale-105'
+                              }`}
                             style={{ backgroundColor: hex }}
                             title={col.color || 'Color'}
                           >
                             {isSelected && (
                               <Check
                                 size={14}
-                                className={`mx-auto ${
-                                  hex === '#FFFFFF' || hex === '#D4C4A8' ? 'text-ink' : 'text-white'
-                                }`}
+                                className={`mx-auto ${hex === '#FFFFFF' || hex === '#D4C4A8' ? 'text-ink' : 'text-white'
+                                  }`}
                               />
                             )}
                           </button>
@@ -231,11 +229,10 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
                         <button
                           key={sz}
                           onClick={() => setSelectedSize(sz)}
-                          className={`h-8 rounded-md text-caption font-semibold font-mono transition-all ${
-                            selectedSize === sz
-                              ? 'bg-ink text-white shadow-xs'
-                              : 'bg-paper text-ink border border-border hover:border-ink'
-                          }`}
+                          className={`h-8 rounded-md text-caption font-semibold font-mono transition-all ${selectedSize === sz
+                            ? 'bg-ink text-white shadow-xs'
+                            : 'bg-paper text-ink border border-border hover:border-ink'
+                            }`}
                         >
                           {sz}
                         </button>

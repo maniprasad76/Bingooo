@@ -91,7 +91,7 @@ async function executeFetch<T = unknown>(path: string, options: RequestOptions =
     body,
     params,
     raw,
-    timeoutMs = 35000,
+    timeoutMs = isProdStorefront ? 70000 : 30000,
     idempotencyKey,
     ...init
   } = options;
@@ -145,25 +145,44 @@ async function executeFetch<T = unknown>(path: string, options: RequestOptions =
       return response as unknown as T;
     }
 
-    const json = await response.json();
+    if (response.status === 204) {
+      return null as T;
+    }
 
-    if (!response.ok || json.success === false) {
+    const text = await response.text();
+    let json: any = null;
+    if (text) {
+      try {
+        json = JSON.parse(text);
+      } catch {
+        json = null;
+      }
+    }
+
+    if (!response.ok || (json && json.success === false)) {
       const isRateLimited = response.status === 429;
-      const errorCode = json.error?.code || (isRateLimited ? 'RATE_LIMITED' : 'UNKNOWN');
+      const isGatewayError =
+        response.status === 502 || response.status === 503 || response.status === 504;
+      const errorCode =
+        json?.error?.code ||
+        (isRateLimited ? 'RATE_LIMITED' : isGatewayError ? 'BAD_GATEWAY' : 'UNKNOWN');
       const errorMessage = isRateLimited
         ? 'Too many requests. Please slow down and wait a few seconds before trying again.'
-        : json.error?.message || response.statusText;
+        : json?.error?.message ||
+          (isGatewayError
+            ? 'Server is waking up or temporarily unavailable. Please try again in a moment.'
+            : response.statusText || 'Request failed');
 
       throw new ApiError(
         response.status,
         errorCode,
         errorMessage,
-        json.error?.details,
-        json.requestId,
+        json?.error?.details,
+        json?.requestId,
       );
     }
 
-    return json.data as T;
+    return json?.data as T;
   } catch (err: any) {
     clearTimeout(timer);
     if (err.name === 'AbortError') {
@@ -178,8 +197,7 @@ async function executeFetch<T = unknown>(path: string, options: RequestOptions =
 }
 
 async function request<T = unknown>(path: string, options: RequestOptions = {}): Promise<T> {
-  const method = options.method?.toUpperCase() || 'GET';
-  const defaultRetries = method === 'GET' ? 2 : 0;
+  const defaultRetries = 0;
   const maxRetries = options.retries !== undefined ? options.retries : defaultRetries;
 
   let attempt = 0;
@@ -189,10 +207,11 @@ async function request<T = unknown>(path: string, options: RequestOptions = {}):
     } catch (err: any) {
       attempt++;
       const isNetworkOr5xx =
-        !err.status ||
-        err.status >= 500 ||
-        err.code === 'REQUEST_TIMEOUT' ||
-        err.name === 'TypeError';
+        err?.code !== 'LOCAL_API_UNAVAILABLE' &&
+        (!err.status ||
+          err.status >= 500 ||
+          err.code === 'REQUEST_TIMEOUT' ||
+          err.name === 'TypeError');
 
       if (attempt <= maxRetries && isNetworkOr5xx) {
         const delay = Math.min(1000 * Math.pow(2, attempt - 1), 4000);

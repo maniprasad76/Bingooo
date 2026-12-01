@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { v4 as uuidv4 } from 'uuid';
 import { db, saveDb } from '../common/database/store';
 import { normalizeStudioConfig, type StudioConfig } from './studio-config';
@@ -60,6 +60,7 @@ export class CustomizationsService {
       created_at: new Date().toISOString(),
     });
 
+    saveDb();
     return customization;
   }
 
@@ -138,25 +139,39 @@ export class CustomizationsService {
   }
 
   createRequirement(data: any) {
+    const cleanText = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+    const customerName = cleanText(data?.customerName, 120);
+    const customerEmail = cleanText(data?.customerEmail, 180);
+    if (!customerName || !customerEmail || !customerEmail.includes('@')) {
+      throw new BadRequestException({
+        code: 'INVALID_REQUIREMENT',
+        message: 'Please provide your name and a valid email address.',
+      });
+    }
+
+    const quantity = Math.max(1, Math.min(5000, Math.round(Number(data?.quantity) || 1)));
     const newReq = {
       id: `cr-${Date.now()}`,
-      customerName: data.customerName,
-      customerEmail: data.customerEmail,
-      customerPhone: data.customerPhone || '',
-      garmentType: data.garmentType,
-      quantity: Number(data.quantity) || 20,
-      printPlacements: data.printPlacements || ['Front Chest'],
-      targetDate: data.targetDate || '',
-      estimatedBudget: Number(data.estimatedBudget) || 0,
+      customerName,
+      customerEmail,
+      customerPhone: cleanText(data?.customerPhone, 30),
+      garmentType: cleanText(data?.garmentType, 120) || 'Custom Apparel',
+      quantity,
+      printPlacements: Array.isArray(data?.printPlacements)
+        ? data.printPlacements.map((p: unknown) => cleanText(p, 80)).filter(Boolean).slice(0, 6)
+        : ['Front Chest'],
+      targetDate: cleanText(data?.targetDate, 40),
+      estimatedBudget: Math.max(0, Number(data?.estimatedBudget) || 0),
       status: 'new',
-      description: data.description || '',
-      attachmentName: data.attachmentName || null,
-      attachmentUrl: data.attachmentUrl || null,
+      description: cleanText(data?.description, 1500),
+      attachmentName: cleanText(data?.attachmentName, 160) || null,
+      attachmentUrl: cleanText(data?.attachmentUrl, 400) || null,
       internalNotes: '',
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
     };
     db.custom_requirements.unshift(newReq);
+    saveDb();
     return newReq;
   }
 

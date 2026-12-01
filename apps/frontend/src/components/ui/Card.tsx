@@ -19,9 +19,9 @@ export function Card({ children, className, padding = 'md', hover = false }: Car
   return (
     <div
       className={cn(
-        'rounded-[2px] border-2 border-[#171717] bg-white shadow-[3px_3px_0px_#171717]',
+        'rounded-2xl border border-[#DDD3C5] bg-white shadow-sm',
         paddingStyles[padding],
-        hover && 'transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#171717]',
+        hover && 'transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md',
         className,
       )}
     >
@@ -36,7 +36,7 @@ interface CardHeaderProps {
 }
 
 export function CardHeader({ children, className }: CardHeaderProps) {
-  return <div className={cn('mb-4 pb-3 border-b-2 border-[#171717]', className)}>{children}</div>;
+  return <div className={cn('mb-4 pb-3 border-b border-[#DDD3C5]', className)}>{children}</div>;
 }
 
 interface CardTitleProps {
@@ -46,5 +46,5 @@ interface CardTitleProps {
 }
 
 export function CardTitle({ children, className, as: Tag = 'h3' }: CardTitleProps) {
-  return <Tag className={cn('text-heading font-black uppercase tracking-tight text-[#171717]', className)}>{children}</Tag>;
+  return <Tag className={cn('text-heading font-bold tracking-tight text-[#171717]', className)}>{children}</Tag>;
 }

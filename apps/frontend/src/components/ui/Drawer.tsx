@@ -78,8 +78,8 @@ export function Drawer({
           {/* Drawer panel */}
           <m.div
             className={cn(
-              'fixed top-0 z-50 h-full w-full bg-[#F7EEDB] flex flex-col',
-              drawerSide === 'right' ? 'right-0 border-l-2 border-[#171717] shadow-[-6px_0px_0px_#171717]' : 'left-0 border-r-2 border-[#171717] shadow-[6px_0px_0px_#171717]',
+              'fixed top-0 z-50 h-full w-full bg-[#FAF6EE] flex flex-col shadow-2xl',
+              drawerSide === 'right' ? 'right-0 border-l border-[#DDD3C5]' : 'left-0 border-r border-[#DDD3C5]',
               sizeClasses[size],
               className,
             )}
@@ -93,11 +93,11 @@ export function Drawer({
           >
             {/* Header */}
             {title && (
-              <div className="flex items-center justify-between border-b-2 border-[#171717] bg-[#F7EEDB] px-5 py-4 shrink-0">
-                <h2 className="text-sm sm:text-base font-black uppercase tracking-tight text-[#171717]">{title}</h2>
+              <div className="flex items-center justify-between border-b border-[#DDD3C5] bg-[#FAF6EE] px-5 py-4 shrink-0">
+                <h2 className="font-script text-[22px] text-[#0F3540] leading-none">{title}</h2>
                 <button
                   onClick={onClose}
-                  className="rounded-[2px] border-2 border-[#171717] bg-white p-1 text-[#171717] hover:bg-[#E6321C] hover:text-white shadow-[2px_2px_0px_#171717] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all"
+                  className="rounded-full border border-[#DDD3C5] bg-white p-1.5 text-[#171717] hover:bg-[#0F3540] hover:text-white hover:border-[#0F3540] transition-colors cursor-pointer"
                   aria-label="Close"
                 >
                   <X size={18} />

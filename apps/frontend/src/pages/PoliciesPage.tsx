@@ -46,23 +46,23 @@ export function PoliciesPage() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="w-full bg-[#FAF8F5] text-[#171717] min-h-screen py-10 sm:py-16 font-sans">
+    <div className="w-full bg-[#F7EEDB] text-[#171717] min-h-screen py-10 sm:py-16 font-sans">
       <SEO
         title="Store Policies & Legal Standards"
         description="Explore Bingooo customer policies: pan-India delivery, 7-day exchanges, cancellations, data privacy, and size guides."
       />
       <div className="max-w-[1100px] mx-auto px-4 sm:px-8 space-y-12">
-        
+
         {/* ─── Breadcrumb & Header ─── */}
         <div className="text-center space-y-4 max-w-2xl mx-auto">
-          <div className="flex items-center justify-center gap-2 text-xs font-mono text-[#6F6A63] uppercase tracking-wider">
-            <Link to="/" className="py-1.5 hover:text-[#E6321C] transition-colors">Home</Link>
+          <div className="flex items-center justify-center gap-2 text-xs font-medium text-[#6F6A63]">
+            <Link to="/" className="py-1.5 hover:text-[#0F3540] transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-[#171717] font-bold">Policies & Standards</span>
+            <span className="text-[#0F3540] font-semibold">Policies &amp; Standards</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#171717] font-heading">
-            Store Policies & Legal Hub
+          <h1 className="font-script text-4xl sm:text-5xl text-[#0F3540]">
+            Store Policies &amp; Legal Hub
           </h1>
 
           <p className="text-sm sm:text-base text-[#6F6A63] leading-relaxed">
@@ -80,18 +80,18 @@ export function PoliciesPage() {
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.05, type: 'spring', stiffness: 350, damping: 25 }}
-                whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-                className="rounded-[2px]"
+                whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+                className="rounded-2xl"
               >
                 <Link
                   to={card.to}
-                  className="p-6 rounded-[2px] bg-white hover:bg-[#F7EEDB] border-2 border-[#171717] transition-all flex flex-col justify-between group shadow-[3px_3px_0px_#171717] hover:shadow-[5px_5px_0px_#171717] h-full"
+                  className="p-6 rounded-2xl bg-white hover:bg-[#FAF6EE] border border-[#DDD3C5] hover:border-[#0F3540]/40 transition-all flex flex-col justify-between group shadow-sm hover:shadow-md h-full"
                 >
                   <div className="space-y-3">
-                    <div className="w-10 h-10 rounded-[2px] bg-[#F7EEDB] border-2 border-[#171717] text-[#171717] flex items-center justify-center group-hover:bg-[#E6321C] group-hover:text-white group-hover:border-[#E6321C] transition-colors">
+                    <div className="w-11 h-11 rounded-xl bg-[#FAF6EE] border border-[#DDD3C5] text-[#0F3540] flex items-center justify-center group-hover:bg-[#0F3540] group-hover:text-white group-hover:border-[#0F3540] transition-colors">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <h3 className="text-base font-black text-[#171717] font-heading group-hover:text-[#E6321C] transition-colors uppercase tracking-tight">
+                    <h3 className="font-script text-xl text-[#0F3540] group-hover:text-[#E6321C] transition-colors">
                       {card.title}
                     </h3>
                     <p className="text-xs text-[#6F6A63] leading-relaxed">
@@ -99,7 +99,7 @@ export function PoliciesPage() {
                     </p>
                   </div>
 
-                  <div className="pt-5 mt-4 border-t-2 border-[#171717] flex items-center justify-between text-xs font-black font-heading text-[#171717] group-hover:text-[#E6321C] uppercase tracking-wider">
+                  <div className="pt-4 mt-4 border-t border-[#DDD3C5] flex items-center justify-between text-xs font-bold text-[#0F3540] group-hover:text-[#E6321C] uppercase tracking-wider">
                     <span>Read Full Policy</span>
                     <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                   </div>
@@ -110,9 +110,9 @@ export function PoliciesPage() {
         </div>
 
         {/* ─── Need Quick Help? ─── */}
-        <div className="p-6 sm:p-8 rounded-[2px] bg-[#F7EEDB] border-2 border-[#171717] flex flex-col sm:flex-row items-center justify-between gap-6 shadow-[4px_4px_0px_#171717]">
+        <div className="p-6 sm:p-8 rounded-2xl bg-[#FAF6EE] border border-[#DDD3C5] flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
           <div className="space-y-1 text-center sm:text-left">
-            <h3 className="text-base font-black font-heading text-[#171717] uppercase tracking-tight">Have questions regarding a specific order?</h3>
+            <h3 className="font-script text-2xl text-[#0F3540]">Have questions regarding a specific order?</h3>
             <p className="text-xs text-[#6F6A63]">Our customer concierge is available 6 days a week to assist you.</p>
           </div>
 
@@ -120,7 +120,7 @@ export function PoliciesPage() {
             <m.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               <Link
                 to="/faq"
-                className="inline-block px-4 py-2.5 rounded-[2px] bg-white hover:bg-[#F7EEDB] text-[#171717] border-2 border-[#171717] text-xs font-black font-heading uppercase tracking-wider transition-all shadow-[2px_2px_0px_#171717] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
+                className="inline-block px-5 py-2.5 rounded-full bg-white hover:bg-[#FAF6EE] text-[#0F3540] border border-[#DDD3C5] text-xs font-semibold transition-all shadow-xs"
               >
                 Browse FAQ
               </Link>
@@ -128,7 +128,7 @@ export function PoliciesPage() {
             <m.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               <Link
                 to="/contact"
-                className="inline-block px-4 py-2.5 rounded-[2px] bg-[#E6321C] hover:bg-[#B91F12] text-white text-xs font-black font-heading uppercase tracking-wider transition-all border-2 border-[#171717] shadow-[2px_2px_0px_#171717] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
+                className="inline-block px-5 py-2.5 rounded-full bg-[#0F3540] hover:bg-[#0B2831] text-white text-xs font-semibold transition-all shadow-sm"
               >
                 Contact Desk
               </Link>

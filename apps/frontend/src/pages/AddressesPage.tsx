@@ -50,16 +50,17 @@ export function AddressesPage() {
   };
 
   return (
+    <div className="min-h-screen bg-[#F7EEDB]">
     <div className="container-page py-8 sm:py-12 space-y-6">
       <SEO
         title="Saved Addresses"
         description="Manage your delivery addresses and shipping destinations for quick, effortless checkout at Bingooo."
         noindex={true}
       />
-      <div className="flex items-center justify-between pb-6 border-b border-border">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#DDD3C5]">
         <div>
-          <h1 className="text-display-lg font-bold text-ink">Saved Addresses</h1>
-          <p className="text-body text-muted">Manage your delivery destinations</p>
+          <h1 className="font-script text-3xl sm:text-4xl text-[#0F3540]">Saved Addresses</h1>
+          <p className="text-body text-[#6F6A63] mt-1">Manage your delivery destinations</p>
         </div>
         <Button variant="primary" size="md" onClick={() => setShowAddForm(!showAddForm)}>
           <Plus size={16} /> Add New Address
@@ -74,15 +75,15 @@ export function AddressesPage() {
             exit={shouldReduceMotion ? undefined : { opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
             onSubmit={handleAddSubmit}
-            className="overflow-hidden rounded-[2px] border border-border bg-white p-6 shadow-sm space-y-4 max-w-xl"
+            className="overflow-hidden rounded-2xl border border-[#DDD3C5] bg-white p-6 shadow-sm space-y-4 max-w-xl"
           >
-            <h3 className="text-heading font-bold text-ink">New Delivery Address</h3>
-            <div className="grid grid-cols-2 gap-4">
+            <h3 className="font-script text-2xl text-[#0F3540]">New Delivery Address</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Input label="Name" name="name" required defaultValue="John Doe" />
               <Input label="Phone" name="phone" required defaultValue="9876543210" />
             </div>
             <Input label="Address Line 1" name="line1" required defaultValue="100ft Road, Indiranagar" />
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <Input label="City" name="city" required defaultValue="Bengaluru" />
               <Input label="State" name="state" required defaultValue="Karnataka" />
               <Input label="PIN Code" name="postalCode" required defaultValue="560038" />
@@ -100,12 +101,12 @@ export function AddressesPage() {
       </AnimatePresence>
 
       {isLoading ? (
-        <div className="py-16 text-center text-muted">Loading addresses...</div>
+        <div className="py-16 text-center text-[#6F6A63]">Loading addresses...</div>
       ) : addresses.length === 0 && !showAddForm ? (
-        <div className="flex flex-col items-center justify-center py-20 text-center rounded-[2px] border border-dashed border-border bg-paper/50">
-          <MapPin size={32} className="text-muted mb-3" />
-          <h3 className="text-heading font-bold text-ink">No saved addresses</h3>
-          <p className="text-body text-muted mt-1">Add an address to make checkout faster.</p>
+        <div className="flex flex-col items-center justify-center py-20 text-center rounded-2xl border border-dashed border-[#DDD3C5] bg-[#FAF6EE]">
+          <MapPin size={32} className="text-[#0F3540] mb-3" />
+          <h3 className="font-script text-2xl text-[#0F3540]">No Saved Addresses</h3>
+          <p className="text-body text-[#6F6A63] mt-1">Add an address to make checkout faster.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -118,19 +119,19 @@ export function AddressesPage() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.9 }}
                 transition={{ type: 'spring', stiffness: 350, damping: 25 }}
-                whileHover={shouldReduceMotion ? undefined : { y: -2, boxShadow: '0 8px 24px -6px rgba(0, 0, 0, 0.08)' }}
-                className="rounded-[2px] border border-border bg-white p-6 shadow-sm flex justify-between items-start transition-colors"
+                whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                className="rounded-2xl border border-[#DDD3C5] bg-white p-6 shadow-sm flex justify-between items-start transition-all hover:shadow-md"
               >
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-body font-bold text-ink">{addr.name}</span>
+                    <span className="text-body font-bold text-[#171717]">{addr.name}</span>
                     {addr.is_default && (
-                      <span className="flex items-center gap-1 text-[11px] font-bold text-success bg-success/10 px-2 py-0.5 rounded">
+                      <span className="flex items-center gap-1 text-[11px] font-bold text-[#0F3540] bg-[#FAF6EE] border border-[#DDD3C5] px-2.5 py-0.5 rounded-full">
                         <CheckCircle2 size={12} /> Default
                       </span>
                     )}
                   </div>
-                  <p className="text-caption text-muted leading-relaxed">
+                  <p className="text-caption text-[#6F6A63] leading-relaxed">
                     {addr.line1}<br />
                     {addr.city}, {addr.state} - {addr.postal_code}<br />
                     Phone: {addr.phone}
@@ -141,7 +142,7 @@ export function AddressesPage() {
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                   onClick={() => deleteAddressMutation.mutate(addr.id)}
-                  className="text-muted hover:text-danger p-2 transition-colors"
+                  className="text-[#6F6A63] hover:text-[#E6321C] p-2 transition-colors rounded-full"
                   aria-label="Delete address"
                 >
                   <Trash2 size={16} />
@@ -151,6 +152,7 @@ export function AddressesPage() {
           </AnimatePresence>
         </div>
       )}
+    </div>
     </div>
   );
 }

@@ -80,7 +80,7 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-[75vh] items-center justify-center px-4 py-6 sm:py-10">
+    <div className="min-h-[80vh] bg-[#F7EEDB] flex items-center justify-center px-4 py-8 sm:py-12">
       <SEO
         title="Sign In"
         description="Sign in to your Bingooo account to manage your profile, view orders, and access saved 240 GSM custom designs."
@@ -90,14 +90,14 @@ export function LoginPage() {
         initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-        className="w-full max-w-[430px] bg-white rounded-[2px] border-2 border-[#171717] shadow-[6px_6px_0px_#171717] overflow-hidden"
+        className="w-full max-w-[440px] bg-white rounded-2xl border border-[#DDD3C5] shadow-sm overflow-hidden"
       >
         {/* Top Brand Accent Bar */}
-        <div className="border-b-2 border-[#171717] bg-[#EDE0CC] px-4 py-2 flex items-center justify-between font-mono text-[9px] font-black uppercase tracking-widest text-[#171717]">
-          <span>01 // ACCESS TERMINAL</span>
-          <span className="flex items-center gap-1.5 text-[#E6321C]">
-            <span className="w-2 h-2 rounded-full bg-[#E6321C] animate-pulse" />
-            SECURE
+        <div className="border-b border-[#DDD3C5] bg-[#0F3540] px-5 py-2.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-white">
+          <span>Bingooo Member Sign In</span>
+          <span className="flex items-center gap-1.5 text-[#F7EEDB]">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            ACTIVE
           </span>
         </div>
 
@@ -107,7 +107,7 @@ export function LoginPage() {
             <m.div whileHover={{ scale: 1.03 }} transition={{ type: 'spring', stiffness: 400 }}>
               <Logo variant="red" size="md" withLink className="mb-2.5" />
             </m.div>
-            <h1 className="font-heading text-2xl sm:text-[26px] font-black uppercase tracking-tight text-[#171717] leading-tight">
+            <h1 className="font-script text-3xl text-[#0F3540] leading-tight">
               Welcome Back
             </h1>
             <p className="mt-1 text-xs sm:text-sm font-medium text-[#6F6A63]">
@@ -121,7 +121,7 @@ export function LoginPage() {
               type="button"
               disabled={socialLoading !== null || loading}
               onClick={() => handleSocialSignIn('google')}
-              className="w-full flex items-center justify-center gap-3 h-10 px-4 rounded-[2px] border-2 border-[#171717] bg-white text-xs font-black uppercase tracking-wider text-[#171717] hover:bg-[#F7EEDB] transition-all active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-60 disabled:cursor-not-allowed shadow-[2px_2px_0px_#171717]"
+              className="w-full flex items-center justify-center gap-3 h-11 px-4 rounded-full border border-[#DDD3C5] bg-white text-xs font-semibold text-[#171717] hover:bg-[#FAF6EE] hover:border-[#0F3540]/50 transition-all active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed shadow-xs"
             >
               {socialLoading === 'google' ? (
                 <div className="h-4 w-4 rounded-full border-2 border-[#171717] border-t-transparent animate-spin" />
@@ -135,7 +135,7 @@ export function LoginPage() {
               type="button"
               disabled={socialLoading !== null || loading}
               onClick={() => handleSocialSignIn('facebook')}
-              className="w-full flex items-center justify-center gap-3 h-10 px-4 rounded-[2px] border-2 border-[#171717] bg-white text-xs font-black uppercase tracking-wider text-[#171717] hover:bg-[#F7EEDB] transition-all active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-60 disabled:cursor-not-allowed shadow-[2px_2px_0px_#171717]"
+              className="w-full flex items-center justify-center gap-3 h-11 px-4 rounded-full border border-[#DDD3C5] bg-white text-xs font-semibold text-[#171717] hover:bg-[#FAF6EE] hover:border-[#0F3540]/50 transition-all active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed shadow-xs"
             >
               {socialLoading === 'facebook' ? (
                 <div className="h-4 w-4 rounded-full border-2 border-[#1877F2] border-t-transparent animate-spin" />
@@ -147,9 +147,9 @@ export function LoginPage() {
           </div>
 
           {/* Divider */}
-          <div className="relative my-4 flex items-center justify-center">
-            <div className="w-full border-t-2 border-[#171717]" />
-            <span className="absolute bg-white px-2.5 border border-[#171717] text-[10px] font-mono font-black uppercase tracking-wider text-[#171717] shadow-[1px_1px_0px_#171717]">
+          <div className="relative my-5 flex items-center justify-center">
+            <div className="w-full border-t border-[#DDD3C5]" />
+            <span className="absolute bg-white px-3 text-[11px] font-semibold uppercase tracking-wider text-[#6F6A63]">
               or email
             </span>
           </div>
@@ -177,7 +177,7 @@ export function LoginPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="text-[#171717] hover:text-[#E6321C] focus:outline-none p-1 transition-colors"
+                    className="text-[#6F6A63] hover:text-[#0F3540] focus:outline-none p-1 transition-colors"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -190,18 +190,18 @@ export function LoginPage() {
 
             {/* Remember Me & Forgot Password */}
             <div className="flex items-center justify-between text-xs pt-0.5">
-              <label className="flex items-center gap-2 cursor-pointer select-none text-[#171717] font-bold">
+              <label className="flex items-center gap-2 cursor-pointer select-none text-[#171717] font-medium">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 rounded-[2px] border-2 border-[#171717] text-[#E6321C] focus:ring-0 cursor-pointer accent-[#E6321C]"
+                  className="h-4 w-4 rounded border border-[#DDD3C5] text-[#0F3540] focus:ring-0 cursor-pointer accent-[#0F3540]"
                   {...register('rememberMe')}
                 />
-                <span className="text-[11px] font-mono uppercase">Remember me</span>
+                <span className="text-xs">Remember me</span>
               </label>
 
               <Link
                 to="/forgot-password"
-                className="font-mono text-[11px] font-bold text-[#6F6A63] hover:text-[#E6321C] transition-colors uppercase tracking-wider"
+                className="text-xs font-semibold text-[#0F3540] hover:text-[#E6321C] transition-colors"
               >
                 Forgot password?
               </Link>
@@ -221,14 +221,14 @@ export function LoginPage() {
           {/* Footer */}
           <p className="mt-6 text-center text-xs font-medium text-[#6F6A63]">
             Don't have an account?{' '}
-            <Link to="/signup" className="text-[#E6321C] font-black uppercase tracking-wider hover:underline">
+            <Link to="/signup" className="text-[#0F3540] font-bold hover:text-[#E6321C] hover:underline">
               Create an account
             </Link>
           </p>
 
           {/* Security Guarantee */}
-          <div className="mt-6 pt-5 border-t-2 border-[#171717] flex items-center justify-center gap-2 text-[11px] font-mono uppercase font-bold text-[#6F6A63]">
-            <ShieldCheck size={14} className="text-[#238636] shrink-0" />
+          <div className="mt-6 pt-5 border-t border-[#DDD3C5] flex items-center justify-center gap-2 text-[11px] font-medium text-[#6F6A63]">
+            <ShieldCheck size={14} className="text-[#0F3540] shrink-0" />
             <span>256-bit encrypted secure authentication</span>
           </div>
         </div>

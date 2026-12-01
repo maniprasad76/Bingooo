@@ -92,13 +92,13 @@ export function SearchPage() {
       ======================================================= */}
       <section className="min-h-[500px] lg:min-h-[560px] grid grid-cols-1 lg:grid-cols-[50%_50%] bg-[#f7eedb] border-b border-[#ddd3c5]">
         <div className="flex flex-col justify-center py-[50px] px-6 sm:px-10 lg:py-[clamp(45px,6vw,90px)] lg:px-[clamp(25px,6vw,90px)]">
-          <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#171717] mb-3">
-            BINGOOO / SEARCH ARCHIVE
+          <div className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#0F3540] mb-3">
+            Bingooo / Search Archive
           </div>
 
-          <h1 className="my-2 mb-4 text-[clamp(46px,6.5vw,95px)] font-extrabold leading-[0.85] tracking-[-0.075em] uppercase">
-            <span className="block">FIND YOUR</span>
-            <span className="block text-[#e6321c]">FIT.</span>
+          <h1 className="my-2 mb-4 font-script text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-[#0F3540]">
+            <span className="block">Find Your</span>
+            <span className="block text-[#E6321C]">Perfect Fit.</span>
           </h1>
 
           <p className="max-w-[440px] m-0 mb-[25px] text-[#6f6a63] text-[13px] leading-[1.8]">
@@ -113,18 +113,18 @@ export function SearchPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search styles, fabric, drops, or custom blanks…"
-                className="w-full h-[52px] sm:h-[56px] pl-12 pr-12 bg-white border border-[#ddd3c5] text-[12px] sm:text-[13px] text-[#171717] placeholder:text-[#8c867e] focus:border-[#171717] outline-none rounded-[2px] transition-colors"
+                className="w-full h-[52px] sm:h-[56px] pl-12 pr-12 bg-white border border-[#DDD3C5] text-[13px] text-[#171717] placeholder:text-[#8c867e] focus:border-[#0F3540] focus:ring-2 focus:ring-[#0F3540]/15 outline-none rounded-full transition-colors shadow-xs"
                 autoFocus={!initialQuery}
               />
               <SearchIcon
                 size={18}
-                className="absolute left-4 text-[#171717] pointer-events-none stroke-[1.8]"
+                className="absolute left-4 text-[#0F3540] pointer-events-none stroke-[1.8]"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={clearSearch}
-                  className="absolute right-4 text-[#6f6a63] hover:text-[#171717] transition-colors p-1"
+                  className="absolute right-4 text-[#6f6a63] hover:text-[#0F3540] transition-colors p-1"
                   aria-label="Clear search"
                 >
                   <X size={16} />
@@ -135,19 +135,18 @@ export function SearchPage() {
 
           {/* Trending Searches Tags */}
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#6f6a63] mr-1 font-mono">
-              POPULAR:
+            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#6f6a63] mr-1">
+              Popular:
             </span>
             {TRENDING_TAGS.slice(0, 5).map((tag) => (
               <button
                 key={tag}
                 type="button"
                 onClick={() => handleTagClick(tag)}
-                className={`text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 border transition-colors cursor-pointer ${
-                  searchQuery.toLowerCase() === tag.toLowerCase()
-                    ? 'bg-[#171717] text-white border-[#171717]'
-                    : 'bg-white/60 hover:bg-white text-[#171717] border-[#ddd3c5]'
-                }`}
+                className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border transition-colors cursor-pointer ${searchQuery.toLowerCase() === tag.toLowerCase()
+                  ? 'bg-[#0F3540] text-white border-[#0F3540]'
+                  : 'bg-white/80 hover:bg-white text-[#0F3540] border-[#DDD3C5]'
+                  }`}
               >
                 {tag}
               </button>
@@ -168,16 +167,16 @@ export function SearchPage() {
       </section>
 
       {/* =======================================================
-           STATEMENT (Matching AboutPage Dark Punchline)
+           STATEMENT BANNER
       ======================================================= */}
-      <section className="py-[clamp(60px,8vw,110px)] px-5 bg-[#171717] text-white text-center">
-        <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#aaaaaa] mb-3">
-          CATALOG EXPLORATION
+      <section className="py-[clamp(56px,7vw,96px)] px-5 bg-[#0F3540] text-white text-center">
+        <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#F7EEDB]/75 mb-3">
+          Catalog Exploration
         </div>
 
-        <h2 className="max-w-[950px] mx-auto m-0 text-[clamp(36px,6vw,76px)] leading-[0.92] font-extrabold tracking-[-0.07em] uppercase text-white">
-          SEARCH THE <span className="text-[#e6321c]">ARCHIVE.</span><br />
-          FIND WHAT <span className="text-[#e6321c]">DEFINES</span> YOU.
+        <h2 className="max-w-[950px] mx-auto m-0 font-script text-[clamp(36px,6vw,72px)] leading-[1.06] text-white">
+          Search the <span className="text-[#F7EEDB]">Archive.</span><br />
+          Find What <span className="text-[#E6321C]">Defines</span> You.
         </h2>
       </section>
 
@@ -232,15 +231,15 @@ export function SearchPage() {
       <section className="py-[clamp(60px,8vw,110px)]" id="search-results">
         <div className="container-bingooo">
           {/* Header & Tabs */}
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4 pb-4 border-b border-[#ddd3c5]">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4 pb-4 border-b border-[#DDD3C5]">
             <div>
-              <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6f6a63] mb-1.5">
-                {searchQuery ? `SEARCH: "${searchQuery}"` : 'CATALOG ARCHIVE'}
+              <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#6f6a63] mb-1.5">
+                {searchQuery ? `Search: "${searchQuery}"` : 'Catalog Archive'}
               </div>
-              <h2 className="m-0 text-[clamp(28px,4vw,48px)] font-extrabold tracking-[-0.06em] uppercase">
+              <h2 className="m-0 font-script text-[clamp(28px,4vw,44px)] text-[#0F3540]">
                 {searchQuery
-                  ? `FOUND ${filteredProducts.length} ${filteredProducts.length === 1 ? 'GARMENT' : 'GARMENTS'}`
-                  : 'FEATURED PIECES'}
+                  ? `Found ${filteredProducts.length} ${filteredProducts.length === 1 ? 'Garment' : 'Garments'}`
+                  : 'Featured Pieces'}
               </h2>
             </div>
 
@@ -256,11 +255,10 @@ export function SearchPage() {
                       triggerHaptic('selection');
                       setSelectedCategory(tab.id);
                     }}
-                    className={`px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider border transition-colors cursor-pointer ${
-                      isActive
-                        ? 'bg-[#171717] text-white border-[#171717]'
-                        : 'bg-white hover:bg-[#ede0cc] text-[#171717] border-[#ddd3c5]'
-                    }`}
+                    className={`px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider border transition-colors cursor-pointer ${isActive
+                      ? 'bg-[#0F3540] text-white border-[#0F3540]'
+                      : 'bg-white hover:bg-[#FAF6EE] text-[#0F3540] border-[#DDD3C5]'
+                      }`}
                   >
                     {tab.label}
                   </button>
@@ -272,36 +270,36 @@ export function SearchPage() {
           {/* Results Grid / Loading / Empty */}
           {isLoading ? (
             <div className="py-24 text-center">
-              <div className="inline-block w-8 h-8 border-2 border-[#171717] border-t-transparent rounded-full animate-spin mb-3" />
-              <p className="text-xs font-mono uppercase text-[#6f6a63]">Searching archive…</p>
+              <div className="inline-block w-8 h-8 border-2 border-[#0F3540] border-t-transparent rounded-full animate-spin mb-3" />
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#6f6a63]">Searching archive…</p>
             </div>
           ) : filteredProducts.length === 0 ? (
-            <div className="py-20 px-6 text-center bg-[#ede0cc]/60 border border-[#ddd3c5] rounded-[2px] max-w-[700px] mx-auto">
-              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-white flex items-center justify-center text-[#171717] shadow-xs">
+            <div className="py-20 px-6 text-center bg-[#FAF6EE] border border-[#DDD3C5] rounded-2xl max-w-[700px] mx-auto shadow-sm">
+              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-white border border-[#DDD3C5] flex items-center justify-center text-[#0F3540] shadow-xs">
                 <SearchIcon size={24} className="stroke-[1.8]" />
               </div>
-              <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#6f6a63] mb-2">
-                ZERO RESULTS
+              <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#E6321C] mb-2">
+                Zero Results
               </div>
-              <h3 className="text-[clamp(24px,3.5vw,36px)] font-extrabold uppercase tracking-[-0.05em] text-[#171717] mb-3">
-                NO PIECES MATCH "{searchQuery}"
+              <h3 className="font-script text-[clamp(24px,3.5vw,36px)] text-[#0F3540] mb-3">
+                No Pieces Match "{searchQuery}"
               </h3>
               <p className="max-w-[420px] mx-auto text-xs text-[#6f6a63] leading-relaxed mb-6">
-                Try searching for generic terms like "tee", "hoodie", "oversized", or design your own bespoke piece in our Custom Studio.
+                Try searching for generic terms like "tee", "hoodie", "oversized", or browse our full collection below.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={clearSearch}
-                  className="inline-flex items-center justify-center h-11 px-6 bg-[#171717] text-white text-[10px] font-extrabold uppercase tracking-wider hover:bg-[#e6321c] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center h-11 px-6 rounded-full bg-[#0F3540] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#0B2831] transition-colors cursor-pointer"
                 >
-                  CLEAR SEARCH FILTER
+                  Clear Search Filter
                 </button>
                 <Link
                   to="/shop"
-                  className="inline-flex items-center justify-center h-11 px-6 bg-white border border-[#ddd3c5] text-[#171717] text-[10px] font-extrabold uppercase tracking-wider hover:border-[#171717] transition-colors"
+                  className="inline-flex items-center justify-center h-11 px-6 rounded-full bg-white border border-[#DDD3C5] text-[#0F3540] text-xs font-semibold uppercase tracking-wider hover:bg-[#FAF6EE] transition-colors"
                 >
-                  EXPLORE FULL CATALOG →
+                  Explore Full Catalog →
                 </Link>
               </div>
             </div>
@@ -342,17 +340,17 @@ export function SearchPage() {
           />
         </div>
 
-        <div className="flex flex-col justify-center p-[45px_24px] sm:p-[clamp(45px,7vw,100px)] bg-[#171717] text-white">
-          <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#e6321c] mb-3">
-            ATELIER DROPS
+        <div className="flex flex-col justify-center p-[45px_24px] sm:p-[clamp(45px,7vw,100px)] bg-[#0F3540] text-white">
+          <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#F7EEDB]/80 mb-3">
+            Atelier Drops
           </div>
 
-          <h2 className="my-3 mb-5 text-[clamp(40px,5vw,70px)] font-extrabold leading-[0.88] tracking-[-0.065em] uppercase text-white">
-            HEAVYWEIGHT<br />
-            STREETWEAR.
+          <h2 className="my-3 mb-5 font-script text-[clamp(38px,5vw,66px)] leading-[1.04] text-white">
+            Heavyweight<br />
+            Streetwear.
           </h2>
 
-          <p className="max-w-[410px] m-0 mb-[30px] text-[#aaa7a1] text-[12px] leading-[1.8]">
+          <p className="max-w-[410px] m-0 mb-[30px] text-[#F7EEDB]/85 text-[13px] leading-[1.8]">
             240 GSM combed cotton tees, engineered drop-shoulder fits, and ribbed collars designed for long-lasting drape and all-day comfort.
           </p>
 
@@ -360,9 +358,9 @@ export function SearchPage() {
             <Link
               to="/shop"
               onClick={() => triggerHaptic('medium')}
-              className="inline-flex items-center justify-center min-h-[48px] px-[23px] rounded-[7px] bg-[#e6321c] text-white text-[10px] font-bold uppercase tracking-wider hover:bg-[#b91f12] hover:-translate-y-0.5 transition-all"
+              className="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-white text-[#0F3540] text-xs font-bold uppercase tracking-wider hover:bg-[#FAF6EE] hover:-translate-y-0.5 transition-all shadow-sm"
             >
-              BROWSE READY-TO-WEAR →
+              Browse Ready-to-Wear →
             </Link>
           </div>
         </div>
@@ -371,38 +369,38 @@ export function SearchPage() {
       {/* =======================================================
            TRUST STRIP (Matching AboutPage / FAQ)
       ======================================================= */}
-      <section className="border-t border-b border-[#ddd3c5] py-7 bg-[#f7eedb]">
+      <section className="border-t border-b border-[#DDD3C5] py-7 bg-[#FAF6EE]">
         <div className="container-bingooo">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="flex items-center gap-3">
-              <Truck size={24} className="text-[#171717] shrink-0 stroke-[1.5]" />
+              <Truck size={24} className="text-[#0F3540] shrink-0 stroke-[1.5]" />
               <div>
-                <div className="text-[9px] font-extrabold uppercase text-[#171717]">Fast Shipping</div>
-                <div className="text-[9px] text-[#6f6a63]">Free delivery on prepaid orders</div>
+                <div className="text-[10px] font-bold uppercase text-[#0F3540]">Fast Shipping</div>
+                <div className="text-[10px] text-[#6f6a63]">Free delivery on prepaid orders</div>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <RotateCcw size={24} className="text-[#171717] shrink-0 stroke-[1.5]" />
+              <RotateCcw size={24} className="text-[#0F3540] shrink-0 stroke-[1.5]" />
               <div>
-                <div className="text-[9px] font-extrabold uppercase text-[#171717]">Easy Returns</div>
-                <div className="text-[9px] text-[#6f6a63]">7-day doorstep exchange</div>
+                <div className="text-[10px] font-bold uppercase text-[#0F3540]">Easy Returns</div>
+                <div className="text-[10px] text-[#6f6a63]">7-day doorstep exchange</div>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <ShieldCheck size={24} className="text-[#171717] shrink-0 stroke-[1.5]" />
+              <ShieldCheck size={24} className="text-[#0F3540] shrink-0 stroke-[1.5]" />
               <div>
-                <div className="text-[9px] font-extrabold uppercase text-[#171717]">Quality Assured</div>
-                <div className="text-[9px] text-[#6f6a63]">240 GSM combed cotton</div>
+                <div className="text-[10px] font-bold uppercase text-[#0F3540]">Quality Assured</div>
+                <div className="text-[10px] text-[#6f6a63]">240 GSM combed cotton</div>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <Sparkles size={24} className="text-[#171717] shrink-0 stroke-[1.5]" />
+              <Sparkles size={24} className="text-[#0F3540] shrink-0 stroke-[1.5]" />
               <div>
-                <div className="text-[9px] font-extrabold uppercase text-[#171717]">Custom Studio</div>
-                <div className="text-[9px] text-[#6f6a63]">Printed on demand</div>
+                <div className="text-[10px] font-bold uppercase text-[#0F3540]">Custom Studio</div>
+                <div className="text-[10px] text-[#6f6a63]">Printed on demand</div>
               </div>
             </div>
           </div>
@@ -412,26 +410,26 @@ export function SearchPage() {
       {/* =======================================================
            FINAL CTA BANNER
       ======================================================= */}
-      <section className="py-[85px] px-5 bg-[#e6321c] text-white text-center">
-        <div className="text-[10px] font-semibold tracking-[0.2em] uppercase text-white/80 mb-2">
-          EXPLORE THE ARCHIVE
+      <section className="py-[85px] px-5 bg-[#0F3540] text-white text-center">
+        <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#F7EEDB]/80 mb-2">
+          Explore the Archive
         </div>
 
-        <h2 className="my-2 mb-[20px] text-[clamp(38px,6vw,76px)] leading-[0.88] font-extrabold tracking-[-0.07em] uppercase text-white">
-          DISCOVER ALL<br />
-          COLLECTIONS.
+        <h2 className="my-2 mb-[20px] font-script text-[clamp(38px,6vw,70px)] leading-[1.04] text-white">
+          Discover All<br />
+          Collections.
         </h2>
 
-        <p className="max-w-[420px] mx-auto mb-[28px] text-white/90 text-[12px] leading-[1.7]">
+        <p className="max-w-[420px] mx-auto mb-[28px] text-[#F7EEDB]/85 text-[13px] leading-[1.7]">
           Browse all seasonal drops, oversized graphic tees, and heavyweight winter essentials.
         </p>
 
         <Link
           to="/shop"
           onClick={() => triggerHaptic('medium')}
-          className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-[4px] bg-[#171717] text-white text-[10px] font-bold uppercase tracking-wider hover:bg-black transition-colors"
+          className="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-white text-[#0F3540] text-xs font-bold uppercase tracking-wider hover:bg-[#FAF6EE] transition-colors shadow-sm"
         >
-          EXPLORE CATALOG →
+          Explore Catalog →
         </Link>
       </section>
     </main>

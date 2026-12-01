@@ -17,22 +17,22 @@ interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'> {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#E6321C] text-white hover:bg-[#ff3b20] border-2 border-[#171717] shadow-[3px_3px_0px_#171717] hover:shadow-[4px_4px_0px_#171717] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none uppercase tracking-wider',
+    'bg-[#0F3540] text-white hover:bg-[#0B2831] border border-[#0F3540] shadow-sm hover:shadow-md',
   secondary:
-    'bg-white text-[#171717] border-2 border-[#171717] hover:bg-[#F7EEDB] shadow-[3px_3px_0px_#171717] hover:shadow-[4px_4px_0px_#171717] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none uppercase tracking-wider',
+    'bg-white text-[#171717] border border-[#DDD3C5] hover:bg-[#FAF6EE] hover:border-[#0F3540] shadow-sm',
   outline:
-    'border-2 border-[#171717] text-[#171717] bg-transparent hover:bg-[#171717] hover:text-white shadow-[2px_2px_0px_#171717] hover:shadow-[3px_3px_0px_#171717] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none uppercase tracking-wider',
+    'border border-[#0F3540] text-[#0F3540] bg-transparent hover:bg-[#0F3540] hover:text-white',
   ghost:
-    'text-[#171717] hover:text-[#E6321C] hover:bg-black/5 uppercase tracking-wider',
+    'text-[#171717] hover:text-[#0F3540] hover:bg-[#0F3540]/5',
   danger:
-    'bg-[#C62828] text-white border-2 border-[#171717] shadow-[3px_3px_0px_#171717] hover:bg-[#B71C1C] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none uppercase tracking-wider',
+    'bg-[#E6321C] text-white border border-[#E6321C] shadow-sm hover:bg-[#c52613]',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-[11px] font-extrabold gap-1.5 rounded-[2px]',
-  md: 'h-10 px-4 text-xs font-extrabold gap-2 rounded-[2px]',
-  lg: 'h-11 px-5 text-[13px] font-extrabold gap-2 rounded-[2px]',
-  xl: 'h-12 sm:h-[52px] px-6 text-sm font-extrabold gap-2.5 rounded-[2px] tracking-wider',
+  sm: 'h-8 px-4 text-xs font-bold gap-1.5 rounded-full',
+  md: 'h-10 px-5 text-xs font-bold gap-2 rounded-full',
+  lg: 'h-11 px-6 text-[13px] font-bold gap-2 rounded-full',
+  xl: 'h-12 sm:h-[52px] px-7 text-sm font-bold gap-2.5 rounded-full',
 };
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(

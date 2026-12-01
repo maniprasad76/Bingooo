@@ -190,11 +190,10 @@ export function SocialFab() {
           onClick={() => setIsOpen((prev) => !prev)}
           aria-expanded={isOpen}
           aria-label={isOpen ? 'Close social channels' : 'Open social channels'}
-          className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 focus-visible:ring-2 focus-visible:ring-[#E6321C] focus-visible:outline-none ${
-            isOpen
-              ? 'bg-[#171717] text-white shadow-xl scale-95'
-              : 'bg-[#E6321C] hover:bg-[#B91F12] text-white shadow-[0_6px_20px_rgba(230,50,28,0.35)] hover:scale-105 active:scale-95'
-          }`}
+          className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 focus-visible:ring-2 focus-visible:ring-[#0F3540] focus-visible:outline-none ${isOpen
+            ? 'bg-[#171717] text-white shadow-xl scale-95'
+            : 'bg-[#0F3540] hover:bg-[#0B2831] text-white shadow-[0_6px_20px_rgba(15,53,64,0.35)] hover:scale-105 active:scale-95'
+            }`}
         >
           <m.div
             animate={{ rotate: isOpen ? 90 : 0 }}

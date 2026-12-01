@@ -1,14 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ChevronRight, MapPin } from 'lucide-react';
-import { m, AnimatePresence } from 'framer-motion';
-import { cn } from '../../lib/utils';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { api } from '../../lib/api/client';
 import { triggerHaptic } from '../../lib/native/capacitorBridge';
-import { GOOGLE_MAPS_STORE_URL } from '../../lib/seo/schema';
 import {
   WhatsAppIcon,
   InstagramIcon,
-  EmailIcon,
   YouTubeIcon,
   XTwitterIcon,
 } from '../ui/SocialIcons';
@@ -16,450 +13,266 @@ import {
   getWhatsAppUrl,
   BINGOOO_INSTAGRAM_URL,
   BINGOOO_INSTAGRAM_HANDLE,
-  BINGOOO_EMAIL_SUPPORT,
   BINGOOO_PHONE_DISPLAY,
+  BINGOOO_PHONE_TEL,
+  BINGOOO_EMAIL_SUPPORT,
   BINGOOO_YOUTUBE_URL,
   BINGOOO_YOUTUBE_HANDLE,
   BINGOOO_TWITTER_URL,
   BINGOOO_TWITTER_HANDLE,
 } from '../../lib/social';
-import {
-  GooglePayIcon,
-  PhonePeIcon,
-  PaytmIcon,
-  UpiIcon,
-} from '../checkout/PaymentAppIcons';
 
+const PRIMARY_FOOTER_LINKS = [
+  { label: 'Our Story', href: '/about' },
+  { label: 'Shop Men', href: '/shop?category=men' },
+  { label: 'Shop Women', href: '/shop?category=women' },
+  { label: 'Custom Studio', href: '/customize' },
+  { label: 'Track Order', href: '/track-order' },
+];
 
-interface FooterLink {
-  label: string;
-  href: string;
-  isExternal?: boolean;
-  isWaHighlight?: boolean;
-}
-
-interface FooterSection {
-  id: string;
-  title: string;
-  hasDot?: boolean;
-  mobileHref: string;
-  links: FooterLink[];
-}
-
-const FOOTER_SECTIONS: FooterSection[] = [
-  {
-    id: 'shop',
-    title: 'Shop',
-    mobileHref: '/shop',
-    links: [
-      { label: 'Men', href: '/shop?category=men' },
-      { label: 'Women', href: '/shop?category=women' },
-      { label: 'All Products', href: '/shop' },
-      {
-        label: 'Bulk Orders (WA)',
-        href: getWhatsAppUrl('Hi Bingooo, I would like to inquire about a bulk order for custom apparel.'),
-        isExternal: true,
-        isWaHighlight: true,
-      },
-    ],
-  },
-  {
-    id: 'help',
-    title: 'Help',
-    mobileHref: '/faq',
-    links: [
-      { label: 'Track Order', href: '/track-order' },
-      { label: 'Shipping', href: '/shipping-policy' },
-      { label: 'Returns', href: '/returns-refunds' },
-      { label: 'Size Guide', href: '/size-guide' },
-      { label: 'FAQs', href: '/faq' },
-    ],
-  },
-  {
-    id: 'about',
-    title: 'About',
-    mobileHref: '/about',
-    links: [
-      { label: 'Our Story', href: '/about' },
-      { label: 'Sustainability', href: '/about' },
-      { label: 'Careers', href: '/about' },
-      { label: 'Press', href: '/about' },
-      { label: 'Contact', href: '/contact' },
-    ],
-  },
+const SUPPORT_LINKS = [
+  { label: 'Shipping', href: '/shipping-policy' },
+  { label: 'Returns', href: '/returns-refunds' },
+  { label: 'Size Guide', href: '/size-guide' },
+  { label: 'FAQs', href: '/faq' },
 ];
 
 export function Footer() {
-  const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
+  const [email, setEmail] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+  const [isSubscribing, setIsSubscribing] = useState(false);
 
-  const toggleSection = (id: string) => {
-    triggerHaptic('light');
-    setOpenSections((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
-  };
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim() || !email.includes('@') || isSubscribing) return;
+    triggerHaptic('medium');
+    setIsSubscribing(true);
+    try {
+      await api
+        .post('/users/newsletter', {
+          email: email.trim(),
+          firstName: firstName.trim() || undefined,
+        })
+        .catch(() => {
+          // Graceful fallback when newsletter service is offline
+        });
+      setSubscribed(true);
+      setEmail('');
+      setFirstName('');
+    } finally {
+      setIsSubscribing(false);
+    }
   };
 
   return (
-    <footer
-      role="contentinfo"
-      aria-label="Bingooo Footer"
-      className="bg-[#171717] text-white pt-[60px] sm:pt-[72px] pb-[100px] md:pb-[36px] font-sans"
-    >
-      <div className="w-[min(calc(100%-32px),1440px)] md:w-[min(calc(100%-48px),1440px)] mx-auto">
-        {/* ─── Bulk Order Typography Banner (Chat on WhatsApp) ─── */}
-        <div className="bg-[#1F1D1B] border-2 border-white/20 p-6 sm:p-8 mb-10 sm:mb-12 shadow-[4px_4px_0px_#E6321C] flex flex-col md:flex-row items-center md:items-center justify-between gap-6 text-center md:text-left">
-          <div className="max-w-2xl flex flex-col items-center md:items-start">
-            <div className="text-[10px] font-mono font-bold tracking-[0.2em] uppercase text-[#E6321C] mb-2 flex items-center justify-center md:justify-start gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#E6321C] animate-pulse" />
-              <span>CUSTOM TEAMS, MERCH & WHOLESALE APPAREL</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight text-white leading-none">
-              PLANNING A BULK ORDER? <span className="text-[#F7EEDB]">CHAT ON WHATSAPP.</span>
-            </h2>
-            <p className="text-[#aaa7a1] text-xs sm:text-[13px] mt-2 leading-relaxed font-medium">
-              Wholesale custom manufacturing for college fests, corporate teams & streetwear brands. Direct factory pricing, free mockups & priority delivery.
-            </p>
-          </div>
+    <footer role="contentinfo" aria-label="Bingooo Footer" className="relative font-sans bg-[#0F3540] text-white overflow-hidden">
+      {/* ── Background Meadow Illustration (Kept intact, clean bottom crop) ── */}
+      <img
+        src="/art/footer-meadow.jpg"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none select-none"
+      />
+      {/* Subtle ocean-teal wash over top & middle so editorial typography & outlined inputs stay crisp */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-[#0F3540]/92 via-[#0F3540]/80 to-[#0B2831]/40 pointer-events-none"
+      />
 
-          <a
-            href={getWhatsAppUrl('Hi Bingooo, I would like to inquire about a bulk order for custom apparel.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#E6321C] text-white font-extrabold text-xs tracking-[0.14em] uppercase hover:bg-[#ff3b20] transition-all shrink-0 border-2 border-white/40 shadow-[3px_3px_0px_#FFFFFF] active:translate-x-[2px] active:translate-y-[2px] select-none"
-          >
-            <WhatsAppIcon className="w-4 h-4 text-white fill-current" />
-            <span>CHAT ON WHATSAPP →</span>
-          </a>
-        </div>
+      {/* ── Main 3-Column Editorial Band ── */}
+      <div className="relative z-10 container-bingooo py-14 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_1.45fr_1fr] gap-10 md:gap-0 items-start">
+          {/* LEFT: Navigation Links & Circular Outline Social Icons */}
+          <div className="md:pr-10 flex flex-col items-start">
+            <nav aria-label="Footer navigation" className="space-y-3">
+              {PRIMARY_FOOTER_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  onClick={scrollToTop}
+                  className="block text-sm font-semibold tracking-wide text-[#FAF6EE] hover:text-white transition-colors"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
 
-        {/* ─── Footer Navigation: Direct Links on Mobile, Multi-column on Desktop ─── */}
-        <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-[1.5fr_0.9fr_0.9fr_0.9fr_0.9fr] gap-0 md:gap-[30px] lg:gap-[35px]">
-          {/* Brand */}
-          <div className="col-span-1 md:col-span-4 lg:col-span-1 flex flex-col items-center md:items-start text-center md:text-left mb-6 md:mb-0 pb-6 md:pb-0 border-b border-white/10 md:border-b-0">
-            <Link
-              to="/"
-              onClick={scrollToTop}
-              className="text-[31px] font-extrabold tracking-[-0.07em] leading-none inline-block text-white"
-              aria-label="BINGOOO."
-            >
-              BINGOOO<span className="text-[#E6321C]">.</span>
-            </Link>
-
-            <p className="text-[#aaa7a1] text-[11px] my-[14px] mb-[25px]">
-              Wear what defines you.
-            </p>
-
-            <div className="flex items-center justify-center md:justify-start gap-[10px]">
+            <div className="flex items-center gap-2.5 flex-wrap mt-7">
               <a
                 href={BINGOOO_INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Follow Bingooo on Instagram"
-                title={`Instagram (${BINGOOO_INSTAGRAM_HANDLE})`}
-                className="w-[36px] h-[36px] border-2 border-white/30 rounded-none flex items-center justify-center bg-white/5 hover:bg-[#E6321C] hover:border-white transition-all p-1.5 shadow-[2px_2px_0px_rgba(255,255,255,0.2)]"
+                aria-label={`Follow Bingooo on Instagram (${BINGOOO_INSTAGRAM_HANDLE})`}
+                onClick={() => triggerHaptic('light')}
+                className="w-9 h-9 rounded-full border border-white/55 hover:border-white bg-transparent hover:bg-white/10 flex items-center justify-center text-white transition-colors"
               >
                 <InstagramIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={getWhatsAppUrl('Hi Bingooo, I would like to chat about your menswear.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Chat with Bingooo on WhatsApp"
-                title={`WhatsApp (${BINGOOO_PHONE_DISPLAY})`}
-                className="w-[36px] h-[36px] border-2 border-white/30 rounded-none flex items-center justify-center bg-white/5 hover:bg-[#25D366] hover:border-white transition-all p-1.5 shadow-[2px_2px_0px_rgba(255,255,255,0.2)]"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
               </a>
               <a
                 href={BINGOOO_YOUTUBE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Follow Bingooo on YouTube"
-                title={`YouTube (${BINGOOO_YOUTUBE_HANDLE})`}
-                className="w-[36px] h-[36px] border-2 border-white/30 rounded-none flex items-center justify-center bg-white/5 hover:bg-[#FF0000] hover:border-white transition-all p-1.5 shadow-[2px_2px_0px_rgba(255,255,255,0.2)]"
+                aria-label={`Subscribe on YouTube (${BINGOOO_YOUTUBE_HANDLE})`}
+                onClick={() => triggerHaptic('light')}
+                className="w-9 h-9 rounded-full border border-white/55 hover:border-white bg-transparent hover:bg-white/10 flex items-center justify-center text-white transition-colors"
               >
                 <YouTubeIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={getWhatsAppUrl('Hi Bingooo!')}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Chat on WhatsApp (${BINGOOO_PHONE_DISPLAY})`}
+                onClick={() => triggerHaptic('light')}
+                className="w-9 h-9 rounded-full border border-white/55 hover:border-white bg-transparent hover:bg-white/10 flex items-center justify-center text-white transition-colors"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
               </a>
               <a
                 href={BINGOOO_TWITTER_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Follow Bingooo on Twitter"
-                title={`Twitter (${BINGOOO_TWITTER_HANDLE})`}
-                className="w-[36px] h-[36px] border-2 border-white/30 rounded-none flex items-center justify-center bg-white/5 hover:bg-[#171717] hover:border-white transition-all p-1.5 shadow-[2px_2px_0px_rgba(255,255,255,0.2)]"
+                aria-label={`Follow Bingooo on X/Twitter (${BINGOOO_TWITTER_HANDLE})`}
+                onClick={() => triggerHaptic('light')}
+                className="w-9 h-9 rounded-full border border-white/55 hover:border-white bg-transparent hover:bg-white/10 flex items-center justify-center text-white transition-colors"
               >
                 <XTwitterIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={`mailto:${BINGOOO_EMAIL_SUPPORT}?subject=Inquiry%20from%20Bingooo%20Footer`}
-                aria-label="Email Bingooo Support"
-                title={`Email (${BINGOOO_EMAIL_SUPPORT})`}
-                className="w-[36px] h-[36px] border-2 border-white/30 rounded-none flex items-center justify-center text-[#d4d1cc] hover:text-white bg-white/5 hover:bg-[#E6321C] hover:border-white transition-all p-1.5 shadow-[2px_2px_0px_rgba(255,255,255,0.2)]"
-              >
-                <EmailIcon className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* Footer Navigation Sections: Accordion Dropdown on Mobile, Full Columns on Desktop */}
-          {FOOTER_SECTIONS.map((section) => {
-            const isOpen = !!openSections[section.id];
+          {/* CENTER: Get Updates Editorial Newsletter (with vertical hairline dividers on md+) */}
+          <div className="md:px-10 md:border-x md:border-white/20 text-center">
+            <h2 className="font-script font-normal text-3xl sm:text-4xl text-[#FAF6EE] tracking-wide leading-tight">
+              Get Updates
+            </h2>
+            <p className="mt-2 mb-6 text-xs sm:text-[13px] italic text-[#F7EEDB]/85 max-w-[310px] mx-auto leading-relaxed">
+              Subscribe to our newsletter to receive new drops, Custom Studio launches, and exclusive updates.
+            </p>
 
-            return (
-              <div
-                key={section.id}
-                className="border-b border-white/10 md:border-b-0 flex flex-col items-start w-full text-left"
-              >
-                {/* Mobile: Interactive Dropdown Button */}
-                <button
-                  type="button"
-                  onClick={() => toggleSection(section.id)}
-                  className="md:hidden w-full py-4 flex items-center justify-between text-left group cursor-pointer select-none"
-                  aria-expanded={isOpen}
-                  aria-label={`Toggle ${section.title} menu`}
-                >
-                  <span className="text-[11px] tracking-[0.18em] uppercase font-bold text-white inline-flex items-center gap-1.5 transition-colors group-hover:text-[#F7EEDB]">
-                    <span>{section.title}</span>
-                    {section.hasDot && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#E6321C]" />
-                    )}
-                  </span>
-                  <ChevronRight
-                    className={cn(
-                      'w-4 h-4 text-[#aaa7a1] transition-transform duration-200 ease-out shrink-0',
-                      isOpen ? 'rotate-90 text-[#E6321C]' : 'group-hover:text-[#F7EEDB]'
-                    )}
-                    aria-hidden="true"
-                  />
-                </button>
-
-                {/* Mobile: Animated Dropdown Sub-links List */}
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <m.div
-                      key={`mobile-dropdown-${section.id}`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                      className="md:hidden overflow-hidden w-full"
-                    >
-                      <div className="pb-4 pt-1 space-y-2 pl-3 border-l-2 border-[#E6321C]/40 ml-1 text-left">
-                        {section.links.map((link) => {
-                          if (link.isExternal) {
-                            return (
-                              <a
-                                key={link.label}
-                                href={link.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center justify-between text-[#F7EEDB] hover:text-[#25D366] transition-colors font-semibold text-xs py-1"
-                              >
-                                <span>{link.label}</span>
-                                <ArrowUpRight size={13} className="text-[#25D366]" />
-                              </a>
-                            );
-                          }
-
-                          return (
-                            <Link
-                              key={link.label}
-                              to={link.href}
-                              onClick={scrollToTop}
-                              className={cn(
-                                'block transition-colors py-1 text-xs font-medium',
-                                section.id === 'collections'
-                                  ? 'text-[#aaa7a1] hover:text-[#F7EEDB]'
-                                  : 'text-[#d4d1cc] hover:text-white'
-                              )}
-                            >
-                              {link.label}
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </m.div>
-                  )}
-                </AnimatePresence>
-
-                {/* Desktop: Section Heading */}
-                <h3 className="hidden md:flex items-center gap-1.5 text-[10px] tracking-[0.15em] uppercase font-bold text-white mb-[17px]">
-                  <span>{section.title}</span>
-                  {section.hasDot && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#E6321C]" />
-                  )}
-                </h3>
-
-                {/* Desktop: Sub-sections list (Always visible on desktop, hidden on mobile) */}
-                <div className="hidden md:block w-full">
-                  <div className="space-y-[11px] text-[10px] w-full">
-                    {section.links.map((link) => {
-                      if (link.isExternal) {
-                        return (
-                          <a
-                            key={link.label}
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[#F7EEDB] hover:text-[#25D366] transition-colors font-semibold py-0.5"
-                          >
-                            <span>{link.label}</span>
-                            <ArrowUpRight size={12} />
-                          </a>
-                        );
-                      }
-
-                      return (
-                        <Link
-                          key={link.label}
-                          to={link.href}
-                          onClick={scrollToTop}
-                          className={cn(
-                            'block transition-colors py-0.5',
-                            section.id === 'collections'
-                              ? 'text-[#aaa7a1] hover:text-[#F7EEDB]'
-                              : 'text-[#aaa7a1] hover:text-white'
-                          )}
-                        >
-                          {link.label}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
+            {subscribed ? (
+              <div className="max-w-md mx-auto px-4 py-3.5 rounded-md bg-[#092129]/60 border border-white/40 text-xs sm:text-sm font-medium text-[#FAF6EE] flex items-center justify-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>You&apos;re in the loop! Watch your inbox for our next drop.</span>
               </div>
-            );
-          })}
-
-          {/* Message (Hidden on mobile <800px per reference CSS) */}
-          <div className="hidden lg:block self-start text-[10px] font-semibold tracking-[0.18em] leading-[1.7] uppercase text-white after:content-[''] after:block after:w-[28px] after:h-[1px] after:bg-white after:mt-[14px]">
-            CLOTHES<br />
-            IDEAS<br />
-            PEOPLE<br />
-            CULTURE<br />
-            YOU
-          </div>
-        </div>
-
-        {/* ─── Flagship Atelier & Local Presence Citation ─── */}
-        <div className="mt-[36px] pt-[20px] border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-[11px] text-[#aaa7a1]">
-          <div className="flex items-center gap-2 text-center md:text-left flex-wrap justify-center md:justify-start">
-            <span className="inline-flex items-center gap-1.5 font-bold text-white uppercase tracking-wider">
-              <MapPin className="w-3.5 h-3.5 text-[#E6321C] shrink-0" />
-              <span>Flagship Atelier:</span>
-            </span>
-            <a
-              href={GOOGLE_MAPS_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => triggerHaptic('light')}
-              className="hover:text-white transition-colors underline-offset-2 hover:underline"
-            >
-              Bypass Junction, near Jalsa Restaurant, Simhadwaram, Gujarathipeta, Srikakulam, AP 532410
-            </a>
-            <span className="hidden sm:inline text-white/30">•</span>
-            <span className="text-[#f7eedb] font-mono">Open Daily 9 AM–9 PM IST</span>
-          </div>
-
-          <a
-            href={GOOGLE_MAPS_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => triggerHaptic('light')}
-            className="text-[#E6321C] hover:text-[#ff4e36] font-bold tracking-[0.06em] uppercase inline-flex items-center gap-1 transition-colors whitespace-nowrap"
-          >
-            <span>Directions on Google Maps</span>
-            <ArrowUpRight size={12} />
-          </a>
-        </div>
-
-        {/* ─── 100% Secure Payment Gateways Bar ─── */}
-        <div className="mt-[24px] pt-[20px] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[#aaa7a1] text-[11px]">
-          <div className="flex items-center gap-2 font-mono uppercase tracking-[0.14em]">
-            <span className="w-2 h-2 rounded-full bg-[#238636] animate-pulse" />
-            <span>100% Secure Digital Payments • Powered by UPI & Razorpay</span>
+            ) : (
+              <form onSubmit={handleSubscribe} className="max-w-md mx-auto space-y-2.5 text-left">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="*Email"
+                  aria-label="Email address"
+                  className="w-full h-10 px-3.5 rounded-md bg-[#092129]/35 border border-white/45 focus:border-[#F7EEDB] text-xs sm:text-sm text-white placeholder:text-white/65 outline-none transition-colors"
+                />
+                <div className="flex items-stretch gap-2.5">
+                  <input
+                    type="text"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    placeholder="*First Name"
+                    aria-label="First name"
+                    className="flex-1 min-w-0 h-10 px-3.5 rounded-md bg-[#092129]/35 border border-white/45 focus:border-[#F7EEDB] text-xs sm:text-sm text-white placeholder:text-white/65 outline-none transition-colors"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isSubscribing}
+                    onClick={() => triggerHaptic('light')}
+                    className="h-10 px-5 rounded-md bg-[#F7EEDB] hover:bg-white text-[#0F3540] text-[11px] sm:text-xs font-extrabold uppercase tracking-widest shrink-0 transition-colors disabled:opacity-60 cursor-pointer whitespace-nowrap"
+                  >
+                    {isSubscribing ? 'SENDING...' : 'SIGN UP'}
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
 
-          <div className="flex items-center gap-2.5 flex-wrap justify-center">
-            <a
-              href="https://pay.google.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Google Pay"
-              aria-label="Google Pay"
-              className="h-[28px] px-2.5 py-1 bg-white rounded-[4px] border border-white/20 flex items-center justify-center hover:opacity-90 transition-opacity shadow-xs overflow-hidden"
+          {/* RIGHT: Direct Message CTA, Contact Details & Quick Help */}
+          <div className="md:pl-10 flex flex-col md:items-end md:text-right">
+            <Link
+              to="/contact"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#FAF6EE] hover:text-white group transition-colors"
             >
-              <GooglePayIcon className="h-4 w-auto max-h-[16px]" />
-            </a>
-            <a
-              href="https://www.phonepe.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="PhonePe"
-              aria-label="PhonePe"
-              className="h-[28px] px-2.5 py-1 bg-white rounded-[4px] border border-white/20 flex items-center justify-center hover:opacity-90 transition-opacity shadow-xs overflow-hidden"
-            >
-              <PhonePeIcon className="h-4 w-auto max-h-[16px]" />
-            </a>
-            <a
-              href="https://paytm.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Paytm"
-              aria-label="Paytm"
-              className="h-[28px] px-2.5 py-1 bg-white rounded-[4px] border border-white/20 flex items-center justify-center hover:opacity-90 transition-opacity shadow-xs overflow-hidden"
-            >
-              <PaytmIcon className="h-3.5 w-auto max-h-[14px]" />
-            </a>
-            <a
-              href="https://www.npci.org.in/what-we-do/upi/product-overview"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Unified Payments Interface (UPI)"
-              aria-label="UPI"
-              className="h-[28px] px-2.5 py-1 bg-white rounded-[4px] border border-white/20 flex items-center justify-center hover:opacity-90 transition-opacity shadow-xs overflow-hidden"
-            >
-              <UpiIcon className="h-3.5 w-auto max-h-[14px]" />
-            </a>
-          </div>
-        </div>
-
-        {/* ─── Bottom Bar ─── */}
-        <div className="mt-[28px] pt-[20px] border-t border-[#363636] flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6 text-[#85827d] text-[11px] font-sans">
-          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
-            <span>© 2026 Bingooo. All rights reserved.</span>
-            <span className="hidden sm:inline text-white/20">•</span>
-            <span className="inline-flex items-center gap-1.5">
-              <span>Designed by</span>
-              <a
-                href="https://www.instagram.com/___mani___76/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Designed by ___mani___76 on Instagram"
-                title="Follow ___mani___76 on Instagram"
-                className="font-medium text-[#f7eedb] hover:text-[#E6321C] transition-colors inline-flex items-center gap-1 py-1.5 group"
-              >
-                <span className="hover:underline underline-offset-2">___mani___76</span>
-                <InstagramIcon className="w-3.5 h-3.5 text-[#85827d] group-hover:text-[#E6321C] transition-colors shrink-0" />
-              </a>
-            </span>
-          </div>
-
-          <div className="flex flex-wrap justify-center sm:justify-end gap-x-5 gap-y-2 text-[11px]">
-            <Link to="/terms" className="inline-block py-1.5 hover:text-white transition-colors">
-              Terms of Service
+              <span>Send Us A Message</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
-            <Link to="/privacy-policy" className="inline-block py-1.5 hover:text-white transition-colors">
+
+            <div className="mt-5 space-y-1 text-xs sm:text-[13px] text-[#F7EEDB]/85 leading-relaxed">
+              <p className="m-0">
+                <a href={BINGOOO_PHONE_TEL} className="hover:text-white transition-colors font-medium">
+                  {BINGOOO_PHONE_DISPLAY}
+                </a>
+              </p>
+              <p className="m-0">
+                <a href={`mailto:${BINGOOO_EMAIL_SUPPORT}`} className="hover:text-white transition-colors">
+                  {BINGOOO_EMAIL_SUPPORT}
+                </a>
+              </p>
+              <p className="m-0 pt-1 text-white/75">
+                Bypass Junction, Simhadwaram
+                <br />
+                Srikakulam, Andhra Pradesh 532410
+              </p>
+            </div>
+
+            <div className="mt-6 flex flex-wrap md:justify-end gap-x-4 gap-y-1.5">
+              {SUPPORT_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  onClick={scrollToTop}
+                  className="text-xs font-medium text-[#F7EEDB]/75 hover:text-white transition-colors"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+
+            <Link
+              to="/"
+              onClick={scrollToTop}
+              aria-label="Bingooo Home"
+              className="mt-6 inline-block text-xl font-extrabold tracking-[-0.04em] leading-none text-white/95"
+            >
+              Bingooo<span className="text-[#E6321C]">.</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Deeper Bottom Legal Strip (Extra bottom clearance on mobile for floating nav) ── */}
+      <div className="relative z-10 bg-[#081F26]/90 border-t border-white/15">
+        <div className="container-bingooo pt-4 pb-[92px] md:py-4 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] text-white/65">
+          <span>© 2026 Bingooo. All rights reserved.</span>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+            <Link to="/privacy-policy" onClick={scrollToTop} className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
-            <Link to="/cancellation-policy" className="inline-block py-1.5 hover:text-white transition-colors">
-              Refund Policy
+            <Link to="/terms" onClick={scrollToTop} className="hover:text-white transition-colors">
+              Terms of Service
             </Link>
+            <span className="inline-flex items-center gap-1.5">
+              <span>Website by</span>
+              <a
+                href="https://www.instagram.com/oreyprasaduuuu/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Website by oreyprasaduuuu on Instagram"
+                onClick={() => triggerHaptic('light')}
+                className="text-[#F7EEDB] hover:text-[#E6321C] transition-colors inline-flex items-center gap-1 group font-semibold"
+              >
+                <span className="group-hover:underline underline-offset-2">oreyprasaduuuu</span>
+                <InstagramIcon className="w-3 h-3 text-white/60 group-hover:text-[#E6321C] transition-colors" />
+              </a>
+            </span>
           </div>
         </div>
       </div>

@@ -82,7 +82,7 @@ export function MobileNav() {
       style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}
       aria-label="Mobile Navigation"
     >
-      <div className="pointer-events-auto h-14 w-full bg-[#171717]/92 backdrop-blur-xl border border-white/15 rounded-full px-2 py-1.5 flex items-center justify-between shadow-[0_16px_36px_rgba(0,0,0,0.35),0_2px_8px_rgba(0,0,0,0.2)] ring-1 ring-white/5">
+      <div className="pointer-events-auto h-14 w-full bg-[#0F3540]/95 backdrop-blur-xl border border-white/15 rounded-full px-2 py-1.5 flex items-center justify-between shadow-[0_16px_36px_rgba(15,53,64,0.35),0_2px_8px_rgba(0,0,0,0.2)] ring-1 ring-white/10">
         {navItems.map((item) => {
           const isActive = activeTab === item.id;
           const Icon = item.icon;

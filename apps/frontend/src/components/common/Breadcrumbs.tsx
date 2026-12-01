@@ -39,14 +39,14 @@ export function Breadcrumbs({ items, className = '', showSchema = true }: Breadc
                 {isLast ? (
                   <span
                     aria-current="page"
-                    className="border border-[#171717] bg-white text-[#171717] px-2 py-0.5 rounded-[2px] font-black truncate max-w-[200px] sm:max-w-[320px] shadow-[1px_1px_0px_#171717]"
+                    className="border border-[#DDD3C5] bg-white text-[#0F3540] px-2.5 py-0.5 rounded-full font-bold truncate max-w-[200px] sm:max-w-[320px] shadow-xs"
                   >
                     {item.name}
                   </span>
                 ) : (
                   <Link
                     to={item.url}
-                    className="font-bold text-[#6F6A63] hover:text-[#E6321C] transition-colors focus-visible:outline-none"
+                    className="font-semibold text-[#6F6A63] hover:text-[#0F3540] transition-colors focus-visible:outline-none"
                   >
                     {item.name}
                   </Link>

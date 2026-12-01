@@ -111,14 +111,14 @@ export function CommunityInvitePopup() {
           role="dialog"
           aria-modal="false"
           aria-labelledby="community-invite-title"
-          className="fixed z-[95] left-3 right-3 bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] md:left-auto md:right-6 md:bottom-6 md:w-[380px] bg-[#F7EEDB] text-[#171717] border-2 border-[#171717] shadow-[6px_6px_0px_#171717] font-sans overflow-hidden"
+          className="fixed z-[95] left-3 right-3 bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] md:left-auto md:right-6 md:bottom-6 md:w-[380px] rounded-2xl bg-[#FAF6EE] text-[#171717] border border-[#DDD3C5] shadow-2xl font-sans overflow-hidden"
           initial={{ y: 40, opacity: 0, scale: 0.95 }}
           animate={{ y: 0, opacity: 1, scale: 1 }}
           exit={{ y: 30, opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
           transition={{ type: 'spring', stiffness: 350, damping: 28 }}
         >
           {/* Top Brand Banner */}
-          <div className="bg-[#171717] text-[#F7EEDB] px-3.5 py-1.5 flex items-center justify-between text-[10px] font-mono font-bold tracking-wider uppercase border-b-2 border-[#171717]">
+          <div className="bg-[#0F3540] text-[#F7EEDB] px-4 py-2 flex items-center justify-between text-[10px] font-mono font-bold tracking-wider uppercase">
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
               <span>TEAM BINGOOO COMMUNITY</span>
@@ -132,23 +132,23 @@ export function CommunityInvitePopup() {
               type="button"
               onClick={handleDismiss}
               aria-label="Close invitation"
-              className="absolute right-2.5 top-2.5 w-8 h-8 rounded-none border border-[#171717] bg-[#F7EEDB] text-[#171717] hover:bg-[#E6321C] hover:text-white transition-colors grid place-items-center shadow-[1px_1px_0px_#171717]"
+              className="absolute right-3 top-3 w-8 h-8 rounded-full border border-[#DDD3C5] bg-white text-[#171717] hover:bg-[#0F3540] hover:text-white hover:border-[#0F3540] transition-colors grid place-items-center"
             >
               <X size={15} />
             </button>
 
             {/* Title */}
             <div className="pr-8">
-              <h2 id="community-invite-title" className="m-0 text-lg sm:text-xl font-black uppercase tracking-tight leading-tight text-[#171717]">
-                JOIN TEAM BINGOOO<span className="text-[#E6321C]">.</span>
+              <h2 id="community-invite-title" className="m-0 font-script text-[24px] leading-tight text-[#0F3540]">
+                Join Team Bingooo<span className="text-[#E6321C]">.</span>
               </h2>
-              <p className="mt-1 text-xs text-[#171717]/80 font-medium leading-relaxed">
+              <p className="mt-1 text-xs text-[#5C574F] font-medium leading-relaxed">
                 Be in our inner circle. Get early drop alerts, secret discounts & direct atelier support.
               </p>
             </div>
 
             {/* Perks Badges */}
-            <div className="my-3 py-2.5 px-3 bg-white/70 border border-[#171717]/20 flex flex-col gap-1.5 text-[11px] font-mono text-[#171717]">
+            <div className="my-3 py-2.5 px-3 rounded-xl bg-white border border-[#DDD3C5] flex flex-col gap-1.5 text-[11px] font-semibold text-[#171717]">
               <div className="flex items-center gap-2 font-bold">
                 <Sparkles size={13} className="text-[#E6321C] shrink-0" />
                 <span>Priority Early Drop Access</span>
@@ -166,10 +166,10 @@ export function CommunityInvitePopup() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleJoin}
-                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-[#171717] font-black text-xs font-mono uppercase tracking-wider border-2 border-[#171717] shadow-[3px_3px_0px_#171717] active:translate-x-[1px] active:translate-y-[1px] transition-all no-underline"
+                className="flex-1 min-h-[44px] rounded-full inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0F3540] hover:bg-[#0B2831] text-white font-bold text-xs tracking-wider shadow-sm transition-all no-underline"
               >
-                <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                <span>JOIN COMMUNITY</span>
+                <WhatsAppIcon className="w-4 h-4 shrink-0 text-[#25D366]" />
+                <span>Join Community</span>
                 <ArrowRight size={13} className="shrink-0 ml-0.5" />
               </a>
 

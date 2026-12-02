@@ -24,7 +24,7 @@ import type {
   RewardTaskId,
   SpinResult,
   WheelSlice,
-} from '@bingooo/types';
+} from '../lib/rewards';
 import { SEO } from '../components/common/SEO';
 import { useToast } from '../components/ui/ToastContext';
 import { InstagramIcon, WhatsAppIcon } from '../components/ui/SocialIcons';

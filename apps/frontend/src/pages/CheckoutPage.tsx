@@ -22,7 +22,7 @@ import {
   Gift,
   ArrowUpRight,
 } from 'lucide-react';
-import type { RewardsProfile } from '@bingooo/types';
+import type { RewardsProfile } from '../lib/rewards';
 import { useQuery } from '@tanstack/react-query';
 import { useCart } from '../hooks/useCart';
 import { Button } from '../components/ui/Button';

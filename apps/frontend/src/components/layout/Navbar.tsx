@@ -131,11 +131,7 @@ export function Navbar() {
             className="inline-flex items-center hover:opacity-80 transition-opacity shrink-0"
             aria-label="Bingooo Home"
           >
-            <img
-              src="/bingooo-logo.png?v=3"
-              alt="Bingooo"
-              className="h-6 sm:h-7 w-auto object-contain select-none"
-            />
+            <Logo variant="dark" size="md" />
           </Link>
 
           <div className="hidden md:flex items-center gap-6 lg:gap-7">

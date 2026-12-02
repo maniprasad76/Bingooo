@@ -117,6 +117,10 @@ python -m graphify update .
 
 ## 6. Changelog & Recent Decisions
 
+- **2026-12-02: Typographic `BINGOOO®` Wordmark & Studio White/Black T-Shirt Mockups**
+  - Replaced `/bingooo-logo.png` image wordmarks across Storefront (`Logo.tsx`, `Navbar.tsx`, `BrandPageLoader.tsx`, `CustomizerPage.tsx`, `WishlistPage.tsx`) and Admin Panel (`AdminLayout.tsx`, `LoginPage.tsx`) with crisp Manrope uppercase `BINGOOO®` typography.
+  - Added transparent White & Black studio T-shirt mockup PNGs (`apps/frontend/public/studio/tshirt-{black,white}-{front,back}.png`), updated `studioDefaults.ts` / `CustomizerPage.tsx` / `seed.json` / `apps/admin/src/lib/api.ts`, and moved Rewards frontend types into `apps/frontend/src/lib/rewards.ts` for standalone Vercel builds.
+
 - **2026-12-02: Storefront Cleanup, Spin Wheel & Rewards (`/game`), Checkout Sync & Admin Panel Integration**
   - Streamlined storefront navigation (`Shop`-only catalog links in `Navbar.tsx`), simplified `SmartSearchModal.tsx`, and trimmed Twitter/Email/WhatsApp group buttons from `SocialFab.tsx`.
   - Built full-stack **Spin Wheel & Coin Rewards** (`packages/types/src/rewards.ts`, `apps/backend/src/rewards/*`, `apps/frontend/src/pages/GamePage.tsx`): signup-unlocked Spin Wheel (`5% OFF: 60`, `Bad Luck: 50`, `10% OFF: 20`, `15% OFF: 10`, `Mystery Gift: 5`) with `+50` Signup/Order/Review/Follow/Referral coins, purchase-gated Daily Check-In (`+5`), `500 Coins → Free Customized T-Shirt` milestone (`FREETEE`), and Checkout confirmation in `CheckoutPage.tsx`.

@@ -1,4 +1,5 @@
 import { m } from 'framer-motion';
+import { Logo } from './Logo';
 
 interface BrandPageLoaderProps {
   message?: string;
@@ -30,11 +31,7 @@ export function BrandPageLoader({
           />
         </div>
 
-        <img
-          src="/bingooo-logo.png?v=3"
-          alt="Bingooo"
-          className="mt-4 h-5 w-auto object-contain select-none"
-        />
+        <Logo variant="dark" size="sm" className="mt-4" />
         <p className="mt-1.5 text-xs font-medium text-[#737373] tracking-wide">
           {message}
         </p>

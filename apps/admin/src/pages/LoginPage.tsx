@@ -71,11 +71,10 @@ export function LoginPage() {
       ======================================================= */}
       <section className="relative hidden lg:flex flex-col justify-between p-12 lg:p-16 border-r border-[#E5E5E5] bg-[#F3F3F3]">
         <div className="flex items-center gap-3">
-          <img
-            src="/bingooo-logo.png?v=3"
-            alt="Bingooo"
-            className="h-7 w-auto object-contain select-none"
-          />
+          <span className="inline-flex items-baseline font-sans font-extrabold text-[24px] uppercase tracking-[-0.05em] leading-none text-[#111111] select-none">
+            BINGOOO
+            <sup className="text-[0.38em] font-semibold tracking-normal ml-[1px] -top-[0.75em]">®</sup>
+          </span>
           <span className="ml-1 px-3 py-1 rounded-full bg-white border border-[#E5E5E5] text-[10px] font-medium text-[#737373] -rotate-2">
             Admin Console
           </span>
@@ -123,11 +122,10 @@ export function LoginPage() {
       ======================================================= */}
       <section className="flex flex-col justify-between p-8 sm:p-12 lg:p-16 bg-white">
         <div className="lg:hidden flex items-center justify-between mb-8 pb-4 border-b border-[#E5E5E5]">
-          <img
-            src="/bingooo-logo.png?v=3"
-            alt="Bingooo"
-            className="h-6 w-auto object-contain select-none"
-          />
+          <span className="inline-flex items-baseline font-sans font-extrabold text-[20px] uppercase tracking-[-0.05em] leading-none text-[#111111] select-none">
+            BINGOOO
+            <sup className="text-[0.38em] font-semibold tracking-normal ml-[1px] -top-[0.75em]">®</sup>
+          </span>
           <div className="font-mono text-[10px] uppercase tracking-wider text-[#737373] px-2.5 py-1 bg-[#F3F3F3] border border-[#E5E5E5] rounded-full">
             Admin
           </div>

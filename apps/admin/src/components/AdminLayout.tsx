@@ -126,11 +126,10 @@ export function AdminLayout() {
         >
           {!collapsed ? (
             <div className="flex items-center gap-2.5">
-              <img
-                src="/bingooo-logo.png?v=3"
-                alt="Bingooo"
-                className="h-6 w-auto object-contain select-none"
-              />
+              <span className="inline-flex items-baseline font-sans font-extrabold text-[20px] uppercase tracking-[-0.05em] leading-none text-[#111111] select-none">
+                BINGOOO
+                <sup className="text-[0.38em] font-semibold tracking-normal ml-[1px] -top-[0.75em]">®</sup>
+              </span>
               <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold uppercase tracking-wider bg-[#F3F3F3] text-[#737373] border border-[#E5E5E5]">
                 Admin
               </span>

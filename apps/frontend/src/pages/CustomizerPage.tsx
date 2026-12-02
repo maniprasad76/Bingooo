@@ -14,6 +14,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { SizeAdvisorModal } from '../components/catalog/SizeAdvisorModal';
+import { Logo } from '../components/ui/Logo';
 import { WhatsAppIcon } from '../components/ui/SocialIcons';
 import { api, getAuthToken } from '../lib/api/client';
 import { useToast } from '../components/ui/ToastContext';
@@ -554,11 +555,7 @@ export function CustomizerPage() {
             {/* Top Bar: Studio Brand + Live Preview Pill */}
             <div className="relative z-10 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <img
-                  src="/bingooo-logo.png?v=3"
-                  alt="Bingooo"
-                  className="h-4 w-auto object-contain select-none"
-                />
+                <Logo variant="dark" size="xs" />
                 <span className="text-[11px] font-mono uppercase font-bold tracking-widest text-[#737373]">
                   STUDIO
                 </span>

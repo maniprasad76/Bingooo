@@ -20,6 +20,7 @@ import { SEO } from '../components/common/SEO';
 import { triggerHaptic } from '../lib/native/capacitorBridge';
 import { useProducts } from '../hooks/useProducts';
 import { ProductPlaceholder } from '../components/ui/ProductPlaceholder';
+import { Logo } from '../components/ui/Logo';
 
 export function WishlistPage() {
   const { wishlist, toggleWishlist, isLoading } = useWishlist();
@@ -122,11 +123,7 @@ export function WishlistPage() {
           {/* Top Brand Corner Headers */}
           <div className="flex items-start justify-between gap-4 w-full pb-4 border-b border-[#E5E5E5]">
             <div>
-              <img
-                src="/bingooo-logo.png?v=3"
-                alt="Bingooo"
-                className="h-6 sm:h-7 w-auto object-contain select-none"
-              />
+              <Logo variant="dark" size="md" />
             </div>
             <div className="text-right">
               <span className="rounded-full border border-[#E5E5E5] bg-white px-3.5 py-1 text-[10px] font-mono font-semibold tracking-widest uppercase text-[#737373]">

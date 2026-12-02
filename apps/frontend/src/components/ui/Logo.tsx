@@ -24,13 +24,13 @@ const iconSizeClasses: Record<LogoSize, string> = {
   custom: 'h-10 w-10',
 };
 
-const wordmarkHeightClasses: Record<LogoSize, string> = {
-  xs: 'h-5',
-  sm: 'h-6',
-  md: 'h-7 sm:h-8',
-  lg: 'h-9 sm:h-10',
-  xl: 'h-11 sm:h-12',
-  custom: 'h-7 sm:h-8',
+const wordmarkTextClasses: Record<LogoSize, string> = {
+  xs: 'text-[17px]',
+  sm: 'text-[20px]',
+  md: 'text-[22px] sm:text-[25px]',
+  lg: 'text-[28px] sm:text-[32px]',
+  xl: 'text-[34px] sm:text-[38px]',
+  custom: 'text-[22px] sm:text-[25px]',
 };
 
 export function Logo({
@@ -59,18 +59,18 @@ export function Logo({
       )}
     />
   ) : (
-    <img
-      src="/bingooo-logo.png?v=3"
-      alt={alt}
-      loading="eager"
-      decoding="async"
+    <span
       className={cn(
-        'w-auto object-contain select-none transition-opacity duration-200',
-        wordmarkHeightClasses[size],
-        isWhite && 'brightness-0 invert',
+        'inline-flex items-baseline font-heading font-extrabold uppercase tracking-[-0.05em] leading-none select-none transition-opacity duration-200',
+        wordmarkTextClasses[size],
+        isWhite ? 'text-white' : 'text-[#171717]',
         imgClassName
       )}
-    />
+      aria-label={alt}
+    >
+      BINGOOO
+      <sup className="text-[0.38em] font-semibold tracking-normal ml-[1px] -top-[0.75em]">®</sup>
+    </span>
   );
 
   if (withLink) {

@@ -117,6 +117,11 @@ python -m graphify update .
 
 ## 6. Changelog & Recent Decisions
 
+- **2026-12-02: Storefront Cleanup, Spin Wheel & Rewards (`/game`), Checkout Sync & Admin Panel Integration**
+  - Streamlined storefront navigation (`Shop`-only catalog links in `Navbar.tsx`), simplified `SmartSearchModal.tsx`, and trimmed Twitter/Email/WhatsApp group buttons from `SocialFab.tsx`.
+  - Built full-stack **Spin Wheel & Coin Rewards** (`packages/types/src/rewards.ts`, `apps/backend/src/rewards/*`, `apps/frontend/src/pages/GamePage.tsx`): signup-unlocked Spin Wheel (`5% OFF: 60`, `Bad Luck: 50`, `10% OFF: 20`, `15% OFF: 10`, `Mystery Gift: 5`) with `+50` Signup/Order/Review/Follow/Referral coins, purchase-gated Daily Check-In (`+5`), `500 Coins → Free Customized T-Shirt` milestone (`FREETEE`), and Checkout confirmation in `CheckoutPage.tsx`.
+  - Connected **Admin Panel ↔ Backend ↔ Frontend**: added `apps/admin/src/pages/RewardsPage.tsx` (`/rewards`) backed by persisted `db.rewards_config`, RBAC-protected `/rewards/admin/*` endpoints, aligned `CouponsPage.tsx`/`CouponsService` fields, and added order promo/spin code display in `OrdersPage.tsx`.
+
 - **2026-12-01: Custom Studio Completion & Storybook Overhaul**
   - Generated 6 transparent studio garment PNGs (`apps/frontend/public/studio/{tshirt,hoodie,polo}-{front,back}.png`), upgraded `GarmentStage.tsx` with color-tinted mockup fallbacks whenever admin garment photos are missing, added vertical artwork positioning (`offsetY`), default style measurement charts, and a direct `Save & Request Quote` inquiry flow (`POST /customizations/requirements` + authenticated `POST /customizations`) in `CustomizerPage.tsx` under the Storybook `#F7EEDB` / `#FAF6EE` / `#0F3540` palette.
   - Also removed the Home `Shop by Category` card grid per user request (`HomePage.tsx`).

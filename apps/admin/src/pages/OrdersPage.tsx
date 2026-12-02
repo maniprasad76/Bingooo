@@ -45,6 +45,8 @@ interface Order {
   subtotal?: number;
   discount?: number;
   discount_amount?: number;
+  prepaid_discount?: number;
+  coupon_code?: string | null;
   tax_amount?: number;
   status: string;
   payment_status?: string;
@@ -881,6 +883,17 @@ export function OrdersPage() {
                       {selectedOrder.payment_status || selectedOrder.paymentStatus || 'Captured'}
                     </span>
                   </div>
+                  {selectedOrder.coupon_code && (
+                    <div className="flex justify-between">
+                      <span className="text-[#737373]">Promo / Spin Code:</span>
+                      <span className="font-mono font-black text-[#111111] uppercase text-[11px]">
+                        {selectedOrder.coupon_code}
+                        {Number(selectedOrder.discount || selectedOrder.discount_amount || 0) > 0
+                          ? ` (-₹${Number(selectedOrder.discount || selectedOrder.discount_amount)})`
+                          : ''}
+                      </span>
+                    </div>
+                  )}
                   <div className="flex justify-between pt-2 border-t-2 border-[#111111]/20 font-bold text-sm text-[#111111]">
                     <span>Total Amount:</span>
                     <span className="font-mono font-black">{formatCurrency(selectedOrder.total)}</span>

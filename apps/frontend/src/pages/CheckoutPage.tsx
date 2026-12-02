@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef, useMemo } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { trackBeginCheckout } from '../lib/analytics';
 import { m, AnimatePresence } from 'framer-motion';
 import { useForm } from 'react-hook-form';
@@ -19,7 +19,10 @@ import {
   Check,
   BadgePercent,
   Tag,
+  Gift,
+  ArrowUpRight,
 } from 'lucide-react';
+import type { RewardsProfile } from '@bingooo/types';
 import { useQuery } from '@tanstack/react-query';
 import { useCart } from '../hooks/useCart';
 import { Button } from '../components/ui/Button';
@@ -108,6 +111,22 @@ export function CheckoutPage() {
     queryFn: () => api.get<any[]>('/users/addresses'),
   });
 
+  // Load Spin Wheel result and active reward vouchers for checkout confirmation
+  const { data: rewardsProfile } = useQuery({
+    queryKey: ['rewards-profile'],
+    queryFn: () => api.get<RewardsProfile>('/rewards/me'),
+    enabled: Boolean(user),
+    staleTime: 15000,
+  });
+
+  const [mountTimestamp] = useState(() => Date.now());
+  const unusedRewardCoupons = useMemo(() => {
+    const list = rewardsProfile?.coupons || [];
+    return list.filter((c) => !c.used && Date.parse(c.expiresAt) > mountTimestamp);
+  }, [rewardsProfile?.coupons, mountTimestamp]);
+
+  const autoAppliedRewardRef = useRef(false);
+
   const defaultAddress = useMemo(() => {
     if (!addresses || addresses.length === 0) return null;
     return addresses.find((a: any) => a.is_default) || addresses[0] || null;
@@ -173,33 +192,71 @@ export function CheckoutPage() {
   const shippingFee = 0;
   const total = Math.max(0, subtotalAfterCoupon - prepaidDiscount + shippingFee);
 
+  const applyCouponCode = useCallback(
+    async (rawCode: string, silent = false) => {
+      const code = rawCode.trim().toUpperCase();
+      if (!code || subtotal <= 0) return;
+      if (!silent) setIsValidatingCoupon(true);
+      try {
+        const res = await api.post<any>('/coupons/validate', {
+          code,
+          orderSubtotal: subtotal,
+        });
+        const validCode = res.code || res.coupon?.code || code;
+        const discount = Number(res.discountAmount ?? res.discount ?? 0);
+        setActiveCoupon({ code: validCode, discount });
+        setCouponInput(validCode);
+        if (!silent) {
+          toast({
+            title: 'Coupon applied!',
+            description: `Saved ₹${discount} with code ${validCode}.`,
+            variant: 'success',
+          });
+        }
+      } catch (err: any) {
+        if (!silent) {
+          toast({
+            title: 'Invalid coupon',
+            description: err.message || 'Coupon code could not be applied.',
+            variant: 'danger',
+          });
+        }
+      } finally {
+        if (!silent) setIsValidatingCoupon(false);
+      }
+    },
+    [subtotal, toast],
+  );
+
+  useEffect(() => {
+    if (
+      autoAppliedRewardRef.current ||
+      activeCoupon ||
+      initialCouponCode ||
+      subtotal <= 0 ||
+      unusedRewardCoupons.length === 0
+    ) {
+      return;
+    }
+    autoAppliedRewardRef.current = true;
+    const preferredCode =
+      rewardsProfile?.lastSpin?.couponCode &&
+      unusedRewardCoupons.some((c) => c.code === rewardsProfile.lastSpin?.couponCode)
+        ? rewardsProfile.lastSpin.couponCode
+        : unusedRewardCoupons[0].code;
+    void applyCouponCode(preferredCode, true);
+  }, [
+    activeCoupon,
+    initialCouponCode,
+    subtotal,
+    unusedRewardCoupons,
+    rewardsProfile?.lastSpin?.couponCode,
+    applyCouponCode,
+  ]);
+
   const handleApplyCoupon = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    const code = couponInput.trim().toUpperCase();
-    if (!code) return;
-    setIsValidatingCoupon(true);
-    try {
-      const res = await api.post<any>('/coupons/validate', {
-        code,
-        orderSubtotal: subtotal,
-      });
-      const validCode = res.code || res.coupon?.code || code;
-      const discount = Number(res.discountAmount ?? res.discount ?? 0);
-      setActiveCoupon({ code: validCode, discount });
-      toast({
-        title: 'Coupon applied!',
-        description: `Saved ₹${discount} with code ${validCode}.`,
-        variant: 'success',
-      });
-    } catch (err: any) {
-      toast({
-        title: 'Invalid coupon',
-        description: err.message || 'Coupon code could not be applied.',
-        variant: 'danger',
-      });
-    } finally {
-      setIsValidatingCoupon(false);
-    }
+    await applyCouponCode(couponInput, false);
   };
 
   const handleRemoveCoupon = () => {
@@ -973,19 +1030,112 @@ export function CheckoutPage() {
                 })}
               </div>
 
+              {/* Spin Wheel & Rewards Confirmation */}
+              {user && rewardsProfile && (
+                <div className="border-t border-[#E5E5E5] pt-3 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#737373]">
+                      <Gift size={12} className="text-[#171717]" />
+                      <span>Spin Wheel &amp; Rewards</span>
+                    </span>
+                    <Link
+                      to="/game"
+                      className="text-[10px] font-mono font-semibold text-[#171717] hover:underline inline-flex items-center gap-0.5"
+                    >
+                      <span>{rewardsProfile.lastSpin ? 'Spin Hub' : 'Play Spin Wheel'}</span>
+                      <ArrowUpRight size={11} />
+                    </Link>
+                  </div>
+
+                  {rewardsProfile.lastSpin ? (
+                    <div className="p-3 rounded-xl bg-[#F3F3F3] border border-[#E5E5E5] space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-[#171717]">
+                          Spin Result: {rewardsProfile.lastSpin.label}
+                        </span>
+                        {rewardsProfile.lastSpin.couponCode &&
+                        activeCoupon?.code === rewardsProfile.lastSpin.couponCode ? (
+                          <span className="px-2 py-0.5 rounded-full bg-[#171717] text-white text-[9px] font-mono font-semibold">
+                            Confirmed on Order
+                          </span>
+                        ) : null}
+                      </div>
+                      <p className="m-0 text-[10px] text-[#737373] leading-relaxed">
+                        {rewardsProfile.lastSpin.message}
+                      </p>
+                    </div>
+                  ) : rewardsProfile.coins >= rewardsProfile.spinCost ? (
+                    <div className="p-3 rounded-xl bg-[#F3F3F3] border border-[#E5E5E5] flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-medium text-[#171717]">
+                        You have {rewardsProfile.coins} Coins — claim your Signup Spin!
+                      </span>
+                      <Link
+                        to="/game"
+                        className="px-3 py-1 rounded-full bg-[#171717] text-white text-[10px] font-medium shrink-0"
+                      >
+                        Spin Now
+                      </Link>
+                    </div>
+                  ) : null}
+
+                  {unusedRewardCoupons.length > 0 && (
+                    <div className="space-y-1.5">
+                      {unusedRewardCoupons.slice(0, 3).map((rc) => {
+                        const isApplied = activeCoupon?.code === rc.code;
+                        return (
+                          <div
+                            key={rc.id}
+                            className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs ${
+                              isApplied
+                                ? 'bg-[#171717] text-white border-[#171717]'
+                                : 'bg-[#FAFAFA] text-[#171717] border-[#E5E5E5]'
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <div className="font-mono text-[11px] font-bold truncate">
+                                {rc.code}
+                              </div>
+                              <div
+                                className={`text-[10px] truncate ${
+                                  isApplied ? 'text-[#D4D4D4]' : 'text-[#737373]'
+                                }`}
+                              >
+                                {rc.label}
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              disabled={isValidatingCoupon || isApplied}
+                              onClick={() => applyCouponCode(rc.code, false)}
+                              className={`px-3 py-1 rounded-full text-[10px] font-semibold shrink-0 cursor-pointer ${
+                                isApplied
+                                  ? 'bg-white text-[#171717]'
+                                  : 'bg-[#171717] text-white hover:bg-[#333333]'
+                              }`}
+                            >
+                              {isApplied ? 'Confirmed ✓' : 'Confirm'}
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* Promo Code Input Box */}
               <div className="border-t border-[#E5E5E5] pt-3">
                 {activeCoupon ? (
-                  <div className="flex items-center justify-between p-2.5 bg-[#111111] border border-[#E5E5E5] font-mono text-xs">
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#F3F3F3] border border-[#E5E5E5] font-mono text-xs">
                     <div className="flex items-center gap-2">
-                      <Tag size={14} className="text-[#111111]" />
-                      <span className="font-black text-[#111111]">{activeCoupon.code}</span>
-                      <span className="text-[10px] text-[#111111]">(-₹{activeCoupon.discount})</span>
+                      <Tag size={14} className="text-[#171717]" />
+                      <span className="font-black text-[#171717]">{activeCoupon.code}</span>
+                      <span className="text-[10px] text-[#737373]">(-₹{activeCoupon.discount})</span>
                     </div>
                     <button
                       type="button"
                       onClick={handleRemoveCoupon}
-                      className="text-[10px] text-red-600 font-bold hover:underline"
+                      className="text-[10px] text-red-600 font-bold hover:underline cursor-pointer"
                     >
                       Remove
                     </button>
@@ -1020,7 +1170,7 @@ export function CheckoutPage() {
 
                 {/* Coupon Discount Line */}
                 {couponDiscount > 0 && (
-                  <div className="flex justify-between text-[#111111] font-bold bg-[#111111] p-1 border border-[#E5E5E5]">
+                  <div className="flex justify-between text-[#171717] font-bold bg-[#F3F3F3] px-2.5 py-1.5 rounded-lg border border-[#E5E5E5]">
                     <span className="flex items-center gap-1">
                       <Tag size={13} />
                       VOUCHER DISCOUNT ({activeCoupon?.code})
@@ -1031,7 +1181,7 @@ export function CheckoutPage() {
 
                 {/* Prepaid Discount Line */}
                 {prepaidDiscount > 0 && (
-                  <div className="flex justify-between text-[#111111] font-bold bg-[#111111] p-1 border border-[#E5E5E5]">
+                  <div className="flex justify-between text-[#171717] font-bold bg-[#F3F3F3] px-2.5 py-1.5 rounded-lg border border-[#E5E5E5]">
                     <span className="flex items-center gap-1">
                       <BadgePercent size={13} />
                       PREPAID DISCOUNT ({prepaidDiscountPct}%)

@@ -43,6 +43,8 @@ export const db = {
   returns: [] as any[],
   coupons: [] as any[],
   coupon_redemptions: [] as any[],
+  reward_accounts: [] as any[],
+  reward_transactions: [] as any[],
   custom_requirements: [] as any[],
   reviews: [] as any[],
   customizations: [] as any[],
@@ -74,6 +76,7 @@ export const db = {
     garments: [] as any[],
     updatedAt: new Date().toISOString(),
   } as any,
+  rewards_config: null as any,
 };
 
 type SaveHook = () => void;

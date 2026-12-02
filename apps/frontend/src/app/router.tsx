@@ -14,6 +14,7 @@ const ResetPasswordPage = lazyPage(() => import('../pages/ResetPasswordPage'), '
 const ShopPage = lazyPage(() => import('../pages/ShopPage'), 'ShopPage');
 const ProductPage = lazyPage(() => import('../pages/ProductPage'), 'ProductPage');
 const CustomizerPage = lazyPage(() => import('../pages/CustomizerPage'), 'CustomizerPage');
+const GamePage = lazyPage(() => import('../pages/GamePage'), 'GamePage');
 const CartPage = lazyPage(() => import('../pages/CartPage'), 'CartPage');
 const CheckoutPage = lazyPage(() => import('../pages/CheckoutPage'), 'CheckoutPage');
 const OrderSuccessPage = lazyPage(() => import('../pages/OrderSuccessPage'), 'OrderSuccessPage');
@@ -62,6 +63,10 @@ export const router = createBrowserRouter([
       { path: 'customize', element: <CustomizerPage /> },
       { path: 'customize/:productSlug', element: <CustomizerPage /> },
       { path: 'custom', element: <Navigate to="/customize" replace /> },
+
+      // Spin & Rewards Game
+      { path: 'game', element: <GamePage /> },
+      { path: 'rewards', element: <Navigate to="/game" replace /> },
 
       // Shopping Bag & Checkout
       { path: 'cart', element: <CartPage /> },

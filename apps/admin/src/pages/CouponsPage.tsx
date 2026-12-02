@@ -22,10 +22,15 @@ interface Coupon {
   type: 'percentage' | 'fixed';
   value: number;
   min_order_value?: number | null;
+  usage_limit?: number | null;
+  usage_count?: number | null;
   max_uses?: number | null;
   used_count?: number | null;
   is_active: boolean;
+  ends_at?: string | null;
   expires_at?: string | null;
+  reward_source?: string | null;
+  reward_label?: string | null;
   created_at: string;
 }
 
@@ -114,7 +119,7 @@ export function CouponsPage() {
 
   const totalCoupons = coupons.length;
   const activeCoupons = coupons.filter((c) => c.is_active).length;
-  const totalRedemptions = coupons.reduce((sum, c) => sum + (c.used_count || 0), 0);
+  const totalRedemptions = coupons.reduce((sum, c) => sum + Number(c.usage_count ?? c.used_count ?? 0), 0);
 
   return (
     <div className="space-y-6">
@@ -228,10 +233,23 @@ export function CouponsPage() {
                   </td>
                 </tr>
               ) : (
-                coupons.map((c) => (
+                coupons.map((c) => {
+                  const usedCount = Number(c.usage_count ?? c.used_count ?? 0);
+                  const maxUses = c.usage_limit ?? c.max_uses ?? null;
+                  const sourceTag =
+                    c.reward_source === 'spin'
+                      ? 'Spin Wheel'
+                      : c.reward_source === 'mystery'
+                        ? 'Mystery Gift'
+                        : c.reward_source === 'free_tshirt'
+                          ? '500-Coin Tee'
+                          : c.reward_source === 'redeem'
+                            ? 'Coin Redeem'
+                            : null;
+                  return (
                   <tr key={c.id} className="hover:bg-[#FAF7F2] transition-colors">
                     <td>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="font-mono text-xs font-black tracking-widest bg-[#FFFFFF] border-2 border-[#111111] px-2.5 py-1 text-[#111111] shadow-[2px_2px_0px_#111111]">
                           {c.code}
                         </span>
@@ -242,6 +260,11 @@ export function CouponsPage() {
                         >
                           <Copy size={13} />
                         </button>
+                        {sourceTag && (
+                          <span className="text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 border border-[#111111] bg-[#F3F3F3] text-[#111111]">
+                            {sourceTag}
+                          </span>
+                        )}
                       </div>
                     </td>
 
@@ -262,14 +285,14 @@ export function CouponsPage() {
                     <td>
                       <div className="space-y-1 max-w-[120px]">
                         <div className="flex items-center justify-between text-[10px] font-mono">
-                          <span className="font-bold text-[#111111]">{c.used_count ?? 0}</span>
-                          <span className="text-[#111111]/60 font-semibold">/{c.max_uses ?? '∞'}</span>
+                          <span className="font-bold text-[#111111]">{usedCount}</span>
+                          <span className="text-[#111111]/60 font-semibold">/{maxUses ?? '∞'}</span>
                         </div>
                         <div className="w-full bg-[#FAF7F2] h-2 border border-[#111111] overflow-hidden">
                           <div
                             className="bg-[#111111] h-full transition-all"
                             style={{
-                              width: `${Math.min(100, Math.round(((c.used_count ?? 0) / (c.max_uses || 1)) * 100))}%`,
+                              width: `${Math.min(100, Math.round((usedCount / (maxUses || 1)) * 100))}%`,
                             }}
                           />
                         </div>
@@ -310,7 +333,8 @@ export function CouponsPage() {
                       </div>
                     </td>
                   </tr>
-                ))
+                  );
+                })
               )}
             </tbody>
           </table>

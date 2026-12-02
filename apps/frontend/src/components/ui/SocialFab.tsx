@@ -5,16 +5,11 @@ import { useUIStore } from '../../store/ui';
 import {
   WhatsAppIcon,
   InstagramIcon,
-  EmailIcon,
   YouTubeIcon,
-  XTwitterIcon,
 } from './SocialIcons';
 import {
   BINGOOO_INSTAGRAM_URL,
-  BINGOOO_EMAIL_SUPPORT,
   BINGOOO_YOUTUBE_URL,
-  BINGOOO_TWITTER_URL,
-  BINGOOO_COMMUNITY_URL,
   getWhatsAppUrl,
 } from '../../lib/social';
 
@@ -27,22 +22,10 @@ interface SocialItem {
 
 const SOCIAL_ITEMS: SocialItem[] = [
   {
-    id: 'community',
-    name: 'VIP Community',
-    href: BINGOOO_COMMUNITY_URL,
-    icon: WhatsAppIcon,
-  },
-  {
     id: 'whatsapp',
     name: 'WhatsApp',
     href: getWhatsAppUrl('Hi Bingooo, I would like to inquire about your apparel collection and custom designs.'),
     icon: WhatsAppIcon,
-  },
-  {
-    id: 'email',
-    name: 'Email Us',
-    href: `mailto:${BINGOOO_EMAIL_SUPPORT}?subject=Inquiry%20from%20Bingooo%20Store`,
-    icon: EmailIcon,
   },
   {
     id: 'instagram',
@@ -55,12 +38,6 @@ const SOCIAL_ITEMS: SocialItem[] = [
     name: 'YouTube',
     href: BINGOOO_YOUTUBE_URL,
     icon: YouTubeIcon,
-  },
-  {
-    id: 'twitter',
-    name: 'Twitter (X)',
-    href: BINGOOO_TWITTER_URL,
-    icon: XTwitterIcon,
   },
 ];
 

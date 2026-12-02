@@ -22,6 +22,7 @@ import { CouponsModule } from './coupons/coupons.module';
 import { ReviewsModule } from './reviews/reviews.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { ReturnsModule } from './returns/returns.module';
+import { RewardsModule } from './rewards/rewards.module';
 import { AdminModule } from './admin/admin.module';
 import { AuditModule } from './audit/audit.module';
 import { BannersModule } from './banners/banners.module';
@@ -85,6 +86,7 @@ import { AppController } from './app.controller';
     // ── Engagement ──
     ReviewsModule,
     NotificationsModule,
+    RewardsModule,
 
     // ── Admin ──
     AdminModule,

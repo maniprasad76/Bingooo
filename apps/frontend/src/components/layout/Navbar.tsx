@@ -26,9 +26,9 @@ import { preloadRouteChunk } from '../../lib/utils/preloader';
 
 const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'Men', href: '/shop?category=men' },
-  { label: 'Women', href: '/shop?category=women' },
+  { label: 'Shop', href: '/shop' },
   { label: 'Custom Studio', href: '/customize' },
+  { label: 'Game', href: '/game' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];

@@ -16,6 +16,7 @@ import { CategoriesPage } from '../pages/CategoriesPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { ReviewsPage } from '../pages/ReviewsPage';
 import { ReturnsPage } from '../pages/ReturnsPage';
+import { RewardsPage } from '../pages/RewardsPage';
 import { RouteErrorBoundary } from '../components/RouteErrorBoundary';
 
 export const router = createBrowserRouter([
@@ -51,6 +52,7 @@ export const router = createBrowserRouter([
       { path: 'reviews', element: <ReviewsPage /> },
       { path: 'returns', element: <ReturnsPage /> },
       { path: 'coupons', element: <CouponsPage /> },
+      { path: 'rewards', element: <RewardsPage /> },
       { path: 'settings', element: <SettingsPage /> },
       { path: '*', element: <Navigate to="/dashboard" replace /> },
     ],

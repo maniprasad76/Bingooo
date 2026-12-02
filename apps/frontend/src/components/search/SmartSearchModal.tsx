@@ -28,22 +28,6 @@ function readRecentSearches(): string[] {
 }
 const MAX_RECENT = 6;
 
-const TRENDING_TAGS = [
-  { label: '240 GSM Heavyweight', query: '240' },
-  { label: 'Oversized Tees', query: 'oversized' },
-  { label: 'Hoodies & Fleece', query: 'hoodie' },
-  { label: 'Boxy Drop Shoulder', query: 'boxy' },
-  { label: 'Vintage Acid Wash', query: 'wash' },
-  { label: 'Heavyweight Drop', query: 'heavyweight' },
-];
-
-const CATEGORY_QUICK_LINKS = [
-  { name: 'Oversized Tees', slug: 'oversized-tees', gsm: '240 GSM' },
-  { name: 'Hoodies & Fleece', slug: 'hoodies', gsm: '380 GSM' },
-  { name: 'Pants & Cargos', slug: 'cargos', gsm: 'Heavy Twill' },
-  { name: 'All Drops', slug: 'all-products', gsm: 'Full Catalog' },
-];
-
 export function SmartSearchModal() {
   const navigate = useNavigate();
   const searchModalOpen = useUIStore((s) => s.searchModalOpen);
@@ -428,19 +412,17 @@ export function SmartSearchModal() {
                 </div>
               )}
 
-              {/* Default State: Recent Searches & Trending Streetwear tags */}
+              {/* Default State: Minimal Recent Searches Only */}
               {!isSearching && (
-                <div className="p-4 sm:p-6 space-y-6 bg-white">
-                  {/* Recent Searches */}
-                  {recentSearches.length > 0 && (
+                <div className="p-4 sm:p-5 bg-white">
+                  {recentSearches.length > 0 ? (
                     <div>
-                      <div className="flex items-center justify-between mb-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#0A0A0A]">
-                        <span className="flex items-center gap-1.5 before:content-[''] before:w-2.5 before:h-[2px] before:bg-[#111111]">
-                          Recent Searches
-                        </span>
+                      <div className="flex items-center justify-between mb-2.5 text-[10px] font-mono font-semibold uppercase tracking-[0.14em] text-[#737373]">
+                        <span>Recent</span>
                         <button
+                          type="button"
                           onClick={clearAllRecent}
-                          className="text-[10px] text-[#525252] hover:text-[#111111] underline uppercase font-mono transition-colors"
+                          className="text-[10px] text-[#737373] hover:text-[#111111] transition-colors cursor-pointer"
                         >
                           Clear
                         </button>
@@ -451,12 +433,13 @@ export function SmartSearchModal() {
                           <div
                             key={term}
                             onClick={() => handleSearchTagClick(term)}
-                            className="group flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAFAFA] border border-[#E5E5E5] text-[10px] font-bold uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-white hover:border-[#111111] cursor-pointer transition-colors"
+                            className="group flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5F5F5] border border-[#E5E5E5] text-xs font-medium text-[#171717] hover:bg-[#171717] hover:text-white hover:border-[#171717] cursor-pointer transition-colors"
                           >
                             <span>{term}</span>
                             <button
+                              type="button"
                               onClick={(e) => removeRecentSearch(term, e)}
-                              className="text-[#525252] group-hover:text-white p-0.5"
+                              className="text-[#737373] group-hover:text-white p-0.5 cursor-pointer"
                               aria-label={`Remove ${term}`}
                             >
                               <X size={11} />
@@ -465,92 +448,30 @@ export function SmartSearchModal() {
                         ))}
                       </div>
                     </div>
+                  ) : (
+                    <p className="py-4 text-center text-xs text-[#737373]">
+                      Type to search tees, hoodies, or custom blanks.
+                    </p>
                   )}
-
-                  {/* Trending Atelier Searches */}
-                  <div>
-                    <div className="flex items-center gap-1.5 mb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[#0A0A0A] before:content-[''] before:w-2.5 before:h-[2px] before:bg-[#111111]">
-                      Trending Cuts & Fabrics
-                    </div>
-
-                    <div className="flex flex-wrap gap-2">
-                      {TRENDING_TAGS.map((tag) => (
-                        <button
-                          key={tag.label}
-                          type="button"
-                          onClick={() => handleSearchTagClick(tag.query)}
-                          className="px-3.5 py-1.5 rounded-full bg-[#FAFAFA] border border-[#E5E5E5] text-[10px] font-bold uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-white hover:border-[#111111] transition-all cursor-pointer"
-                        >
-                          {tag.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Curated Category Shortcuts */}
-                  <div>
-                    <div className="flex items-center gap-1.5 mb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[#0A0A0A] before:content-[''] before:w-2.5 before:h-[2px] before:bg-[#111111]">
-                      Browse by Category
-                    </div>
-
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                      {CATEGORY_QUICK_LINKS.map((cat) => (
-                        <button
-                          key={cat.name}
-                          type="button"
-                          onClick={() => {
-                            closeSearchModal();
-                            if (cat.slug === 'all-products') {
-                              navigate('/shop');
-                            } else {
-                              navigate(`/category/${cat.slug}`);
-                            }
-                          }}
-                          className="flex flex-col items-start p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:bg-[#111111] hover:border-[#111111] transition-all text-left group cursor-pointer"
-                        >
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-[#0A0A0A] group-hover:text-white transition-colors">
-                            {cat.name}
-                          </span>
-                          <span className="text-[10px] font-mono text-[#525252] group-hover:text-white/70 transition-colors mt-0.5">
-                            {cat.gsm || 'Explore catalog'}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
                 </div>
               )}
             </div>
 
-            {/* Bottom Action Footer */}
-            <div className="px-4 py-3 sm:px-6 sm:py-3.5 bg-[#FAFAFA] border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-              <button
-                type="button"
-                onClick={handleViewAllInShop}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A] hover:text-[#111111] transition-colors cursor-pointer"
-              >
-                <span>
-                  {inputQuery.trim()
-                    ? `View all results for "${inputQuery}" in Catalog →`
-                    : 'Explore all garments in Shop →'}
-                </span>
-              </button>
-
-              <div className="hidden sm:flex items-center gap-3 text-[10px] text-[#525252] font-mono">
-                <span className="flex items-center gap-1">
-                  <kbd className="px-1.5 py-0.5 rounded bg-white border border-[#E5E5E5] text-[9px] font-bold text-[#0A0A0A]">
-                    ↵
-                  </kbd>
-                  to select
-                </span>
-                <span className="flex items-center gap-1">
-                  <kbd className="px-1.5 py-0.5 rounded bg-white border border-[#E5E5E5] text-[9px] font-bold text-[#0A0A0A]">
-                    esc
-                  </kbd>
-                  to close
+            {/* Clean Minimal Footer */}
+            {(inputQuery.trim() || products.length > 0) && (
+              <div className="px-4 py-3 sm:px-6 bg-[#FAFAFA] border-t border-[#E5E5E5] flex items-center justify-between text-xs">
+                <button
+                  type="button"
+                  onClick={handleViewAllInShop}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#171717] hover:opacity-75 transition-opacity cursor-pointer"
+                >
+                  <span>View all results for &ldquo;{inputQuery}&rdquo; →</span>
+                </button>
+                <span className="hidden sm:inline text-[10px] font-mono text-[#737373]">
+                  ↵ Enter
                 </span>
               </div>
-            </div>
+            )}
           </m.div>
         </div>
       )}

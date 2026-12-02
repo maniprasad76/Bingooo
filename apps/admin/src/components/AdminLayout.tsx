@@ -22,6 +22,7 @@ import {
   MessageSquare,
   RotateCcw,
   ExternalLink,
+  Sparkles,
 } from 'lucide-react';
 
 interface NavGroup {
@@ -64,6 +65,7 @@ const NAV_GROUPS: NavGroup[] = [
     label: 'Storefront & Config',
     items: [
       { to: '/coupons', icon: Ticket, label: 'Coupons' },
+      { to: '/rewards', icon: Sparkles, label: 'Game & Rewards' },
       { to: '/settings', icon: Settings, label: 'Settings' },
     ],
   },

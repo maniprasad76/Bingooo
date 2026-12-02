@@ -68,19 +68,26 @@ export class CouponsService {
   }
 
   create(data: any) {
+    const rawMinOrder = data.minOrderValue ?? data.min_order_value;
+    const rawUsageLimit = data.usageLimit ?? data.max_uses;
+    const rawMaxDiscount = data.maxDiscount ?? data.max_discount;
+    const rawPerUserLimit = data.perUserLimit ?? data.per_user_limit;
+
     const coupon = {
       id: uuidv4(),
-      code: data.code.toUpperCase(),
-      type: data.type,
+      code: String(data.code || '').trim().toUpperCase(),
+      type: data.type === 'fixed' ? 'fixed' : 'percentage',
       value: Number(data.value),
-      min_order_value: data.minOrderValue ? Number(data.minOrderValue) : null,
-      max_discount: data.maxDiscount ? Number(data.maxDiscount) : null,
-      usage_limit: data.usageLimit ? Number(data.usageLimit) : null,
-      per_user_limit: data.perUserLimit ? Number(data.perUserLimit) : null,
+      min_order_value: rawMinOrder ? Number(rawMinOrder) : null,
+      max_discount: rawMaxDiscount ? Number(rawMaxDiscount) : null,
+      usage_limit: rawUsageLimit ? Number(rawUsageLimit) : null,
+      per_user_limit: rawPerUserLimit ? Number(rawPerUserLimit) : null,
       usage_count: 0,
-      starts_at: data.startsAt || null,
-      ends_at: data.endsAt || null,
+      starts_at: data.startsAt || data.starts_at || null,
+      ends_at: data.endsAt || data.expires_at || null,
       is_active: true,
+      reward_source: 'admin_promo',
+      reward_label: 'Store Promotional Code',
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
     };

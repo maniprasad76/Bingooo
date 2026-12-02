@@ -38,40 +38,13 @@ export function MobileNav() {
   const activeTab = getActiveTab();
 
   const navItems = [
-    {
-      id: 'home',
-      label: 'Home',
-      href: '/',
-      icon: Home,
-    },
-    {
-      id: 'shop',
-      label: 'Shop',
-      href: '/shop',
-      icon: LayoutGrid,
-    },
-    {
-      id: 'wishlist',
-      label: 'Wishlist',
-      href: '/wishlist',
-      icon: Heart,
-    },
-    {
-      id: 'bag',
-      label: 'Bag',
-      onClick: openDrawer,
-      icon: ShoppingBag,
-      badge: itemCount,
-    },
-    {
-      id: 'profile',
-      label: 'Account',
-      href: '/account',
-      icon: User,
-    },
+    { id: 'home', label: 'Home', href: '/', icon: Home },
+    { id: 'shop', label: 'Shop', href: '/shop', icon: LayoutGrid },
+    { id: 'wishlist', label: 'Wishlist', href: '/wishlist', icon: Heart },
+    { id: 'bag', label: 'Bag', onClick: openDrawer, icon: ShoppingBag, badge: itemCount },
+    { id: 'profile', label: 'Account', href: '/account', icon: User },
   ];
 
-  // When mobile menu drawer is open, hide global mobile nav
   if (mobileMenuOpen) {
     return null;
   }
@@ -82,41 +55,36 @@ export function MobileNav() {
       style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 12px)' }}
       aria-label="Mobile Navigation"
     >
-      <div className="pointer-events-auto h-14 w-full bg-[#0F3540]/95 backdrop-blur-xl border border-white/15 rounded-full px-2 py-1.5 flex items-center justify-between shadow-[0_16px_36px_rgba(15,53,64,0.35),0_2px_8px_rgba(0,0,0,0.2)] ring-1 ring-white/10">
+      <div className="pointer-events-auto h-14 w-full bg-white/95 backdrop-blur-xl border border-[#E5E5E5] rounded-full px-2 py-1.5 flex items-center justify-between shadow-[0_10px_28px_rgba(0,0,0,0.08)]">
         {navItems.map((item) => {
           const isActive = activeTab === item.id;
           const Icon = item.icon;
 
           const buttonContent = (
             <m.div
-              whileTap={{ scale: 0.86 }}
+              whileTap={{ scale: 0.9 }}
               className={cn(
-                'relative flex h-11 w-full items-center justify-center rounded-full transition-colors duration-200',
-                isActive ? 'text-white' : 'text-[#9E988F] hover:text-white'
+                'relative flex h-11 w-full items-center justify-center rounded-full transition-colors duration-150',
+                isActive ? 'text-[#111111]' : 'text-[#737373] hover:text-[#111111]'
               )}
             >
-              {/* Smooth active sliding capsule pill */}
               {isActive && (
                 <m.div
                   layoutId="mobile-nav-active-pill"
                   transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-white/12 border border-white/15 shadow-inner"
+                  className="absolute inset-0 rounded-full bg-[#F5F5F5] border border-[#E5E5E5]"
                 />
               )}
 
-              {/* Icon Container with Badge */}
               <div className="relative flex items-center justify-center">
                 <Icon
-                  size={20}
+                  size={19}
                   className={cn(
-                    'transition-all duration-200',
-                    isActive
-                      ? 'scale-110 stroke-[2.2]'
-                      : 'stroke-[1.8]'
+                    'transition-all duration-150',
+                    isActive ? 'stroke-[2.2]' : 'stroke-[1.75]'
                   )}
                 />
 
-                {/* Cart Badge with smooth pop animation */}
                 {item.id === 'bag' && (
                   <AnimatePresence>
                     {typeof item.badge === 'number' && item.badge > 0 && (
@@ -125,7 +93,7 @@ export function MobileNav() {
                         animate={{ scale: 1, opacity: 1 }}
                         exit={{ scale: 0, opacity: 0 }}
                         transition={{ type: 'spring', stiffness: 500, damping: 28 }}
-                        className="absolute -top-1.5 -right-2 flex h-[18px] min-w-[18px] px-1 items-center justify-center rounded-full bg-[#E6321C] text-[10px] font-black text-white font-mono shadow-[0_2px_8px_rgba(230,50,28,0.6)]"
+                        className="absolute -top-1.5 -right-2 flex h-[17px] min-w-[17px] px-1 items-center justify-center rounded-full bg-[#111111] text-[9px] font-bold text-white font-mono"
                       >
                         {item.badge > 99 ? '99+' : item.badge}
                       </m.span>
@@ -134,12 +102,11 @@ export function MobileNav() {
                 )}
               </div>
 
-              {/* Active Signal Red Micro-Dot */}
               {isActive && (
                 <m.span
-                  layoutId="mobile-nav-red-dot"
+                  layoutId="mobile-nav-dot"
                   transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-                  className="absolute bottom-1 w-1 h-1 rounded-full bg-[#E6321C] shadow-[0_0_6px_#E6321C]"
+                  className="absolute bottom-1 w-1 h-1 rounded-full bg-[#111111]"
                 />
               )}
             </m.div>
@@ -154,7 +121,7 @@ export function MobileNav() {
                   triggerHaptic('light');
                   item.onClick!();
                 }}
-                className="relative flex-1 h-full flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E6321C] focus-visible:ring-offset-1 focus-visible:ring-offset-[#171717] rounded-full"
+                className="relative flex-1 h-full flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-full"
                 aria-label={item.label}
                 title={item.label}
               >
@@ -168,7 +135,7 @@ export function MobileNav() {
               key={item.id}
               to={item.href!}
               onClick={() => triggerHaptic('selection')}
-              className="relative flex-1 h-full flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E6321C] focus-visible:ring-offset-1 focus-visible:ring-offset-[#171717] rounded-full"
+              className="relative flex-1 h-full flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-full"
               aria-label={item.label}
               title={item.label}
               aria-current={isActive ? 'page' : undefined}
@@ -181,5 +148,3 @@ export function MobileNav() {
     </nav>
   );
 }
-
-

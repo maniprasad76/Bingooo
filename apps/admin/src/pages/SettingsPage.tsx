@@ -78,35 +78,35 @@ export function SettingsPage() {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <div className="border-b-2 border-[#171717] pb-4">
-        <h1 className="text-2xl font-black uppercase tracking-tight text-[#171717] font-sans flex items-center gap-2">
-          <Settings size={22} className="text-[#E6321C]" /> Store Settings
+      <div className="border-b-2 border-[#111111] pb-4">
+        <h1 className="text-2xl font-black uppercase tracking-tight text-[#111111] font-sans flex items-center gap-2">
+          <Settings size={22} className="text-[#111111]" /> Store Settings
         </h1>
-        <p className="text-xs text-[#171717]/70 mt-1 font-medium">
+        <p className="text-xs text-[#111111]/70 mt-1 font-medium">
           Configure operations, payment rules, and store policies.
         </p>
       </div>
 
       {success && (
-        <div className="flex items-center gap-2 bg-emerald-100 p-3.5 text-emerald-950 border-2 border-[#171717] text-xs font-bold shadow-[2px_2px_0px_#171717]">
+        <div className="flex items-center gap-2 bg-emerald-100 p-3.5 text-emerald-950 border-2 border-[#111111] text-xs font-bold shadow-[2px_2px_0px_#111111]">
           <CheckCircle size={16} className="text-emerald-800" />
           <span>{success}</span>
         </div>
       )}
 
       {error && (
-        <div className="flex items-center gap-2 bg-rose-100 p-3.5 text-rose-950 border-2 border-[#171717] text-xs font-bold shadow-[2px_2px_0px_#171717]">
-          <AlertCircle size={16} className="text-[#E6321C]" />
+        <div className="flex items-center gap-2 bg-rose-100 p-3.5 text-rose-950 border-2 border-[#111111] text-xs font-bold shadow-[2px_2px_0px_#111111]">
+          <AlertCircle size={16} className="text-[#111111]" />
           <span>{error}</span>
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Store Profile */}
-        <div className="bg-white border-2 border-[#171717] p-6 space-y-4 shadow-[4px_4px_0px_#171717]">
-          <div className="flex items-center gap-2 pb-3 border-b-2 border-[#171717]">
-            <Store size={18} className="text-[#E6321C]" />
-            <h2 className="text-xs font-black uppercase tracking-widest text-[#171717]">General Store Information</h2>
+        <div className="bg-white border-2 border-[#111111] p-6 space-y-4 shadow-[4px_4px_0px_#111111]">
+          <div className="flex items-center gap-2 pb-3 border-b-2 border-[#111111]">
+            <Store size={18} className="text-[#111111]" />
+            <h2 className="text-xs font-black uppercase tracking-widest text-[#111111]">General Store Information</h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -166,21 +166,21 @@ export function SettingsPage() {
         </div>
 
         {/* Payments & Prepaid Policy */}
-        <div className="bg-white border-2 border-[#171717] p-6 space-y-4 shadow-[4px_4px_0px_#171717]">
-          <div className="flex items-center gap-2 pb-3 border-b-2 border-[#171717]">
-            <CreditCard size={18} className="text-[#E6321C]" />
-            <h2 className="text-xs font-black uppercase tracking-widest text-[#171717]">Payments & Prepaid Policy</h2>
+        <div className="bg-white border-2 border-[#111111] p-6 space-y-4 shadow-[4px_4px_0px_#111111]">
+          <div className="flex items-center gap-2 pb-3 border-b-2 border-[#111111]">
+            <CreditCard size={18} className="text-[#111111]" />
+            <h2 className="text-xs font-black uppercase tracking-widest text-[#111111]">Payments & Prepaid Policy</h2>
           </div>
 
-          <div className="p-3.5 border-2 border-[#171717] bg-[#F7EEDB] text-xs text-[#171717] font-medium leading-relaxed shadow-[2px_2px_0px_#171717]">
+          <div className="p-3.5 border-2 border-[#111111] bg-[#FFFFFF] text-xs text-[#111111] font-medium leading-relaxed shadow-[2px_2px_0px_#111111]">
             Bingooo operates exclusively on a 100% secure prepaid architecture (Razorpay UPI, Cards, NetBanking). Cash on Delivery (COD) is permanently disabled across the storefront.
           </div>
 
           <div className="grid grid-cols-1 gap-4">
-            <div className="flex items-center justify-between p-4 border-2 border-[#171717] bg-white shadow-[2px_2px_0px_#171717]">
+            <div className="flex items-center justify-between p-4 border-2 border-[#111111] bg-white shadow-[2px_2px_0px_#111111]">
               <div>
-                <p className="text-xs font-black uppercase text-[#171717]">Prepaid Discount (%)</p>
-                <p className="text-[11px] text-[#171717]/70 font-medium">Flat percentage discount for customers who pay online (UPI / Cards)</p>
+                <p className="text-xs font-black uppercase text-[#111111]">Prepaid Discount (%)</p>
+                <p className="text-[11px] text-[#111111]/70 font-medium">Flat percentage discount for customers who pay online (UPI / Cards)</p>
               </div>
               <input
                 type="number"
@@ -196,10 +196,10 @@ export function SettingsPage() {
         </div>
 
         {/* Shipping & Logistics */}
-        <div className="bg-white border-2 border-[#171717] p-6 space-y-4 shadow-[4px_4px_0px_#171717]">
-          <div className="flex items-center gap-2 pb-3 border-b-2 border-[#171717]">
-            <Truck size={18} className="text-[#E6321C]" />
-            <h2 className="text-xs font-black uppercase tracking-widest text-[#171717]">Shipping & Fulfillment Policies</h2>
+        <div className="bg-white border-2 border-[#111111] p-6 space-y-4 shadow-[4px_4px_0px_#111111]">
+          <div className="flex items-center gap-2 pb-3 border-b-2 border-[#111111]">
+            <Truck size={18} className="text-[#111111]" />
+            <h2 className="text-xs font-black uppercase tracking-widest text-[#111111]">Shipping & Fulfillment Policies</h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

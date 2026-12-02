@@ -51,12 +51,12 @@ export function generateOrganizationSchema() {
     '@type': 'ClothingStore',
     '@id': `${SITE_URL}/#organization`,
     name: BRAND_NAME,
-    alternateName: ['Bingooo Menswear', 'Bingooo Streetwear', 'Bingooo Clothing India'],
+    alternateName: ['Bingooo Apparel', 'Bingooo Streetwear', 'Bingooo Clothing India'],
     url: SITE_URL,
     logo: `${SITE_URL}/brand-logo.png`,
     image: `${SITE_URL}/brand-logo.png`,
     description:
-      'Contemporary Indian luxury menswear crafted with 240 to 280 GSM heavyweight cotton and bespoke custom apparel.',
+      'Contemporary Indian luxury streetwear crafted with 240 to 280 GSM heavyweight cotton and bespoke custom apparel.',
     keywords:
       'oversized t-shirts for men, 240 gsm oversized t shirt, heavyweight streetwear india, custom oversized t shirt printing india, drop shoulder t-shirt, 380 gsm fleece hoodie',
     knowsAbout: [
@@ -119,7 +119,7 @@ export function generateWebSiteSchema() {
     '@id': `${SITE_URL}/#website`,
     url: SITE_URL,
     name: BRAND_NAME,
-    alternateName: ['Bingooo Menswear', 'Bingooo Streetwear', 'Bingooo Clothing India'],
+    alternateName: ['Bingooo Apparel', 'Bingooo Streetwear', 'Bingooo Clothing India'],
     keywords:
       'oversized t-shirts for men, 240 gsm oversized t shirt, heavyweight streetwear india, custom t-shirt printing india, drop shoulder t-shirt',
     potentialAction: {

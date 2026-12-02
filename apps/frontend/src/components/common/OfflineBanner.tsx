@@ -27,11 +27,11 @@ export function OfflineBanner() {
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: 'auto', opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="bg-[#0F3540] text-[#F7EEDB] border-b border-white/10 px-4 py-2 text-xs font-medium flex items-center justify-center gap-2 z-50 sticky top-0"
+          transition={{ duration: 0.25 }}
+          className="bg-[#111111] text-white border-b border-neutral-800 px-4 py-2 text-xs font-medium flex items-center justify-center gap-2 z-50 sticky top-0"
         >
-          <WifiOff size={14} className="text-[#E6321C] shrink-0 animate-pulse" />
-          <span>You are currently offline. Showing cached atelier collection.</span>
+          <WifiOff size={14} className="shrink-0" />
+          <span>You are currently offline. Showing cached collection.</span>
         </m.div>
       )}
 
@@ -40,11 +40,11 @@ export function OfflineBanner() {
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: 'auto', opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="bg-[#238636] text-white px-4 py-2 text-xs font-mono flex items-center justify-center gap-2 z-50 sticky top-0"
+          transition={{ duration: 0.25 }}
+          className="bg-[#262626] text-white px-4 py-2 text-xs font-mono flex items-center justify-center gap-2 z-50 sticky top-0"
         >
           <Wifi size={14} className="shrink-0" />
-          <span>Back online! Synchronized with latest releases.</span>
+          <span>Back online. Synced latest catalog.</span>
         </m.div>
       )}
     </AnimatePresence>

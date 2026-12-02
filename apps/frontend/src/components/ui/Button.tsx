@@ -17,22 +17,22 @@ interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'> {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#0F3540] text-white hover:bg-[#0B2831] border border-[#0F3540] shadow-sm hover:shadow-md',
+    'bg-[#111111] text-white hover:bg-[#262626] border border-[#111111] shadow-xs',
   secondary:
-    'bg-white text-[#171717] border border-[#DDD3C5] hover:bg-[#FAF6EE] hover:border-[#0F3540] shadow-sm',
+    'bg-white text-[#111111] border border-[#E5E5E5] hover:bg-[#F5F5F5] hover:border-[#111111]',
   outline:
-    'border border-[#0F3540] text-[#0F3540] bg-transparent hover:bg-[#0F3540] hover:text-white',
+    'border border-[#111111] text-[#111111] bg-transparent hover:bg-[#111111] hover:text-white',
   ghost:
-    'text-[#171717] hover:text-[#0F3540] hover:bg-[#0F3540]/5',
+    'text-[#111111] hover:bg-[#F5F5F5]',
   danger:
-    'bg-[#E6321C] text-white border border-[#E6321C] shadow-sm hover:bg-[#c52613]',
+    'bg-[#111111] text-white border border-[#111111] hover:bg-[#262626]',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'h-8 px-4 text-xs font-bold gap-1.5 rounded-full',
-  md: 'h-10 px-5 text-xs font-bold gap-2 rounded-full',
-  lg: 'h-11 px-6 text-[13px] font-bold gap-2 rounded-full',
-  xl: 'h-12 sm:h-[52px] px-7 text-sm font-bold gap-2.5 rounded-full',
+  sm: 'h-8 px-4 text-xs font-semibold gap-1.5 rounded-full',
+  md: 'h-10 px-5 text-xs font-semibold gap-2 rounded-full',
+  lg: 'h-11 px-6 text-[13px] font-semibold gap-2 rounded-full',
+  xl: 'h-12 sm:h-[50px] px-7 text-sm font-semibold gap-2.5 rounded-full',
 };
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -58,18 +58,18 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         whileHover={
           disabled || loading || !animateInteraction
             ? undefined
-            : (whileHover ?? { scale: 1.015 })
+            : (whileHover ?? { scale: 1.01 })
         }
         whileTap={
           disabled || loading || !animateInteraction
             ? undefined
-            : (whileTap ?? { scale: 0.975 })
+            : (whileTap ?? { scale: 0.98 })
         }
         transition={{ type: 'spring', stiffness: 450, damping: 25 }}
         className={cn(
           'inline-flex items-center justify-center font-sans font-semibold tracking-wide',
-          'transition-colors duration-200',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6321C]',
+          'transition-colors duration-150',
+          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]',
           'disabled:opacity-50 disabled:pointer-events-none',
           variantStyles[variant],
           sizeStyles[size],

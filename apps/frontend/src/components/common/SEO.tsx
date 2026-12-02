@@ -22,7 +22,7 @@ const DEFAULT_TITLE = "Bingooo® — Oversized T-Shirts for Men (240 GSM) & Luxu
 const DEFAULT_DESCRIPTION =
   "Shop India's premier 240–280 GSM heavyweight oversized t-shirts for men & streetwear. 100% super-combed cotton, drop-shoulder fit, custom printing studio. 100% secure prepaid checkout & free delivery across India.";
 const DEFAULT_KEYWORDS =
-  "oversized t-shirts for men, 240 gsm oversized t shirt, heavyweight t shirt india, drop shoulder t shirt, luxury streetwear india, custom oversized t shirt printing india, streetwear brand india, boxy fit t shirt men, 100 combed cotton oversized tee, bingooo menswear";
+  "oversized t-shirts, 240 gsm oversized t shirt, heavyweight t shirt india, drop shoulder t shirt, luxury streetwear india, custom oversized t shirt printing india, streetwear brand india, boxy fit t shirt, 100 combed cotton oversized tee, bingooo";
 const DEFAULT_IMAGE = '/brand-logo.png';
 const BASE_URL = SITE_URL;
 
@@ -130,7 +130,7 @@ function useSEO({
       ogImage.startsWith('http') ? ogImage : `${BASE_URL}${ogImage}`
     );
     setMetaTag('property', 'og:url', resolvedCanonical);
-    setMetaTag('property', 'og:site_name', 'Bingooo Men\'s Wear');
+    setMetaTag('property', 'og:site_name', 'Bingooo');
     setMetaTag('property', 'og:locale', 'en_IN');
 
     // Twitter card tags
@@ -239,7 +239,7 @@ export function SEO(props: SEOProps) {
       <meta property="og:type" content={props.ogType || 'website'} />
       <meta property="og:image" content={fullImg} />
       <meta property="og:url" content={resolvedCanonical} />
-      <meta property="og:site_name" content="Bingooo Men's Wear" />
+      <meta property="og:site_name" content="Bingooo" />
       <meta property="og:locale" content="en_IN" />
       {props.ogType === 'product' && props.productPrice && (
         <>

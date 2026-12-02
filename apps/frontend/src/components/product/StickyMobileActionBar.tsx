@@ -34,15 +34,7 @@ export function StickyMobileActionBar({
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      // Show when scrolled past 350px
-      if (window.scrollY > 350) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-
+    const handleScroll = () => setIsVisible(window.scrollY > 350);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -59,32 +51,29 @@ export function StickyMobileActionBar({
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 80, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-          className="fixed bottom-0 left-0 right-0 z-40 bg-[#FAF6EE]/95 backdrop-blur-md border-t border-[#DDD3C5] px-4 py-2.5 flex items-center justify-between gap-3 shadow-lg md:hidden"
+          className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E5E5E5] px-4 py-2.5 flex items-center justify-between gap-3 shadow-lg md:hidden"
         >
-          {/* Mini info */}
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             {image ? (
               <img
                 src={image}
                 alt={title}
                 loading="lazy"
-                className="w-10 h-10 rounded-lg object-cover bg-[#EDE0CC] shrink-0 border border-[#DDD3C5]"
+                className="w-10 h-10 rounded-lg object-cover bg-[#F5F5F5] shrink-0 border border-[#E5E5E5]"
               />
             ) : (
-              <div className="w-10 h-10 rounded-lg bg-[#EDE0CC] shrink-0 border border-[#DDD3C5] flex items-center justify-center font-mono text-[9px] font-bold text-[#0F3540]">
+              <div className="w-10 h-10 rounded-lg bg-[#F5F5F5] shrink-0 border border-[#E5E5E5] flex items-center justify-center font-mono text-[9px] font-bold text-[#111111]">
                 B.
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <h4 className="text-xs font-bold text-[#171717] truncate">
-                {title}
-              </h4>
+              <h4 className="text-xs font-semibold text-[#111111] truncate">{title}</h4>
               <div className="flex items-center gap-1.5 text-[11px]">
-                <span className="font-mono font-bold text-[#E6321C]">
+                <span className="font-mono font-bold text-[#111111]">
                   {typeof price === 'number' ? `₹${price}` : price}
                 </span>
                 {selectedSize && (
-                  <span className="font-mono text-[9px] font-bold uppercase px-1.5 py-0.2 rounded bg-white text-[#0F3540] border border-[#DDD3C5]">
+                  <span className="font-mono text-[9px] font-semibold uppercase px-1.5 rounded bg-[#F5F5F5] text-[#111111] border border-[#E5E5E5]">
                     {selectedSize}
                   </span>
                 )}
@@ -92,7 +81,6 @@ export function StickyMobileActionBar({
             </div>
           </div>
 
-          {/* Actions */}
           <div className="flex items-center gap-2 shrink-0">
             {onShareWhatsApp && (
               <button
@@ -101,7 +89,7 @@ export function StickyMobileActionBar({
                   triggerHaptic('light');
                   onShareWhatsApp();
                 }}
-                className="w-10 h-10 rounded-full border border-[#DDD3C5] bg-white text-[#25D366] grid place-items-center transition-all hover:bg-[#25D366] hover:text-white cursor-pointer"
+                className="w-10 h-10 rounded-full border border-[#E5E5E5] bg-white text-[#111111] grid place-items-center transition-all hover:bg-[#111111] hover:text-white cursor-pointer"
                 aria-label="Share via WhatsApp"
                 title="Share via WhatsApp"
               >
@@ -115,13 +103,13 @@ export function StickyMobileActionBar({
                 triggerHaptic('light');
                 onToggleWishlist();
               }}
-              className="w-10 h-10 rounded-full border border-[#DDD3C5] bg-white grid place-items-center transition-all hover:border-[#E6321C] cursor-pointer"
+              className="w-10 h-10 rounded-full border border-[#E5E5E5] bg-white grid place-items-center transition-all hover:border-[#111111] cursor-pointer"
               aria-label="Toggle wishlist"
               title={inWishlist ? 'Remove from wishlist' : 'Save to wishlist'}
             >
               <Heart
-                size={16}
-                className={inWishlist ? 'fill-[#E6321C] text-[#E6321C]' : 'text-[#171717]'}
+                size={15}
+                className={inWishlist ? 'fill-[#111111] text-[#111111]' : 'text-[#111111]'}
               />
             </button>
 
@@ -132,9 +120,9 @@ export function StickyMobileActionBar({
                 triggerHaptic('medium');
                 onAddToCart();
               }}
-              className="px-4 h-10 rounded-full text-xs font-bold whitespace-nowrap bg-[#0F3540] hover:bg-[#0B2831] text-white shadow-sm flex items-center gap-1.5 cursor-pointer"
+              className="px-4 h-10 rounded-full text-xs font-semibold whitespace-nowrap bg-[#111111] hover:bg-[#262626] text-white flex items-center gap-1.5 cursor-pointer"
             >
-              <ShoppingBag size={13} strokeWidth={2.5} />
+              <ShoppingBag size={13} strokeWidth={2.2} />
               <span>Add to Bag</span>
             </button>
           </div>

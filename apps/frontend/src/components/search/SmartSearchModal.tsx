@@ -204,7 +204,7 @@ export function SmartSearchModal() {
       <span>
         {parts.map((part, i) =>
           part.toLowerCase() === query.toLowerCase() ? (
-            <span key={i} className="text-[#E6321C] font-extrabold bg-[#E6321C]/10 px-0.5 rounded">
+            <span key={i} className="text-[#111111] font-extrabold bg-[#111111]/10 px-0.5 rounded">
               {part}
             </span>
           ) : (
@@ -245,7 +245,7 @@ export function SmartSearchModal() {
             <div className="relative flex items-center px-4 py-3.5 sm:px-6 sm:py-4 border-b border-[#E5E5E5] bg-white">
               <Search
                 size={20}
-                className={`mr-3 shrink-0 transition-colors ${isLoading ? 'text-[#E6321C] animate-pulse' : 'text-[#0A0A0A]'
+                className={`mr-3 shrink-0 transition-colors ${isLoading ? 'text-[#111111] animate-pulse' : 'text-[#0A0A0A]'
                   }`}
               />
               <input
@@ -266,7 +266,7 @@ export function SmartSearchModal() {
                     setInputQuery('');
                     inputRef.current?.focus();
                   }}
-                  className="p-1.5 rounded-lg border border-[#E5E5E5] text-[#0A0A0A] hover:bg-[#E6321C] hover:text-white hover:border-[#E6321C] transition-colors mr-1.5"
+                  className="p-1.5 rounded-lg border border-[#E5E5E5] text-[#0A0A0A] hover:bg-[#111111] hover:text-white hover:border-[#111111] transition-colors mr-1.5"
                   aria-label="Clear search input"
                 >
                   <X size={15} />
@@ -286,7 +286,7 @@ export function SmartSearchModal() {
               <button
                 type="button"
                 onClick={closeSearchModal}
-                className="sm:hidden p-1 text-[#0A0A0A] hover:text-[#E6321C]"
+                className="sm:hidden p-1 text-[#0A0A0A] hover:text-[#111111]"
                 aria-label="Close search"
               >
                 <X size={20} />
@@ -301,7 +301,7 @@ export function SmartSearchModal() {
               {/* If user is typing and results are loading */}
               {isLoading && (
                 <div className="p-8 text-center">
-                  <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-[#E6321C] border-t-transparent mb-2" />
+                  <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-[#111111] border-t-transparent mb-2" />
                   <p className="text-xs font-medium text-[#525252]">
                     Searching Atelier archives for "{debouncedQuery}"...
                   </p>
@@ -362,14 +362,14 @@ export function SmartSearchModal() {
                                 {gsm}
                               </span>
                               {(product.customization_enabled ?? product.customizationEnabled) && (
-                                <span className="hidden sm:inline-flex items-center gap-0.5 text-[9px] font-bold text-[#E6321C]">
+                                <span className="hidden sm:inline-flex items-center gap-0.5 text-[9px] font-bold text-[#111111]">
                                   <Sparkles size={10} />
                                   Studio
                                 </span>
                               )}
                             </div>
 
-                            <h4 className="text-xs sm:text-sm font-bold text-[#0A0A0A] group-hover:text-[#E6321C] transition-colors truncate">
+                            <h4 className="text-xs sm:text-sm font-bold text-[#0A0A0A] group-hover:text-[#111111] transition-colors truncate">
                               {highlightMatch(product.title, debouncedQuery)}
                             </h4>
 
@@ -387,12 +387,12 @@ export function SmartSearchModal() {
                         </div>
 
                         <div className="flex items-center gap-2 pl-2 shrink-0">
-                          <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-[#E6321C] opacity-0 group-hover:opacity-100 transition-opacity">
+                          <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-[#111111] opacity-0 group-hover:opacity-100 transition-opacity">
                             View <ArrowRight size={12} />
                           </span>
                           <ChevronRight
                             size={16}
-                            className="text-[#525252] group-hover:text-[#E6321C] transition-colors sm:hidden"
+                            className="text-[#525252] group-hover:text-[#111111] transition-colors sm:hidden"
                           />
                         </div>
                       </m.div>
@@ -404,7 +404,7 @@ export function SmartSearchModal() {
               {/* No Results Fallback */}
               {!isLoading && isSearching && products.length === 0 && (
                 <div className="p-8 sm:p-12 text-center">
-                  <div className="h-12 w-12 rounded-full bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center mx-auto mb-3 text-[#E6321C]">
+                  <div className="h-12 w-12 rounded-full bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center mx-auto mb-3 text-[#111111]">
                     <Shirt size={24} />
                   </div>
                   <h3 className="text-sm sm:text-base font-extrabold uppercase tracking-tight text-[#0A0A0A]">
@@ -420,7 +420,7 @@ export function SmartSearchModal() {
                         closeSearchModal();
                         navigate('/shop');
                       }}
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0F3540] text-white text-xs font-semibold hover:bg-[#0B2831] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#111111] text-white text-xs font-semibold hover:bg-[#262626] transition-colors"
                     >
                       Browse All Garments
                     </button>
@@ -435,12 +435,12 @@ export function SmartSearchModal() {
                   {recentSearches.length > 0 && (
                     <div>
                       <div className="flex items-center justify-between mb-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#0A0A0A]">
-                        <span className="flex items-center gap-1.5 before:content-[''] before:w-2.5 before:h-[2px] before:bg-[#E6321C]">
+                        <span className="flex items-center gap-1.5 before:content-[''] before:w-2.5 before:h-[2px] before:bg-[#111111]">
                           Recent Searches
                         </span>
                         <button
                           onClick={clearAllRecent}
-                          className="text-[10px] text-[#525252] hover:text-[#E6321C] underline uppercase font-mono transition-colors"
+                          className="text-[10px] text-[#525252] hover:text-[#111111] underline uppercase font-mono transition-colors"
                         >
                           Clear
                         </button>
@@ -451,7 +451,7 @@ export function SmartSearchModal() {
                           <div
                             key={term}
                             onClick={() => handleSearchTagClick(term)}
-                            className="group flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF6EE] border border-[#DDD3C5] text-[10px] font-bold uppercase tracking-wider text-[#0F3540] hover:bg-[#0F3540] hover:text-white hover:border-[#0F3540] cursor-pointer transition-colors"
+                            className="group flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAFAFA] border border-[#E5E5E5] text-[10px] font-bold uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-white hover:border-[#111111] cursor-pointer transition-colors"
                           >
                             <span>{term}</span>
                             <button
@@ -469,7 +469,7 @@ export function SmartSearchModal() {
 
                   {/* Trending Atelier Searches */}
                   <div>
-                    <div className="flex items-center gap-1.5 mb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[#0A0A0A] before:content-[''] before:w-2.5 before:h-[2px] before:bg-[#E6321C]">
+                    <div className="flex items-center gap-1.5 mb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[#0A0A0A] before:content-[''] before:w-2.5 before:h-[2px] before:bg-[#111111]">
                       Trending Cuts & Fabrics
                     </div>
 
@@ -479,7 +479,7 @@ export function SmartSearchModal() {
                           key={tag.label}
                           type="button"
                           onClick={() => handleSearchTagClick(tag.query)}
-                          className="px-3.5 py-1.5 rounded-full bg-[#FAF6EE] border border-[#DDD3C5] text-[10px] font-bold uppercase tracking-wider text-[#0F3540] hover:bg-[#0F3540] hover:text-white hover:border-[#0F3540] transition-all cursor-pointer"
+                          className="px-3.5 py-1.5 rounded-full bg-[#FAFAFA] border border-[#E5E5E5] text-[10px] font-bold uppercase tracking-wider text-[#111111] hover:bg-[#111111] hover:text-white hover:border-[#111111] transition-all cursor-pointer"
                         >
                           {tag.label}
                         </button>
@@ -489,7 +489,7 @@ export function SmartSearchModal() {
 
                   {/* Curated Category Shortcuts */}
                   <div>
-                    <div className="flex items-center gap-1.5 mb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[#0A0A0A] before:content-[''] before:w-2.5 before:h-[2px] before:bg-[#E6321C]">
+                    <div className="flex items-center gap-1.5 mb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[#0A0A0A] before:content-[''] before:w-2.5 before:h-[2px] before:bg-[#111111]">
                       Browse by Category
                     </div>
 
@@ -506,7 +506,7 @@ export function SmartSearchModal() {
                               navigate(`/category/${cat.slug}`);
                             }
                           }}
-                          className="flex flex-col items-start p-3.5 rounded-xl bg-[#FAF6EE] border border-[#DDD3C5] hover:bg-[#0F3540] hover:border-[#0F3540] transition-all text-left group cursor-pointer"
+                          className="flex flex-col items-start p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:bg-[#111111] hover:border-[#111111] transition-all text-left group cursor-pointer"
                         >
                           <span className="text-[11px] font-bold uppercase tracking-wider text-[#0A0A0A] group-hover:text-white transition-colors">
                             {cat.name}
@@ -527,7 +527,7 @@ export function SmartSearchModal() {
               <button
                 type="button"
                 onClick={handleViewAllInShop}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A] hover:text-[#E6321C] transition-colors cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A] hover:text-[#111111] transition-colors cursor-pointer"
               >
                 <span>
                   {inputQuery.trim()

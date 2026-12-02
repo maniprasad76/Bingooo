@@ -98,13 +98,14 @@ const icons = {
 };
 
 const typeStyles = {
-  success: 'border border-[#238636]/30 bg-[#FAF6EE] text-[#238636] shadow-lg',
-  error: 'border border-[#E6321C]/35 bg-[#FDF0EE] text-[#E6321C] shadow-lg',
-  info: 'border border-[#DDD3C5] bg-white text-[#0F3540] shadow-lg',
+  success: 'border border-[#111111] bg-white text-[#111111] shadow-lg',
+  error: 'border border-[#111111] bg-[#111111] text-white shadow-lg',
+  info: 'border border-[#E5E5E5] bg-white text-[#111111] shadow-lg',
 };
 
 function ToastItem({ toast, onRemove }: { toast: ToastItemData; onRemove: (id: string) => void }) {
   const Icon = icons[toast.type];
+  const isError = toast.type === 'error';
 
   useEffect(() => {
     if (toast.duration && toast.duration > 0) {
@@ -128,33 +129,38 @@ function ToastItem({ toast, onRemove }: { toast: ToastItemData; onRemove: (id: s
       exit={{ opacity: 0, y: 8, scale: 0.96 }}
       transition={{ duration: 0.2 }}
       className={cn(
-        'flex items-center gap-3 rounded-2xl px-4 py-3 select-none',
+        'flex items-center gap-3 rounded-xl px-4 py-3 select-none',
         'w-[calc(100vw-2rem)] sm:w-auto sm:min-w-[300px] max-w-md',
         typeStyles[toast.type],
       )}
       role="alert"
     >
-      <Icon size={18} className="shrink-0" />
+      <Icon size={17} className="shrink-0" />
       <div className="flex-1 min-w-0">
-        <p className="text-xs font-bold text-[#171717] leading-snug">{toast.title}</p>
+        <p className={cn('text-xs font-semibold leading-snug', isError ? 'text-white' : 'text-[#111111]')}>
+          {toast.title}
+        </p>
         {toast.description && (
-          <p className="text-[11px] font-medium text-[#6F6A63] mt-0.5 leading-snug">{toast.description}</p>
+          <p className={cn('text-[11px] font-medium mt-0.5 leading-snug', isError ? 'text-neutral-300' : 'text-[#737373]')}>
+            {toast.description}
+          </p>
         )}
       </div>
 
-      {/* Undo Action Button */}
       {toast.onUndo && (
         <button
           type="button"
           onClick={handleUndo}
-          className="inline-flex items-center gap-1 rounded-full bg-[#0F3540] text-white hover:bg-[#0B2831] px-3 py-1 text-[10px] font-bold tracking-wide transition-colors shrink-0 shadow-xs"
+          className={cn(
+            'inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10px] font-semibold tracking-wide transition-colors shrink-0',
+            isError ? 'bg-white text-[#111111] hover:bg-neutral-200' : 'bg-[#111111] text-white hover:bg-[#262626]'
+          )}
         >
           <Undo2 size={12} />
           <span>{toast.undoLabel || 'Undo'}</span>
         </button>
       )}
 
-      {/* Custom Action Button */}
       {toast.action && !toast.onUndo && (
         <button
           type="button"
@@ -162,7 +168,12 @@ function ToastItem({ toast, onRemove }: { toast: ToastItemData; onRemove: (id: s
             toast.action?.onClick();
             onRemove(toast.id);
           }}
-          className="rounded-full border border-[#DDD3C5] bg-white px-3 py-1 text-[10px] font-bold tracking-wide text-[#0F3540] hover:bg-[#FAF6EE] transition-colors shrink-0"
+          className={cn(
+            'rounded-full border px-3 py-1 text-[10px] font-semibold tracking-wide transition-colors shrink-0',
+            isError
+              ? 'border-white/30 bg-neutral-900 text-white hover:bg-white hover:text-[#111111]'
+              : 'border-[#E5E5E5] bg-white text-[#111111] hover:bg-[#F5F5F5]'
+          )}
         >
           {toast.action.label}
         </button>
@@ -170,7 +181,10 @@ function ToastItem({ toast, onRemove }: { toast: ToastItemData; onRemove: (id: s
 
       <button
         onClick={() => onRemove(toast.id)}
-        className="shrink-0 rounded-full p-1 text-[#6F6A63] hover:text-[#171717] hover:bg-black/5 transition-colors"
+        className={cn(
+          'shrink-0 rounded-full p-1 transition-colors',
+          isError ? 'text-neutral-400 hover:text-white hover:bg-white/10' : 'text-[#737373] hover:text-[#111111] hover:bg-black/5'
+        )}
         aria-label="Dismiss"
       >
         <X size={14} />

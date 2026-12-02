@@ -1,8 +1,5 @@
 import { useEffect, useRef } from 'react';
 
-// A passive scroll listener writes one transform per frame; a short CSS
-// transition smooths it. Keeps framer-motion's scroll and spring engine out of
-// the first page load.
 export function ScrollProgressBar() {
   const barRef = useRef<HTMLDivElement>(null);
 
@@ -32,7 +29,7 @@ export function ScrollProgressBar() {
     <div
       ref={barRef}
       style={{ transform: 'scaleX(0)' }}
-      className="fixed top-0 left-0 right-0 h-[3px] bg-[#E6321C] origin-left z-[55] shadow-xs transition-transform duration-100 ease-out"
+      className="fixed top-0 left-0 right-0 h-[2px] bg-[#111111] origin-left z-[55] transition-transform duration-100 ease-out"
       aria-hidden="true"
     />
   );

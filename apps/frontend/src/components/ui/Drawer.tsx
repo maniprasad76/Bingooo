@@ -78,26 +78,25 @@ export function Drawer({
           {/* Drawer panel */}
           <m.div
             className={cn(
-              'fixed top-0 z-50 h-full w-full bg-[#FAF6EE] flex flex-col shadow-2xl',
-              drawerSide === 'right' ? 'right-0 border-l border-[#DDD3C5]' : 'left-0 border-r border-[#DDD3C5]',
+              'fixed top-0 z-50 h-full w-full bg-white flex flex-col shadow-2xl',
+              drawerSide === 'right' ? 'right-0 border-l border-[#E5E5E5]' : 'left-0 border-r border-[#E5E5E5]',
               sizeClasses[size],
               className,
             )}
             initial={slideFrom}
             animate={slideTo}
             exit={slideFrom}
-            transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+            transition={{ duration: 0.25, ease: [0.32, 0.72, 0, 1] }}
             role="dialog"
             aria-modal="true"
             aria-label={title || 'Drawer'}
           >
-            {/* Header */}
             {title && (
-              <div className="flex items-center justify-between border-b border-[#DDD3C5] bg-[#FAF6EE] px-5 py-4 shrink-0">
-                <h2 className="font-script text-[22px] text-[#0F3540] leading-none">{title}</h2>
+              <div className="flex items-center justify-between border-b border-[#E5E5E5] bg-white px-5 py-4 shrink-0">
+                <h2 className="font-heading font-bold text-lg text-[#111111] leading-none">{title}</h2>
                 <button
                   onClick={onClose}
-                  className="rounded-full border border-[#DDD3C5] bg-white p-1.5 text-[#171717] hover:bg-[#0F3540] hover:text-white hover:border-[#0F3540] transition-colors cursor-pointer"
+                  className="rounded-full border border-[#E5E5E5] bg-white p-1.5 text-[#111111] hover:bg-[#111111] hover:text-white hover:border-[#111111] transition-colors cursor-pointer"
                   aria-label="Close"
                 >
                   <X size={18} />

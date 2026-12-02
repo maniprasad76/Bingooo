@@ -108,21 +108,21 @@ export function ReviewsPage() {
   return (
     <div className="space-y-6">
       {/* Editorial Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b-2 border-[#171717] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b-2 border-[#111111] pb-4">
         <div>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] bg-[#171717] text-white px-2 py-0.5">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] bg-[#111111] text-white px-2 py-0.5">
               PATRON FEEDBACK
             </span>
-            <span className="text-[#171717]/40 font-mono">•</span>
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#171717]/70">
+            <span className="text-[#111111]/40 font-mono">•</span>
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#111111]/70">
               {reviews.length} TOTAL TESTIMONIALS
             </span>
           </div>
-          <h1 className="text-2xl font-black uppercase tracking-tight text-[#171717] font-sans mt-1">
+          <h1 className="text-2xl font-black uppercase tracking-tight text-[#111111] font-sans mt-1">
             Reviews Moderation
           </h1>
-          <p className="text-xs text-[#171717]/70 mt-0.5 font-medium">
+          <p className="text-xs text-[#111111]/70 mt-0.5 font-medium">
             Moderate buyer feedback, verify purchases, and showcase verified customer testimonials.
           </p>
         </div>
@@ -140,32 +140,32 @@ export function ReviewsPage() {
 
       {/* Bauhaus Bento Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="bg-white border-2 border-[#171717] p-4 shadow-[4px_4px_0px_#171717]">
+        <div className="bg-white border-2 border-[#111111] p-4 shadow-[4px_4px_0px_#111111]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold uppercase text-[#171717]/70 tracking-wider">Store Score</span>
-            <div className="w-8 h-8 border-2 border-[#171717] bg-amber-100 flex items-center justify-center text-amber-700 shadow-[2px_2px_0px_#171717]">
+            <span className="text-[11px] font-mono font-bold uppercase text-[#111111]/70 tracking-wider">Store Score</span>
+            <div className="w-8 h-8 border-2 border-[#111111] bg-amber-100 flex items-center justify-center text-amber-700 shadow-[2px_2px_0px_#111111]">
               <Star size={16} className="fill-amber-500" />
             </div>
           </div>
-          <p className="text-2xl font-black font-mono text-[#171717] mt-2">{avgRating} <span className="text-sm font-normal text-[#171717]/50">/ 5.0</span></p>
-          <span className="text-[10px] font-mono text-[#171717]/60 mt-1 block uppercase">Customer satisfaction index</span>
+          <p className="text-2xl font-black font-mono text-[#111111] mt-2">{avgRating} <span className="text-sm font-normal text-[#111111]/50">/ 5.0</span></p>
+          <span className="text-[10px] font-mono text-[#111111]/60 mt-1 block uppercase">Customer satisfaction index</span>
         </div>
 
-        <div className="bg-white border-2 border-[#171717] p-4 shadow-[4px_4px_0px_#171717]">
+        <div className="bg-white border-2 border-[#111111] p-4 shadow-[4px_4px_0px_#111111]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold uppercase text-[#171717]/70 tracking-wider">Submissions</span>
-            <div className="w-8 h-8 border-2 border-[#171717] bg-[#F7EEDB] flex items-center justify-center text-[#171717] shadow-[2px_2px_0px_#171717]">
+            <span className="text-[11px] font-mono font-bold uppercase text-[#111111]/70 tracking-wider">Submissions</span>
+            <div className="w-8 h-8 border-2 border-[#111111] bg-[#FFFFFF] flex items-center justify-center text-[#111111] shadow-[2px_2px_0px_#111111]">
               <MessageSquare size={16} />
             </div>
           </div>
-          <p className="text-2xl font-black font-mono text-[#171717] mt-2">{reviews.length}</p>
-          <span className="text-[10px] font-mono text-[#171717]/60 mt-1 block uppercase">Submitted garment ratings</span>
+          <p className="text-2xl font-black font-mono text-[#111111] mt-2">{reviews.length}</p>
+          <span className="text-[10px] font-mono text-[#111111]/60 mt-1 block uppercase">Submitted garment ratings</span>
         </div>
 
-        <div className="bg-white border-2 border-[#171717] p-4 shadow-[4px_4px_0px_#171717]">
+        <div className="bg-white border-2 border-[#111111] p-4 shadow-[4px_4px_0px_#111111]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold uppercase text-[#171717]/70 tracking-wider">Approved & Public</span>
-            <div className="w-8 h-8 border-2 border-[#171717] bg-emerald-100 flex items-center justify-center text-emerald-900 shadow-[2px_2px_0px_#171717]">
+            <span className="text-[11px] font-mono font-bold uppercase text-[#111111]/70 tracking-wider">Approved & Public</span>
+            <div className="w-8 h-8 border-2 border-[#111111] bg-emerald-100 flex items-center justify-center text-emerald-900 shadow-[2px_2px_0px_#111111]">
               <CheckCircle2 size={16} />
             </div>
           </div>
@@ -175,10 +175,10 @@ export function ReviewsPage() {
           <span className="text-[10px] font-mono text-emerald-800 font-bold mt-1 block uppercase">Visible on product pages</span>
         </div>
 
-        <div className="bg-white border-2 border-[#171717] p-4 shadow-[4px_4px_0px_#171717]">
+        <div className="bg-white border-2 border-[#111111] p-4 shadow-[4px_4px_0px_#111111]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold uppercase text-[#171717]/70 tracking-wider">Verified Buyers</span>
-            <div className="w-8 h-8 border-2 border-[#171717] bg-sky-100 flex items-center justify-center text-sky-900 shadow-[2px_2px_0px_#171717]">
+            <span className="text-[11px] font-mono font-bold uppercase text-[#111111]/70 tracking-wider">Verified Buyers</span>
+            <div className="w-8 h-8 border-2 border-[#111111] bg-sky-100 flex items-center justify-center text-sky-900 shadow-[2px_2px_0px_#111111]">
               <ShieldCheck size={16} />
             </div>
           </div>
@@ -190,17 +190,17 @@ export function ReviewsPage() {
       </div>
 
       {/* Bauhaus Filter Tabs & Search */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3 border-2 border-[#171717] shadow-[3px_3px_0px_#171717]">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3 border-2 border-[#111111] shadow-[3px_3px_0px_#111111]">
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex gap-1">
             {STATUS_FILTERS.map((s) => (
               <button
                 key={s}
                 onClick={() => setStatusFilter(s)}
-                className={`px-3 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider border-2 border-[#171717] transition-all ${
+                className={`px-3 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider border-2 border-[#111111] transition-all ${
                   statusFilter === s
-                    ? 'bg-[#171717] text-white shadow-[2px_2px_0px_#E6321C]'
-                    : 'bg-white text-[#171717] hover:bg-[#F7EEDB]'
+                    ? 'bg-[#111111] text-white shadow-[2px_2px_0px_#111111]'
+                    : 'bg-white text-[#111111] hover:bg-[#FFFFFF]'
                 }`}
               >
                 {s}
@@ -213,10 +213,10 @@ export function ReviewsPage() {
               <button
                 key={stars}
                 onClick={() => setRatingFilter(ratingFilter === stars ? null : stars)}
-                className={`px-2 py-1 text-[10px] font-mono font-bold border-2 border-[#171717] flex items-center gap-0.5 transition-all ${
+                className={`px-2 py-1 text-[10px] font-mono font-bold border-2 border-[#111111] flex items-center gap-0.5 transition-all ${
                   ratingFilter === stars
-                    ? 'bg-amber-400 text-[#171717] font-black shadow-[2px_2px_0px_#171717]'
-                    : 'bg-white text-[#171717] hover:bg-[#F7EEDB]'
+                    ? 'bg-amber-400 text-[#111111] font-black shadow-[2px_2px_0px_#111111]'
+                    : 'bg-white text-[#111111] hover:bg-[#FFFFFF]'
                 }`}
               >
                 <span>{stars}★</span>
@@ -225,7 +225,7 @@ export function ReviewsPage() {
             {ratingFilter !== null && (
               <button
                 onClick={() => setRatingFilter(null)}
-                className="text-[10px] font-mono text-[#E6321C] font-bold underline hover:opacity-80 ml-1 uppercase"
+                className="text-[10px] font-mono text-[#111111] font-bold underline hover:opacity-80 ml-1 uppercase"
               >
                 Reset
               </button>
@@ -235,7 +235,7 @@ export function ReviewsPage() {
 
         <form onSubmit={handleSearch} className="flex gap-2">
           <div className="relative">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#171717]/60" />
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#111111]/60" />
             <input
               type="text"
               placeholder="Search reviewer or product..."
@@ -250,39 +250,39 @@ export function ReviewsPage() {
       {/* Bauhaus Reviews List */}
       <div className="space-y-4">
         {loading ? (
-          <div className="bg-white border-2 border-[#171717] p-16 text-center text-[#171717]/60 text-xs shadow-[4px_4px_0px_#171717]">
-            <RefreshCw size={22} className="animate-spin mx-auto text-[#E6321C] mb-2" />
+          <div className="bg-white border-2 border-[#111111] p-16 text-center text-[#111111]/60 text-xs shadow-[4px_4px_0px_#111111]">
+            <RefreshCw size={22} className="animate-spin mx-auto text-[#111111] mb-2" />
             <span className="font-mono uppercase tracking-widest font-bold">Loading Reviews…</span>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="bg-white border-2 border-[#171717] p-16 text-center text-[#171717]/60 text-xs shadow-[4px_4px_0px_#171717]">
-            <MessageSquare size={32} className="mx-auto text-[#171717]/40 mb-2" />
-            <span className="font-bold text-[#171717] text-sm block font-mono uppercase">No reviews match your filters</span>
-            <p className="text-[#171717]/70 mt-0.5">Try clearing rating filters or searching a different keyword.</p>
+          <div className="bg-white border-2 border-[#111111] p-16 text-center text-[#111111]/60 text-xs shadow-[4px_4px_0px_#111111]">
+            <MessageSquare size={32} className="mx-auto text-[#111111]/40 mb-2" />
+            <span className="font-bold text-[#111111] text-sm block font-mono uppercase">No reviews match your filters</span>
+            <p className="text-[#111111]/70 mt-0.5">Try clearing rating filters or searching a different keyword.</p>
           </div>
         ) : (
           filtered.map((r) => (
             <div
               key={r.id}
-              className="bg-white border-2 border-[#171717] p-5 space-y-3 shadow-[4px_4px_0px_#171717] hover:shadow-[6px_6px_0px_#171717] transition-all"
+              className="bg-white border-2 border-[#111111] p-5 space-y-3 shadow-[4px_4px_0px_#111111] hover:shadow-[6px_6px_0px_#111111] transition-all"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-[#171717] pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-[#111111] pb-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 border-2 border-[#171717] bg-[#171717] text-white text-xs font-black grid place-items-center font-mono shadow-[2px_2px_0px_#171717]">
+                  <div className="w-8 h-8 border-2 border-[#111111] bg-[#111111] text-white text-xs font-black grid place-items-center font-mono shadow-[2px_2px_0px_#111111]">
                     {r.customerName.slice(0, 1).toUpperCase()}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <strong className="text-xs font-black uppercase text-[#171717]">{r.customerName}</strong>
+                      <strong className="text-xs font-black uppercase text-[#111111]">{r.customerName}</strong>
                       {r.verifiedBuyer && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 border border-[#171717] bg-emerald-100 text-emerald-900 text-[9px] font-mono font-bold uppercase shadow-[1px_1px_0px_#171717]">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 border border-[#111111] bg-emerald-100 text-emerald-900 text-[9px] font-mono font-bold uppercase shadow-[1px_1px_0px_#111111]">
                           <ShieldCheck size={10} /> Verified Buyer
                         </span>
                       )}
                     </div>
-                    <span className="text-[11px] text-[#171717]/70 font-medium">
+                    <span className="text-[11px] text-[#111111]/70 font-medium">
                       Garment:{' '}
-                      <span className="font-black text-[#171717] uppercase">{r.productTitle}</span>
+                      <span className="font-black text-[#111111] uppercase">{r.productTitle}</span>
                     </span>
                   </div>
                 </div>
@@ -293,25 +293,25 @@ export function ReviewsPage() {
                       <Star
                         key={i}
                         size={13}
-                        className={i < r.rating ? 'fill-amber-500' : 'text-[#DDD3C5]'}
+                        className={i < r.rating ? 'fill-amber-500' : 'text-[#E5E5E5]'}
                       />
                     ))}
                   </div>
 
                   <span
-                    className={`inline-flex items-center gap-1 px-2 py-0.5 border border-[#171717] text-[10px] font-mono font-bold uppercase shadow-[1px_1px_0px_#171717] ${
+                    className={`inline-flex items-center gap-1 px-2 py-0.5 border border-[#111111] text-[10px] font-mono font-bold uppercase shadow-[1px_1px_0px_#111111] ${
                       r.status === 'approved'
                         ? 'bg-emerald-100 text-emerald-900'
                         : r.status === 'rejected'
-                        ? 'bg-[#E6321C] text-white'
-                        : 'bg-amber-300 text-[#171717]'
+                        ? 'bg-[#111111] text-white'
+                        : 'bg-amber-300 text-[#111111]'
                     }`}
                   >
                     <span className="w-1.5 h-1.5 bg-current" />
                     {r.status}
                   </span>
 
-                  <span className="text-[10px] text-[#171717]/60 font-mono font-bold">
+                  <span className="text-[10px] text-[#111111]/60 font-mono font-bold">
                     {new Date(r.created_at).toLocaleDateString('en-IN', {
                       day: 'numeric',
                       month: 'short',
@@ -323,23 +323,23 @@ export function ReviewsPage() {
               {/* Review Body */}
               <div className="space-y-1">
                 {r.title && (
-                  <h4 className="text-xs font-black uppercase text-[#171717] tracking-tight font-sans">
+                  <h4 className="text-xs font-black uppercase text-[#111111] tracking-tight font-sans">
                     {r.title}
                   </h4>
                 )}
-                <p className="text-xs text-[#171717]/80 leading-relaxed font-sans">{r.body}</p>
+                <p className="text-xs text-[#111111]/80 leading-relaxed font-sans">{r.body}</p>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-between pt-2 border-t-2 border-[#171717]">
-                <span className="text-[10px] text-[#171717]/60 font-mono font-bold">REF: {r.id.slice(0, 8)}</span>
+              <div className="flex items-center justify-between pt-2 border-t-2 border-[#111111]">
+                <span className="text-[10px] text-[#111111]/60 font-mono font-bold">REF: {r.id.slice(0, 8)}</span>
 
                 <div className="flex items-center gap-2">
                   {r.status !== 'approved' && (
                     <button
                       onClick={() => handleUpdateStatus(r.id, 'approved')}
                       disabled={processingId === r.id}
-                      className="px-3 py-1 border-2 border-[#171717] bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-[2px_2px_0px_#171717] active:translate-x-[1px] active:translate-y-[1px]"
+                      className="px-3 py-1 border-2 border-[#111111] bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-[2px_2px_0px_#111111] active:translate-x-[1px] active:translate-y-[1px]"
                     >
                       <ThumbsUp size={12} />
                       Approve
@@ -350,7 +350,7 @@ export function ReviewsPage() {
                     <button
                       onClick={() => handleUpdateStatus(r.id, 'rejected')}
                       disabled={processingId === r.id}
-                      className="px-3 py-1 border-2 border-[#171717] bg-[#F7EEDB] hover:bg-white text-[#171717] text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-[2px_2px_0px_#171717] active:translate-x-[1px] active:translate-y-[1px]"
+                      className="px-3 py-1 border-2 border-[#111111] bg-[#FFFFFF] hover:bg-white text-[#111111] text-[10px] font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-[2px_2px_0px_#111111] active:translate-x-[1px] active:translate-y-[1px]"
                     >
                       <ThumbsDown size={12} />
                       Reject
@@ -360,7 +360,7 @@ export function ReviewsPage() {
                   <button
                     onClick={() => setReviewToDelete(r.id)}
                     disabled={processingId === r.id}
-                    className="p-1 border-2 border-[#171717] bg-white hover:bg-[#E6321C] hover:text-white text-[#171717] shadow-[2px_2px_0px_#171717] active:translate-x-[1px] active:translate-y-[1px]"
+                    className="p-1 border-2 border-[#111111] bg-white hover:bg-[#111111] hover:text-white text-[#111111] shadow-[2px_2px_0px_#111111] active:translate-x-[1px] active:translate-y-[1px]"
                     title="Delete Review"
                   >
                     <Trash2 size={13} />

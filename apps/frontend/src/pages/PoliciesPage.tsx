@@ -46,7 +46,7 @@ export function PoliciesPage() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="w-full bg-[#F7EEDB] text-[#171717] min-h-screen py-10 sm:py-16 font-sans">
+    <div className="w-full bg-[#FFFFFF] text-[#111111] min-h-screen py-10 sm:py-16 font-sans">
       <SEO
         title="Store Policies & Legal Standards"
         description="Explore Bingooo customer policies: pan-India delivery, 7-day exchanges, cancellations, data privacy, and size guides."
@@ -55,17 +55,17 @@ export function PoliciesPage() {
 
         {/* ─── Breadcrumb & Header ─── */}
         <div className="text-center space-y-4 max-w-2xl mx-auto">
-          <div className="flex items-center justify-center gap-2 text-xs font-medium text-[#6F6A63]">
-            <Link to="/" className="py-1.5 hover:text-[#0F3540] transition-colors">Home</Link>
+          <div className="flex items-center justify-center gap-2 text-xs font-medium text-[#737373]">
+            <Link to="/" className="py-1.5 hover:text-[#111111] transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-[#0F3540] font-semibold">Policies &amp; Standards</span>
+            <span className="text-[#111111] font-semibold">Policies &amp; Standards</span>
           </div>
 
-          <h1 className="font-script text-4xl sm:text-5xl text-[#0F3540]">
+          <h1 className="font-heading font-bold tracking-tight text-4xl sm:text-5xl text-[#111111]">
             Store Policies &amp; Legal Hub
           </h1>
 
-          <p className="text-sm sm:text-base text-[#6F6A63] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#737373] leading-relaxed">
             Transparent, customer-first standards governing your orders, custom printing, doorstep exchanges, and privacy.
           </p>
         </div>
@@ -85,21 +85,21 @@ export function PoliciesPage() {
               >
                 <Link
                   to={card.to}
-                  className="p-6 rounded-2xl bg-white hover:bg-[#FAF6EE] border border-[#DDD3C5] hover:border-[#0F3540]/40 transition-all flex flex-col justify-between group shadow-sm hover:shadow-md h-full"
+                  className="p-6 rounded-2xl bg-white hover:bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#111111]/40 transition-all flex flex-col justify-between group shadow-sm hover:shadow-md h-full"
                 >
                   <div className="space-y-3">
-                    <div className="w-11 h-11 rounded-xl bg-[#FAF6EE] border border-[#DDD3C5] text-[#0F3540] flex items-center justify-center group-hover:bg-[#0F3540] group-hover:text-white group-hover:border-[#0F3540] transition-colors">
+                    <div className="w-11 h-11 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-[#111111] flex items-center justify-center group-hover:bg-[#111111] group-hover:text-white group-hover:border-[#111111] transition-colors">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <h3 className="font-script text-xl text-[#0F3540] group-hover:text-[#E6321C] transition-colors">
+                    <h3 className="font-heading font-bold tracking-tight text-xl text-[#111111] group-hover:text-[#111111] transition-colors">
                       {card.title}
                     </h3>
-                    <p className="text-xs text-[#6F6A63] leading-relaxed">
+                    <p className="text-xs text-[#737373] leading-relaxed">
                       {card.desc}
                     </p>
                   </div>
 
-                  <div className="pt-4 mt-4 border-t border-[#DDD3C5] flex items-center justify-between text-xs font-bold text-[#0F3540] group-hover:text-[#E6321C] uppercase tracking-wider">
+                  <div className="pt-4 mt-4 border-t border-[#E5E5E5] flex items-center justify-between text-xs font-bold text-[#111111] group-hover:text-[#111111] uppercase tracking-wider">
                     <span>Read Full Policy</span>
                     <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                   </div>
@@ -110,17 +110,17 @@ export function PoliciesPage() {
         </div>
 
         {/* ─── Need Quick Help? ─── */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#FAF6EE] border border-[#DDD3C5] flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+        <div className="p-6 sm:p-8 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
           <div className="space-y-1 text-center sm:text-left">
-            <h3 className="font-script text-2xl text-[#0F3540]">Have questions regarding a specific order?</h3>
-            <p className="text-xs text-[#6F6A63]">Our customer concierge is available 6 days a week to assist you.</p>
+            <h3 className="font-heading font-bold tracking-tight text-2xl text-[#111111]">Have questions regarding a specific order?</h3>
+            <p className="text-xs text-[#737373]">Our customer concierge is available 6 days a week to assist you.</p>
           </div>
 
           <div className="flex items-center gap-3">
             <m.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               <Link
                 to="/faq"
-                className="inline-block px-5 py-2.5 rounded-full bg-white hover:bg-[#FAF6EE] text-[#0F3540] border border-[#DDD3C5] text-xs font-semibold transition-all shadow-xs"
+                className="inline-block px-5 py-2.5 rounded-full bg-white hover:bg-[#FAFAFA] text-[#111111] border border-[#E5E5E5] text-xs font-semibold transition-all shadow-xs"
               >
                 Browse FAQ
               </Link>
@@ -128,7 +128,7 @@ export function PoliciesPage() {
             <m.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               <Link
                 to="/contact"
-                className="inline-block px-5 py-2.5 rounded-full bg-[#0F3540] hover:bg-[#0B2831] text-white text-xs font-semibold transition-all shadow-sm"
+                className="inline-block px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#262626] text-white text-xs font-semibold transition-all shadow-sm"
               >
                 Contact Desk
               </Link>

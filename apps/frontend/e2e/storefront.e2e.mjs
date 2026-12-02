@@ -166,13 +166,16 @@ try {
   const sizeButtons = (await page.locator('button').allInnerTexts()).map((t) => t.trim());
   check(sizeButtons.includes('M') && sizeButtons.includes('L') && !sizeButtons.includes('S'), 'only the sizes the admin offers are selectable');
   await page.getByRole('button', { name: 'BACK', exact: true }).first().click(); await settle(500);
-  const backImg = page.locator('img[alt="Oversized T-Shirt - Black (back)"]');
+  const backPlaceholder = page.locator('[data-studio-stage="placeholder"][aria-label="Oversized T-Shirt - Black (back)"]');
   check(
-    (await backImg.isVisible()) && (await backImg.evaluate((el) => el.complete && el.naturalWidth > 0)),
-    'missing back photo falls back to studio garment mockup, not a broken image',
+    await backPlaceholder.isVisible(),
+    'missing back photo renders clean typographic garment placeholder frame (no stock photo)',
   );
   await page.goto(`${BASE}/customize?fit=hoodie`, { waitUntil: 'load' }); await settle(1500);
-  check(await page.locator('img[alt^="Heavy Hoodie"]').isVisible(), '?fit=hoodie selects the hoodie by style');
+  check(
+    (await page.locator('img[alt^="Heavy Hoodie"], [data-studio-stage="placeholder"][aria-label^="Heavy Hoodie"]').first().isVisible()),
+    '?fit=hoodie selects the hoodie by style',
+  );
   studioEmpty = true;
   await page.goto(`${BASE}/customize`, { waitUntil: 'load' }); await settle(1500);
   check(await page.getByText(/Preview Catalog/i).isVisible(), 'empty catalogue falls back cleanly to Preview Catalog studio garments');

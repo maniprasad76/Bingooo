@@ -110,7 +110,7 @@ export function AuthCallbackPage() {
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-center bg-[#121212] text-white p-6 font-sans">
-      <div className="w-full max-w-md p-8 bg-[#1A1816] border border-[#2B2825] rounded-sm text-center shadow-2xl">
+      <div className="w-full max-w-md p-8 bg-[#1A1816] border border-[#262626] rounded-sm text-center shadow-2xl">
         {errorMsg ? (
           <div className="flex flex-col items-center gap-4">
             <div className="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400">
@@ -124,7 +124,7 @@ export function AuthCallbackPage() {
           </div>
         ) : (
           <div className="flex flex-col items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-[#E6321C]/10 border border-[#E6321C]/20 flex items-center justify-center text-[#E6321C]">
+            <div className="w-12 h-12 rounded-full bg-[#111111]/10 border border-[#111111]/20 flex items-center justify-center text-[#111111]">
               <ShieldCheck size={24} />
             </div>
             <h2 className="text-lg font-bold uppercase tracking-tight text-white font-heading">
@@ -133,8 +133,8 @@ export function AuthCallbackPage() {
             <p className="text-sm text-[#A09D96]">
               Authenticating Super Administrator session…
             </p>
-            <div className="flex items-center gap-2 mt-4 text-[10px] font-mono uppercase tracking-[0.2em] text-[#E6321C]">
-              <LoaderCircle size={16} className="animate-spin text-[#E6321C]" />
+            <div className="flex items-center gap-2 mt-4 text-[10px] font-mono uppercase tracking-[0.2em] text-[#111111]">
+              <LoaderCircle size={16} className="animate-spin text-[#111111]" />
               <span>CENTRAL COMMAND SYNC</span>
             </div>
           </div>

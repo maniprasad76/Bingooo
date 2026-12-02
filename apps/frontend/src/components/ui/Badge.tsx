@@ -12,11 +12,11 @@ export interface BadgeProps {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  default: 'bg-[#0F3540] text-white border border-[#0F3540]',
-  accent: 'bg-[#E6321C] text-white border border-[#E6321C]',
-  success: 'bg-[#238636] text-white border border-[#238636]',
-  danger: 'bg-[#C62828] text-white border border-[#C62828]',
-  outline: 'border border-[#DDD3C5] text-[#171717] bg-white',
+  default: 'bg-[#111111] text-white border border-[#111111]',
+  accent: 'bg-[#111111] text-white border border-[#111111]',
+  success: 'bg-[#F5F5F5] text-[#111111] border border-[#D4D4D4]',
+  danger: 'bg-white text-[#111111] border border-[#111111]',
+  outline: 'border border-[#E5E5E5] text-[#111111] bg-white',
 };
 
 const sizeStyles: Record<BadgeSize, string> = {

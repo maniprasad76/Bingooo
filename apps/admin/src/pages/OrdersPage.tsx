@@ -350,16 +350,16 @@ export function OrdersPage() {
       </div>
 
       {/* Modern Filters & Search Toolbar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3.5 border-1.5 border-[#171717] rounded-xl shadow-[3px_3px_0px_#171717]">
-        <div className="flex flex-wrap gap-1.5 p-1 border-1.5 border-[#171717] bg-[#EDE0CC] rounded-lg">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3.5 border-1.5 border-[#111111] rounded-xl shadow-[3px_3px_0px_#111111]">
+        <div className="flex flex-wrap gap-1.5 p-1 border-1.5 border-[#111111] bg-[#F5F5F5] rounded-lg">
           {STATUSES.map((s) => (
             <button
               key={s}
               onClick={() => setFilter(s)}
-              className={`px-3 py-1.5 border-1.5 border-[#171717] rounded-md text-[10px] font-mono font-black uppercase tracking-wider transition-all cursor-pointer ${
+              className={`px-3 py-1.5 border-1.5 border-[#111111] rounded-md text-[10px] font-mono font-black uppercase tracking-wider transition-all cursor-pointer ${
                 filter === s
-                  ? 'bg-[#E6321C] text-white shadow-[1.5px_1.5px_0px_#171717]'
-                  : 'bg-white text-[#171717] hover:bg-[#F7EEDB]'
+                  ? 'bg-[#111111] text-white shadow-[1.5px_1.5px_0px_#111111]'
+                  : 'bg-white text-[#111111] hover:bg-[#FFFFFF]'
               }`}
             >
               {s.replace(/_/g, ' ')}
@@ -369,7 +369,7 @@ export function OrdersPage() {
 
         <form onSubmit={handleSearch} className="flex gap-2">
           <div className="relative">
-            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#171717]" />
+            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#111111]" />
             <input
               type="text"
               placeholder="Search Order #, Name, Phone..."
@@ -462,7 +462,7 @@ export function OrdersPage() {
                             type="button"
                             onClick={() => setSelectedOrder(o)}
                             title={`Inspect Order #${orderNum} — ${itemTitle}`}
-                            className="relative flex items-center justify-center w-14 h-14 rounded-lg bg-[#EDE0CC] border-1.5 border-[#171717] hover:border-[#E6321C] shadow-[2px_2px_0px_#171717] group/thumb overflow-hidden shrink-0 transition-all duration-200 cursor-pointer"
+                            className="relative flex items-center justify-center w-14 h-14 rounded-lg bg-[#F5F5F5] border-1.5 border-[#111111] hover:border-[#111111] shadow-[2px_2px_0px_#111111] group/thumb overflow-hidden shrink-0 transition-all duration-200 cursor-pointer"
                           >
                             {itemImg ? (
                               <img
@@ -477,7 +477,7 @@ export function OrdersPage() {
                               />
                             ) : null}
                             <div
-                              className="flex flex-col items-center justify-center text-[#171717]/40 group-hover/thumb:text-[#E6321C] transition-colors"
+                              className="flex flex-col items-center justify-center text-[#111111]/40 group-hover/thumb:text-[#111111] transition-colors"
                               style={{ display: itemImg ? 'none' : 'flex' }}
                             >
                               <Shirt size={22} />
@@ -485,20 +485,20 @@ export function OrdersPage() {
 
                             {/* 3D Customizer Badge if bespoke print */}
                             {hasCustom && (
-                              <span className="absolute top-0.5 right-0.5 px-1 py-0.2 rounded-[2px] text-[7px] font-mono font-black uppercase bg-[#E6321C] text-white shadow-xs leading-none">
+                              <span className="absolute top-0.5 right-0.5 px-1 py-0.2 rounded-[2px] text-[7px] font-mono font-black uppercase bg-[#111111] text-white shadow-xs leading-none">
                                 3D
                               </span>
                             )}
 
                             {/* Multi-item badge */}
                             {itemCount > 1 && (
-                              <span className="absolute bottom-0.5 right-0.5 px-1 py-0.2 rounded-[2px] text-[8px] font-mono font-black bg-[#171717] text-white shadow-xs leading-none">
+                              <span className="absolute bottom-0.5 right-0.5 px-1 py-0.2 rounded-[2px] text-[8px] font-mono font-black bg-[#111111] text-white shadow-xs leading-none">
                                 +{itemCount - 1}
                               </span>
                             )}
 
                             {/* Hover inspection overlay */}
-                            <div className="absolute inset-0 bg-[#171717]/30 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center">
+                            <div className="absolute inset-0 bg-[#111111]/30 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center">
                               <Eye size={15} className="text-white drop-shadow-md" />
                             </div>
                           </button>
@@ -508,21 +508,21 @@ export function OrdersPage() {
                             <button
                               type="button"
                               onClick={() => setSelectedOrder(o)}
-                              className="text-left font-sans font-bold text-xs text-[#171717] hover:text-[#E6321C] transition-colors line-clamp-2 block leading-snug cursor-pointer"
+                              className="text-left font-sans font-bold text-xs text-[#111111] hover:text-[#111111] transition-colors line-clamp-2 block leading-snug cursor-pointer"
                               title={itemTitle}
                             >
                               {itemTitle}
                             </button>
 
                             <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
-                              <span className="bg-[#171717] text-white px-1.5 py-0.5 rounded-[2px] font-black tracking-wider">
+                              <span className="bg-[#111111] text-white px-1.5 py-0.5 rounded-[2px] font-black tracking-wider">
                                 {itemSize}
                               </span>
-                              <span className="bg-[#EDE0CC] text-[#171717] border border-[#171717]/30 px-1.5 py-0.5 rounded-[2px] font-bold">
+                              <span className="bg-[#F5F5F5] text-[#111111] border border-[#111111]/30 px-1.5 py-0.5 rounded-[2px] font-bold">
                                 {itemColor}
                               </span>
                               {hasCustom && (
-                                <span className="bg-[#E6321C]/10 text-[#E6321C] border border-[#E6321C]/30 px-1.5 py-0.5 rounded-[2px] font-black uppercase tracking-wider flex items-center gap-0.5">
+                                <span className="bg-[#111111]/10 text-[#111111] border border-[#111111]/30 px-1.5 py-0.5 rounded-[2px] font-black uppercase tracking-wider flex items-center gap-0.5">
                                   <Sparkles size={9} /> Custom
                                 </span>
                               )}
@@ -530,7 +530,7 @@ export function OrdersPage() {
 
                             {/* Multi-item note */}
                             {itemCount > 1 && o.items?.[1] && (
-                              <p className="text-[10px] text-[#6F6A63] font-mono line-clamp-1 italic">
+                              <p className="text-[10px] text-[#737373] font-mono line-clamp-1 italic">
                                 + {o.items[1].title_snapshot || o.items[1].title || 'Garment'} ({o.items[1].size || 'M'})
                               </p>
                             )}
@@ -642,12 +642,12 @@ export function OrdersPage() {
       {/* Order Details Inspector Modal */}
       {selectedOrder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-in fade-in duration-200">
-          <div className="bg-white rounded-[2px] max-w-2xl w-full p-6 sm:p-8 shadow-[6px_6px_0px_#171717] border-2 border-[#171717] space-y-6 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-[2px] max-w-2xl w-full p-6 sm:p-8 shadow-[6px_6px_0px_#111111] border-2 border-[#111111] space-y-6 max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b-2 border-[#171717] pb-4">
+            <div className="flex items-center justify-between border-b-2 border-[#111111] pb-4">
               <div>
                 <div className="flex items-center gap-2.5">
-                  <h3 className="text-xl font-black uppercase tracking-tight text-[#171717] font-mono">
+                  <h3 className="text-xl font-black uppercase tracking-tight text-[#111111] font-mono">
                     #{selectedOrder.order_number || selectedOrder.orderNumber}
                   </h3>
                   <span
@@ -658,7 +658,7 @@ export function OrdersPage() {
                     {selectedOrder.status}
                   </span>
                 </div>
-                <span className="text-xs text-[#6F6A63] font-mono mt-0.5 block">
+                <span className="text-xs text-[#737373] font-mono mt-0.5 block">
                   Placed on {formatDate(selectedOrder.created_at || selectedOrder.createdAt)}
                 </span>
               </div>
@@ -668,7 +668,7 @@ export function OrdersPage() {
                   <button
                     onClick={() => handleShipWithShiprocket(selectedOrder)}
                     disabled={shippingWithShiprocket === selectedOrder.id}
-                    className="bg-[#171717] hover:bg-[#E6321C] text-white py-2 px-3 text-xs gap-1.5 font-mono font-bold flex items-center border border-[#171717] rounded-[2px] transition-colors cursor-pointer"
+                    className="bg-[#111111] hover:bg-[#111111] text-white py-2 px-3 text-xs gap-1.5 font-mono font-bold flex items-center border border-[#111111] rounded-[2px] transition-colors cursor-pointer"
                     title="1-Click Dispatch & AWB generation via Shiprocket logistics partner"
                   >
                     <Truck size={14} />
@@ -692,7 +692,7 @@ export function OrdersPage() {
                 </button>
                 <button
                   onClick={() => setSelectedOrder(null)}
-                  className="w-8 h-8 rounded-[2px] bg-white border-2 border-[#171717] hover:bg-[#E6321C] hover:text-white flex items-center justify-center text-[#171717] font-bold transition-colors cursor-pointer shadow-[1.5px_1.5px_0px_#171717]"
+                  className="w-8 h-8 rounded-[2px] bg-white border-2 border-[#111111] hover:bg-[#111111] hover:text-white flex items-center justify-center text-[#111111] font-bold transition-colors cursor-pointer shadow-[1.5px_1.5px_0px_#111111]"
                 >
                   <X size={16} />
                 </button>
@@ -701,16 +701,16 @@ export function OrdersPage() {
 
             {/* Tracking Banner if dispatched */}
             {selectedOrder.tracking_number && (
-              <div className="p-4 rounded-[2px] bg-[#BFDBFE] border-2 border-[#171717] shadow-[2px_2px_0px_#171717] flex items-center justify-between text-xs">
+              <div className="p-4 rounded-[2px] bg-[#BFDBFE] border-2 border-[#111111] shadow-[2px_2px_0px_#111111] flex items-center justify-between text-xs">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-[2px] bg-[#171717] text-white flex items-center justify-center border border-[#171717]">
+                  <div className="w-8 h-8 rounded-[2px] bg-[#111111] text-white flex items-center justify-center border border-[#111111]">
                     <Truck size={16} />
                   </div>
                   <div>
-                    <span className="font-bold text-[#171717]">
+                    <span className="font-bold text-[#111111]">
                       Dispatched via {selectedOrder.carrier || 'courier'}
                     </span>
-                    <span className="text-[11px] text-[#171717]/80 block font-mono">
+                    <span className="text-[11px] text-[#111111]/80 block font-mono">
                       AWB Manifest: {selectedOrder.tracking_number}
                     </span>
                   </div>
@@ -719,7 +719,7 @@ export function OrdersPage() {
                   href={`${STOREFRONT_URL}/track-order?awb=${selectedOrder.tracking_number}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-mono font-black text-[#171717] underline hover:text-[#E6321C]"
+                  className="text-xs font-mono font-black text-[#111111] underline hover:text-[#111111]"
                 >
                   Live Track ↗
                 </a>
@@ -728,10 +728,10 @@ export function OrdersPage() {
 
             {/* Items Ordered */}
             <div className="space-y-3">
-              <h4 className="text-[11px] font-mono font-black uppercase tracking-wider text-[#6F6A63]">
+              <h4 className="text-[11px] font-mono font-black uppercase tracking-wider text-[#737373]">
                 Manifest Items ({selectedOrder.items?.length || 1})
               </h4>
-              <div className="divide-y-2 divide-[#171717]/20 border-2 border-[#171717] rounded-[2px] p-4 bg-[#F7EEDB] shadow-[2px_2px_0px_#171717]">
+              <div className="divide-y-2 divide-[#111111]/20 border-2 border-[#111111] rounded-[2px] p-4 bg-[#FFFFFF] shadow-[2px_2px_0px_#111111]">
                 {((selectedOrder.items && selectedOrder.items.length > 0 ? selectedOrder.items : [
                   {
                     id: 'it-1',
@@ -762,7 +762,7 @@ export function OrdersPage() {
                   return (
                     <div key={idx} className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-3">
                       <div className="flex items-start sm:items-center gap-3.5">
-                        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-[#EDE0CC] border-2 border-[#171717] overflow-hidden shrink-0 flex items-center justify-center relative shadow-[2px_2px_0px_#171717]">
+                        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-[#F5F5F5] border-2 border-[#111111] overflow-hidden shrink-0 flex items-center justify-center relative shadow-[2px_2px_0px_#111111]">
                           {itImg ? (
                             <img
                               src={itImg}
@@ -776,49 +776,49 @@ export function OrdersPage() {
                             />
                           ) : null}
                           <div
-                            className="flex flex-col items-center justify-center text-[#171717]/40"
+                            className="flex flex-col items-center justify-center text-[#111111]/40"
                             style={{ display: itImg ? 'none' : 'flex' }}
                           >
                             <Shirt size={24} />
                           </div>
                           {it.customization && (
-                            <span className="absolute top-0.5 right-0.5 px-1 py-0.2 rounded-[2px] text-[7px] font-mono font-black uppercase bg-[#E6321C] text-white">
+                            <span className="absolute top-0.5 right-0.5 px-1 py-0.2 rounded-[2px] text-[7px] font-mono font-black uppercase bg-[#111111] text-white">
                               3D
                             </span>
                           )}
                         </div>
                         <div className="space-y-1">
-                          <strong className="font-black text-[#171717] block text-sm font-sans">
+                          <strong className="font-black text-[#111111] block text-sm font-sans">
                             {it.title_snapshot || it.title || 'Heavyweight Garment'}
                           </strong>
                           <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
-                            <span className="bg-[#171717] text-white px-2 py-0.5 rounded-[2px] font-black">
+                            <span className="bg-[#111111] text-white px-2 py-0.5 rounded-[2px] font-black">
                               Size: {it.size || 'M'}
                             </span>
-                            <span className="bg-[#EDE0CC] text-[#171717] border border-[#171717]/30 px-2 py-0.5 rounded-[2px] font-bold">
+                            <span className="bg-[#F5F5F5] text-[#111111] border border-[#111111]/30 px-2 py-0.5 rounded-[2px] font-bold">
                               Color: {it.color || 'Noir'}
                             </span>
                             {it.sku && (
-                              <span className="text-[#6F6A63] font-mono text-[10px]">
+                              <span className="text-[#737373] font-mono text-[10px]">
                                 SKU: {it.sku}
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] font-mono text-[#6F6A63]">
-                            Qty: <strong className="text-[#171717] font-bold">{it.quantity}</strong> × {formatCurrency(it.unit_price || it.total / (it.quantity || 1))}
+                          <p className="text-[11px] font-mono text-[#737373]">
+                            Qty: <strong className="text-[#111111] font-bold">{it.quantity}</strong> × {formatCurrency(it.unit_price || it.total / (it.quantity || 1))}
                           </p>
                           {itImg && (
                             <a
                               href={itImg}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[10px] font-mono font-bold text-[#E6321C] hover:underline inline-flex items-center gap-1"
+                              className="text-[10px] font-mono font-bold text-[#111111] hover:underline inline-flex items-center gap-1"
                             >
                               Inspect Full Photo ↗
                             </a>
                           )}
                           {it.customization && (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-[#E6321C] bg-[#E6321C]/10 px-2 py-0.5 rounded mt-1">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-[#111111] bg-[#111111]/10 px-2 py-0.5 rounded mt-1">
                               <Sparkles size={11} /> 3D Bespoke Graphic Applied
                             </span>
                           )}
@@ -826,7 +826,7 @@ export function OrdersPage() {
                       </div>
                       <div className="text-left sm:text-right font-mono self-end sm:self-center">
                         <span className="text-[10px] text-muted block uppercase font-bold tracking-wider">Item Subtotal</span>
-                        <span className="font-mono font-black text-[#171717] text-sm">
+                        <span className="font-mono font-black text-[#111111] text-sm">
                           {formatCurrency(it.total)}
                         </span>
                       </div>
@@ -864,24 +864,24 @@ export function OrdersPage() {
               </div>
 
               {/* Payment Summary */}
-              <div className="p-4 rounded-[2px] border-2 border-[#171717] bg-[#F7EEDB] shadow-[2px_2px_0px_#171717] space-y-2">
-                <span className="text-[10px] font-mono uppercase font-black text-[#6F6A63] block">
+              <div className="p-4 rounded-[2px] border-2 border-[#111111] bg-[#FFFFFF] shadow-[2px_2px_0px_#111111] space-y-2">
+                <span className="text-[10px] font-mono uppercase font-black text-[#737373] block">
                   Payment Ledger
                 </span>
                 <div className="space-y-1.5 text-xs">
                   <div className="flex justify-between">
-                    <span className="text-[#6F6A63]">Method:</span>
-                    <span className="font-mono font-bold text-[#171717] uppercase text-[11px]">
+                    <span className="text-[#737373]">Method:</span>
+                    <span className="font-mono font-bold text-[#111111] uppercase text-[11px]">
                       {selectedOrder.payment_method || selectedOrder.paymentMethod || 'Prepaid Online'}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#6F6A63]">Status:</span>
+                    <span className="text-[#737373]">Status:</span>
                     <span className="font-mono font-black text-emerald-800 uppercase text-[11px]">
                       {selectedOrder.payment_status || selectedOrder.paymentStatus || 'Captured'}
                     </span>
                   </div>
-                  <div className="flex justify-between pt-2 border-t-2 border-[#171717]/20 font-bold text-sm text-[#171717]">
+                  <div className="flex justify-between pt-2 border-t-2 border-[#111111]/20 font-bold text-sm text-[#111111]">
                     <span>Total Amount:</span>
                     <span className="font-mono font-black">{formatCurrency(selectedOrder.total)}</span>
                   </div>
@@ -890,7 +890,7 @@ export function OrdersPage() {
             </div>
 
             {/* Modal Actions */}
-            <div className="flex items-center justify-end gap-3 pt-3 border-t-2 border-[#171717]">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t-2 border-[#111111]">
               <button onClick={() => setSelectedOrder(null)} className="btn-secondary">
                 Close Inspector
               </button>
@@ -902,20 +902,20 @@ export function OrdersPage() {
       {/* Shipping Fulfillment Modal */}
       {shippingOrder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-in fade-in duration-200">
-          <div className="bg-white rounded-[2px] max-w-md w-full p-6 sm:p-7 shadow-[6px_6px_0px_#171717] border-2 border-[#171717] space-y-5">
-            <div className="flex items-center justify-between border-b-2 border-[#171717] pb-3 bg-[#EDE0CC] -mx-6 -mt-6 sm:-mx-7 sm:-mt-7 p-5">
+          <div className="bg-white rounded-[2px] max-w-md w-full p-6 sm:p-7 shadow-[6px_6px_0px_#111111] border-2 border-[#111111] space-y-5">
+            <div className="flex items-center justify-between border-b-2 border-[#111111] pb-3 bg-[#F5F5F5] -mx-6 -mt-6 sm:-mx-7 sm:-mt-7 p-5">
               <div>
-                <h3 className="text-base font-black uppercase tracking-wide text-[#171717] flex items-center gap-2 font-mono">
-                  <Truck size={18} className="text-[#E6321C]" />
+                <h3 className="text-base font-black uppercase tracking-wide text-[#111111] flex items-center gap-2 font-mono">
+                  <Truck size={18} className="text-[#111111]" />
                   Dispatch Order #{shippingOrder.order_number || shippingOrder.orderNumber}
                 </h3>
-                <span className="text-xs text-[#6F6A63]">
+                <span className="text-xs text-[#737373]">
                   Assign air courier manifest & push live tracking link.
                 </span>
               </div>
               <button
                 onClick={() => setShippingOrder(null)}
-                className="w-7 h-7 rounded-[2px] bg-white border-2 border-[#171717] hover:bg-[#E6321C] hover:text-white flex items-center justify-center text-[#171717] font-bold cursor-pointer"
+                className="w-7 h-7 rounded-[2px] bg-white border-2 border-[#111111] hover:bg-[#111111] hover:text-white flex items-center justify-center text-[#111111] font-bold cursor-pointer"
               >
                 <X size={15} />
               </button>
@@ -949,12 +949,12 @@ export function OrdersPage() {
                   className="admin-input w-full font-mono text-xs uppercase tracking-wider font-bold"
                   required
                 />
-                <span className="text-[10px] text-[#6F6A63] mt-1 block font-mono">
+                <span className="text-[10px] text-[#737373] mt-1 block font-mono">
                   The customer receives this tracking number on WhatsApp and by email.
                 </span>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t-2 border-[#171717]">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t-2 border-[#111111]">
                 <button
                   type="button"
                   onClick={() => setShippingOrder(null)}

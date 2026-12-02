@@ -244,5 +244,7 @@ python -m graphify update .
   - Made the Footer atelier citation bar address directly clickable to Google Maps with hover underline micro-interactions.
 - **2026-10-27: Complete Removal of Cash on Delivery (COD) & Partial COD (100% Prepaid Only)**
   - Transitioned the entire checkout and order pipeline exclusively to 100% secure prepaid architecture (Razorpay UPI, Cards, NetBanking); eliminated all COD payment selectors, residue calculations, and custom-item COD restrictions from backend, frontend, admin, shared types, thermal print labels, and SEO meta tags.
+- **2026-12-02: Minimal Monochrome UI/UX Redesign, Official Outline Logo & Submark Icons, and Full-Bleed Editorial Hero**
+  - Redesigned Storefront (`apps/frontend`) and Admin Console (`apps/admin`) into a clean `#FFFFFF` / `#F3F3F3` / `#171717` minimal design system (`Manrope` + `IBM Plex Mono`), integrated the outlined `BINGOOO®` logo and circular submark across UI/favicons/PWA, removed all legacy stock photos and `"Men's Wear"` / old tagline references, and launched the full-bleed Hero with in-image CTAs, Instagram lookbook cards, and social proof strip.
 
 

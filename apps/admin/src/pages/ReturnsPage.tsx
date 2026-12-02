@@ -113,21 +113,21 @@ export function ReturnsPage() {
   return (
     <div className="space-y-6">
       {/* Editorial Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b-2 border-[#171717] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b-2 border-[#111111] pb-4">
         <div>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] bg-[#171717] text-white px-2 py-0.5">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] bg-[#111111] text-white px-2 py-0.5">
               POST-PURCHASE OPS
             </span>
-            <span className="text-[#171717]/40 font-mono">•</span>
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#171717]/70">
+            <span className="text-[#111111]/40 font-mono">•</span>
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#111111]/70">
               {returns.length} REVERSE LOGISTICS TICKETS
             </span>
           </div>
-          <h1 className="text-2xl font-black uppercase tracking-tight text-[#171717] font-sans mt-1">
+          <h1 className="text-2xl font-black uppercase tracking-tight text-[#111111] font-sans mt-1">
             Returns & Exchanges Desk
           </h1>
-          <p className="text-xs text-[#171717]/70 mt-0.5 font-medium">
+          <p className="text-xs text-[#111111]/70 mt-0.5 font-medium">
             Inspect customer return requests, quality issues, approve pick-ups, and process store refunds.
           </p>
         </div>
@@ -145,21 +145,21 @@ export function ReturnsPage() {
 
       {/* Bauhaus Bento Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="bg-white border-2 border-[#171717] p-4 shadow-[4px_4px_0px_#171717]">
+        <div className="bg-white border-2 border-[#111111] p-4 shadow-[4px_4px_0px_#111111]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold uppercase text-[#171717]/70 tracking-wider">Total Return Tickets</span>
-            <div className="w-8 h-8 border-2 border-[#171717] bg-[#F7EEDB] flex items-center justify-center text-[#171717] shadow-[2px_2px_0px_#171717]">
+            <span className="text-[11px] font-mono font-bold uppercase text-[#111111]/70 tracking-wider">Total Return Tickets</span>
+            <div className="w-8 h-8 border-2 border-[#111111] bg-[#FFFFFF] flex items-center justify-center text-[#111111] shadow-[2px_2px_0px_#111111]">
               <RotateCcw size={16} />
             </div>
           </div>
-          <p className="text-2xl font-black font-mono text-[#171717] mt-2">{returns.length}</p>
-          <span className="text-[10px] font-mono text-[#171717]/60 mt-1 block uppercase">Lifetime customer tickets</span>
+          <p className="text-2xl font-black font-mono text-[#111111] mt-2">{returns.length}</p>
+          <span className="text-[10px] font-mono text-[#111111]/60 mt-1 block uppercase">Lifetime customer tickets</span>
         </div>
 
-        <div className="bg-white border-2 border-[#171717] p-4 shadow-[4px_4px_0px_#171717]">
+        <div className="bg-white border-2 border-[#111111] p-4 shadow-[4px_4px_0px_#111111]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold uppercase text-[#171717]/70 tracking-wider">Awaiting Decision</span>
-            <div className="w-8 h-8 border-2 border-[#171717] bg-amber-100 flex items-center justify-center text-amber-900 shadow-[2px_2px_0px_#171717]">
+            <span className="text-[11px] font-mono font-bold uppercase text-[#111111]/70 tracking-wider">Awaiting Decision</span>
+            <div className="w-8 h-8 border-2 border-[#111111] bg-amber-100 flex items-center justify-center text-amber-900 shadow-[2px_2px_0px_#111111]">
               <Clock size={16} />
             </div>
           </div>
@@ -169,10 +169,10 @@ export function ReturnsPage() {
           <span className="text-[10px] font-mono text-amber-800 font-bold mt-1 block uppercase">Pending triage review</span>
         </div>
 
-        <div className="bg-white border-2 border-[#171717] p-4 shadow-[4px_4px_0px_#171717]">
+        <div className="bg-white border-2 border-[#111111] p-4 shadow-[4px_4px_0px_#111111]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold uppercase text-[#171717]/70 tracking-wider">In Transit / Received</span>
-            <div className="w-8 h-8 border-2 border-[#171717] bg-sky-100 flex items-center justify-center text-sky-900 shadow-[2px_2px_0px_#171717]">
+            <span className="text-[11px] font-mono font-bold uppercase text-[#111111]/70 tracking-wider">In Transit / Received</span>
+            <div className="w-8 h-8 border-2 border-[#111111] bg-sky-100 flex items-center justify-center text-sky-900 shadow-[2px_2px_0px_#111111]">
               <Package size={16} />
             </div>
           </div>
@@ -182,10 +182,10 @@ export function ReturnsPage() {
           <span className="text-[10px] font-mono text-sky-800 font-bold mt-1 block uppercase">Under inspection at hub</span>
         </div>
 
-        <div className="bg-white border-2 border-[#171717] p-4 shadow-[4px_4px_0px_#171717]">
+        <div className="bg-white border-2 border-[#111111] p-4 shadow-[4px_4px_0px_#111111]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold uppercase text-[#171717]/70 tracking-wider">Total Refund Value</span>
-            <div className="w-8 h-8 border-2 border-[#171717] bg-emerald-100 flex items-center justify-center text-emerald-900 shadow-[2px_2px_0px_#171717]">
+            <span className="text-[11px] font-mono font-bold uppercase text-[#111111]/70 tracking-wider">Total Refund Value</span>
+            <div className="w-8 h-8 border-2 border-[#111111] bg-emerald-100 flex items-center justify-center text-emerald-900 shadow-[2px_2px_0px_#111111]">
               <IndianRupee size={16} />
             </div>
           </div>
@@ -197,16 +197,16 @@ export function ReturnsPage() {
       </div>
 
       {/* Bauhaus Filter Tabs & Search */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3 border-2 border-[#171717] shadow-[3px_3px_0px_#171717]">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-3 border-2 border-[#111111] shadow-[3px_3px_0px_#111111]">
         <div className="flex flex-wrap items-center gap-1.5">
           {STATUS_FILTERS.map((s) => (
             <button
               key={s}
               onClick={() => setFilter(s)}
-              className={`px-3 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider border-2 border-[#171717] transition-all ${
+              className={`px-3 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider border-2 border-[#111111] transition-all ${
                 filter === s
-                  ? 'bg-[#171717] text-white shadow-[2px_2px_0px_#E6321C]'
-                  : 'bg-white text-[#171717] hover:bg-[#F7EEDB]'
+                  ? 'bg-[#111111] text-white shadow-[2px_2px_0px_#111111]'
+                  : 'bg-white text-[#111111] hover:bg-[#FFFFFF]'
               }`}
             >
               {s}
@@ -216,7 +216,7 @@ export function ReturnsPage() {
 
         <form onSubmit={handleSearch} className="flex gap-2">
           <div className="relative">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#171717]/60" />
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#111111]/60" />
             <input
               type="text"
               placeholder="Search by Order # or Customer..."
@@ -247,9 +247,9 @@ export function ReturnsPage() {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="text-center py-16 text-[#171717]/60">
+                  <td colSpan={8} className="text-center py-16 text-[#111111]/60">
                     <div className="flex flex-col items-center justify-center gap-2">
-                      <RefreshCw size={22} className="animate-spin text-[#E6321C]" />
+                      <RefreshCw size={22} className="animate-spin text-[#111111]" />
                       <span className="font-mono text-xs uppercase tracking-widest font-bold">
                         Loading Return Tickets…
                       </span>
@@ -258,11 +258,11 @@ export function ReturnsPage() {
                 </tr>
               ) : returns.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="text-center py-16 text-[#171717]/60">
+                  <td colSpan={8} className="text-center py-16 text-[#111111]/60">
                     <div className="flex flex-col items-center justify-center gap-2">
-                      <RotateCcw size={32} className="text-[#171717]/40" />
-                      <span className="font-bold text-[#171717] text-sm uppercase font-mono">No return requests found</span>
-                      <p className="text-xs text-[#171717]/70 max-w-sm">
+                      <RotateCcw size={32} className="text-[#111111]/40" />
+                      <span className="font-bold text-[#111111] text-sm uppercase font-mono">No return requests found</span>
+                      <p className="text-xs text-[#111111]/70 max-w-sm">
                         Customer return submissions and exchange claims will populate here.
                       </p>
                     </div>
@@ -272,18 +272,18 @@ export function ReturnsPage() {
                 returns.map((ret) => (
                   <tr key={ret.id} className="hover:bg-[#FAF7F2] transition-colors">
                     <td>
-                      <span className="font-mono text-xs font-bold text-[#171717] bg-[#F7EEDB] px-2 py-0.5 border border-[#171717] shadow-[1px_1px_0px_#171717]">
+                      <span className="font-mono text-xs font-bold text-[#111111] bg-[#FFFFFF] px-2 py-0.5 border border-[#111111] shadow-[1px_1px_0px_#111111]">
                         #{ret.order_number}
                       </span>
                     </td>
 
                     <td>
                       <div>
-                        <strong className="text-xs font-black uppercase text-[#171717] block">
+                        <strong className="text-xs font-black uppercase text-[#111111] block">
                           {ret.customer_name}
                         </strong>
                         {ret.customer_phone && (
-                          <span className="text-[10px] text-[#171717]/60 font-mono font-semibold">
+                          <span className="text-[10px] text-[#111111]/60 font-mono font-semibold">
                             {ret.customer_phone}
                           </span>
                         )}
@@ -292,10 +292,10 @@ export function ReturnsPage() {
 
                     <td>
                       <div className="text-xs space-y-0.5">
-                        <strong className="font-bold text-[#171717] uppercase block">
+                        <strong className="font-bold text-[#111111] uppercase block">
                           {ret.garment_title}
                         </strong>
-                        <span className="text-[10px] font-mono text-[#171717]/60 font-bold">
+                        <span className="text-[10px] font-mono text-[#111111]/60 font-bold">
                           Size: {ret.size}
                         </span>
                       </div>
@@ -303,11 +303,11 @@ export function ReturnsPage() {
 
                     <td>
                       <div>
-                        <span className="text-[11px] font-bold text-[#171717] block">
+                        <span className="text-[11px] font-bold text-[#111111] block">
                           {REASON_LABELS[ret.reason] || ret.reason}
                         </span>
                         {ret.comments && (
-                          <p className="text-[10px] text-[#171717]/70 line-clamp-1 italic max-w-xs">
+                          <p className="text-[10px] text-[#111111]/70 line-clamp-1 italic max-w-xs">
                             "{ret.comments}"
                           </p>
                         )}
@@ -315,21 +315,21 @@ export function ReturnsPage() {
                     </td>
 
                     <td>
-                      <span className="font-mono text-xs font-black text-[#171717]">
+                      <span className="font-mono text-xs font-black text-[#111111]">
                         ₹{Number(ret.refund_amount || 0).toLocaleString('en-IN')}
                       </span>
                     </td>
 
                     <td>
                       <span
-                        className={`inline-flex items-center gap-1 px-2 py-0.5 border border-[#171717] text-[10px] font-mono font-bold uppercase shadow-[1px_1px_0px_#171717] ${
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 border border-[#111111] text-[10px] font-mono font-bold uppercase shadow-[1px_1px_0px_#111111] ${
                           ret.status === 'refunded'
                             ? 'bg-emerald-100 text-emerald-900'
                             : ret.status === 'rejected'
-                            ? 'bg-[#E6321C] text-white'
+                            ? 'bg-[#111111] text-white'
                             : ret.status === 'approved'
                             ? 'bg-sky-100 text-sky-900'
-                            : 'bg-amber-300 text-[#171717]'
+                            : 'bg-amber-300 text-[#111111]'
                         }`}
                       >
                         <span className="w-1.5 h-1.5 bg-current" />
@@ -337,7 +337,7 @@ export function ReturnsPage() {
                       </span>
                     </td>
 
-                    <td className="text-[11px] text-[#171717]/70 whitespace-nowrap font-mono font-semibold">
+                    <td className="text-[11px] text-[#111111]/70 whitespace-nowrap font-mono font-semibold">
                       {new Date(ret.created_at).toLocaleDateString('en-IN', {
                         day: 'numeric',
                         month: 'short',
@@ -364,40 +364,40 @@ export function ReturnsPage() {
       {/* Bauhaus Status Update Modal */}
       {selectedReturn && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-[#F7EEDB] border-2 border-[#171717] max-w-md w-full p-6 shadow-[8px_8px_0px_#171717] space-y-5">
-            <div className="flex items-center justify-between border-b-2 border-[#171717] pb-3">
+          <div className="bg-[#FFFFFF] border-2 border-[#111111] max-w-md w-full p-6 shadow-[8px_8px_0px_#111111] space-y-5">
+            <div className="flex items-center justify-between border-b-2 border-[#111111] pb-3">
               <div>
-                <h3 className="text-base font-black uppercase tracking-wide text-[#171717] font-sans">
+                <h3 className="text-base font-black uppercase tracking-wide text-[#111111] font-sans">
                   Manage Return Ticket
                 </h3>
-                <span className="text-xs text-[#171717]/70 font-mono font-bold">
+                <span className="text-xs text-[#111111]/70 font-mono font-bold">
                   Order #{selectedReturn.order_number}
                 </span>
               </div>
               <button
                 onClick={() => setSelectedReturn(null)}
-                className="w-7 h-7 border-2 border-[#171717] bg-white hover:bg-[#E6321C] hover:text-white flex items-center justify-center text-[#171717] font-bold transition-colors shadow-[2px_2px_0px_#171717]"
+                className="w-7 h-7 border-2 border-[#111111] bg-white hover:bg-[#111111] hover:text-white flex items-center justify-center text-[#111111] font-bold transition-colors shadow-[2px_2px_0px_#111111]"
               >
                 <X size={15} />
               </button>
             </div>
 
-            <div className="p-4 bg-white border-2 border-[#171717] shadow-[3px_3px_0px_#171717] space-y-1.5 text-xs">
+            <div className="p-4 bg-white border-2 border-[#111111] shadow-[3px_3px_0px_#111111] space-y-1.5 text-xs">
               <div className="flex justify-between">
-                <span className="text-[#171717]/70 font-bold">Item:</span>
-                <span className="font-black text-[#171717]">{selectedReturn.garment_title} ({selectedReturn.size})</span>
+                <span className="text-[#111111]/70 font-bold">Item:</span>
+                <span className="font-black text-[#111111]">{selectedReturn.garment_title} ({selectedReturn.size})</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#171717]/70 font-bold">Customer:</span>
-                <span className="font-bold text-[#171717]">{selectedReturn.customer_name}</span>
+                <span className="text-[#111111]/70 font-bold">Customer:</span>
+                <span className="font-bold text-[#111111]">{selectedReturn.customer_name}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#171717]/70 font-bold">Reason:</span>
-                <span className="font-bold text-[#171717]">{REASON_LABELS[selectedReturn.reason] || selectedReturn.reason}</span>
+                <span className="text-[#111111]/70 font-bold">Reason:</span>
+                <span className="font-bold text-[#111111]">{REASON_LABELS[selectedReturn.reason] || selectedReturn.reason}</span>
               </div>
-              <div className="flex justify-between pt-1 border-t-2 border-[#171717] font-bold">
-                <span className="text-[#171717] font-black uppercase">Refund Amount:</span>
-                <span className="font-mono font-black text-[#E6321C]">₹{Number(selectedReturn.refund_amount || 0).toLocaleString('en-IN')}</span>
+              <div className="flex justify-between pt-1 border-t-2 border-[#111111] font-bold">
+                <span className="text-[#111111] font-black uppercase">Refund Amount:</span>
+                <span className="font-mono font-black text-[#111111]">₹{Number(selectedReturn.refund_amount || 0).toLocaleString('en-IN')}</span>
               </div>
             </div>
 
@@ -428,7 +428,7 @@ export function ReturnsPage() {
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-3 border-t-2 border-[#171717]">
+              <div className="flex items-center justify-end gap-2.5 pt-3 border-t-2 border-[#111111]">
                 <button
                   type="button"
                   onClick={() => setSelectedReturn(null)}

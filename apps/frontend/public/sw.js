@@ -5,7 +5,7 @@
 
 // v4: AVIF - the format nearly every visitor actually gets - and .ico were missing from
 // the static-asset matcher, so photos bypassed the cache entirely. Bump re-fills the cache.
-const CACHE_NAME = 'bingooo-cache-v4';
+const CACHE_NAME = 'bingooo-cache-v5';
 
 // Only public, user-independent catalog endpoints may be cached. Anything
 // tied to a session (profile, cart, orders, addresses, ...) must never be

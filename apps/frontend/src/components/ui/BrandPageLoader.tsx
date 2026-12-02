@@ -1,85 +1,50 @@
 import { m } from 'framer-motion';
-import { IMAGES } from '../../lib/images';
-import { Picture } from './Picture';
 
 interface BrandPageLoaderProps {
-  /** Optional custom message */
   message?: string;
-  /** Fullscreen fixed overlay vs container height */
   fullScreen?: boolean;
 }
 
 export function BrandPageLoader({
-  message = 'Crafting your menswear edit...',
+  message = 'Loading...',
   fullScreen = true,
 }: BrandPageLoaderProps) {
   return (
     <div
-      className={`flex flex-col items-center justify-center bg-white z-50 select-none ${fullScreen ? 'fixed inset-0 min-h-screen w-screen' : 'min-h-[400px] w-full py-16'
-        }`}
+      className={`flex flex-col items-center justify-center bg-white z-50 select-none ${
+        fullScreen ? 'fixed inset-0 min-h-screen w-screen' : 'min-h-[360px] w-full py-16'
+      }`}
       role="status"
       aria-label="Loading content"
     >
-      {/* Brand Monogram with Minimalist Pulse Effect */}
-      <div className="relative flex items-center justify-center">
-        {/* Glowing Aura Ring */}
-        <m.div
-          animate={{
-            scale: [1, 1.4, 1],
-            opacity: [0.3, 0.08, 0.3],
-          }}
-          transition={{
-            duration: 2.2,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-          className="absolute h-24 w-24 rounded-full bg-[#E6321C]/15 blur-xl"
-        />
-
-        {/* Outer Rotating Border Accent */}
-        <m.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-          className="absolute h-20 w-20 rounded-full border border-dashed border-[#E6321C]/40"
-        />
-
-        {/* Inner Solid Badge with Official Submark */}
-        <m.div
-          animate={{ scale: [0.96, 1.04, 0.96] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="relative flex h-16 w-16 items-center justify-center rounded-2xl overflow-hidden shadow-lg border border-[#E5E5E5] bg-white"
-        >
-          <Picture image={IMAGES.submark} sizes="64px" loading="eager" alt="Bingooo Submark" className="h-full w-full object-cover select-none" />
-        </m.div>
-      </div>
-
-      {/* Brand Title */}
       <m.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1, duration: 0.4 }}
-        className="mt-6 text-center"
+        animate={{ opacity: [0.6, 1, 0.6] }}
+        transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+        className="flex flex-col items-center"
       >
-        <span className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#0A0A0A]">
-          BINGOOO <span className="text-[#E6321C]">MEN'S WEAR</span>
-        </span>
-        <p className="mt-2 text-sm font-medium text-[#525252] tracking-wide">
+        <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#E5E5E5] bg-white p-2 shadow-xs">
+          <img
+            src="/bingooo-submark.png?v=3"
+            alt="Bingooo"
+            className="h-full w-full object-contain select-none"
+          />
+        </div>
+
+        <img
+          src="/bingooo-logo.png?v=3"
+          alt="Bingooo"
+          className="mt-4 h-5 w-auto object-contain select-none"
+        />
+        <p className="mt-1.5 text-xs font-medium text-[#737373] tracking-wide">
           {message}
         </p>
       </m.div>
 
-      {/* Progress Line */}
-      <div className="mt-5 h-[3px] w-44 overflow-hidden rounded-full bg-[#E5E5E5]">
+      <div className="mt-5 h-[2px] w-36 overflow-hidden rounded-full bg-[#E5E5E5]">
         <m.div
-          animate={{
-            x: ['-100%', '100%'],
-          }}
-          transition={{
-            duration: 1.5,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-          className="h-full w-1/2 rounded-full bg-[#E6321C]"
+          animate={{ x: ['-100%', '100%'] }}
+          transition={{ duration: 1.3, repeat: Infinity, ease: 'easeInOut' }}
+          className="h-full w-1/2 rounded-full bg-[#111111]"
         />
       </div>
 

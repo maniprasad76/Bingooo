@@ -1,11 +1,11 @@
 {
-  "name": "Bingooo Atelier — Premium Menswear & Custom Tailoring",
+  "name": "Bingooo — Custom Apparel & Essentials",
   "short_name": "Bingooo",
   "description": "Custom-milled 240 GSM heavy combed cotton streetwear & bespoke custom atelier.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F7EEDB",
+  "background_color": "#FFFFFF",
   "theme_color": "#111111",
   "icons": [
     {

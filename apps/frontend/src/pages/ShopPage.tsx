@@ -61,11 +61,11 @@ const FILTER_CATEGORIES = [
 const FILTER_SIZES = ['XS', 'S', 'M', 'L', 'XL'];
 
 const FILTER_COLORS = [
-  { name: 'Black', hex: '#171717' },
+  { name: 'Black', hex: '#111111' },
   { name: 'White', hex: '#FFFFFF', isWhite: true },
   { name: 'Beige', hex: '#D9CBB8' },
   { name: 'Grey', hex: '#77736D' },
-  { name: 'Red', hex: '#E6321C' },
+  { name: 'Red', hex: '#111111' },
 ];
 
 export function ShopPage() {
@@ -170,7 +170,7 @@ export function ShopPage() {
           : p.badge_text || p.badgeText || (p.is_sale || p.isSale ? (p.sale_tag || p.saleTag || 'SALE') : undefined),
         badgeType: p.is_sale || p.isSale ? 'red' : p.bestseller ? 'black' : 'light',
         sizes: p.variants?.map((v: any) => v.size) || ['S', 'M', 'L'],
-        colors: p.variants?.map((v: any) => v.colorHex || '#171717') || ['#171717'],
+        colors: p.variants?.map((v: any) => v.colorHex || '#111111') || ['#111111'],
         tags: Array.isArray(p.tags) ? p.tags : [],
       }));
     }
@@ -316,7 +316,7 @@ export function ShopPage() {
   }, [isMobileFilterOpen, isMobileSortOpen]);
 
   return (
-    <main className="bg-white text-[#0A0A0A] font-sans antialiased min-h-screen">
+    <main className="bg-white text-[#111111] font-sans antialiased min-h-screen">
       <SEO
         // Category copy comes from the shared catalog helpers so it matches the prerendered page.
         title={slug ? categorySeoTitle(seoCategory || { name: categoryLabel }) : 'Shop Oversized T-Shirts, Hoodies & Streetwear Online in India | Bingooo®'}
@@ -338,35 +338,25 @@ export function ShopPage() {
       />
 
       {/* =======================================================
-           SHOP HERO (Storybook Sky Header)
+           SHOP HERO (Minimal Monochrome Header)
       ======================================================= */}
-      <section className="relative overflow-hidden border-b border-[#DDD3C5] bg-[#0F3540] py-10 sm:py-14">
-        <img
-          src="/art/promo-sky.jpg"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none opacity-85"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0B2831]/80 via-[#0F3540]/45 to-transparent pointer-events-none"
-        />
-        <div className="container-bingooo relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+      <section className="border-b border-[#E5E5E5] bg-white py-10 sm:py-14">
+        <div className="container-bingooo flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
           <div>
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 text-[#0F3540] text-[11px] font-bold tracking-wide mb-3 shadow-xs">
+            <span className="inline-block font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#737373] mb-2">
               240+ GSM Heavyweight Collection
             </span>
 
-            <h1 className="my-1 font-script font-normal text-[clamp(40px,6vw,68px)] leading-[1.04] text-[#F7EEDB] drop-shadow-sm">
-              Shop the Fit<span className="text-[#E6321C]">.</span>
+            <h1 className="m-0 font-heading font-extrabold text-[clamp(36px,5vw,56px)] leading-[1.04] tracking-tight text-[#111111]">
+              Shop the Fit.
             </h1>
 
-            <p className="max-w-[500px] m-0 text-white/90 text-xs sm:text-sm leading-relaxed font-medium">
-              Architectural everyday apparel engineered with super-combed cotton. Built to define, structured to last.
+            <p className="max-w-[500px] mt-2 mb-0 text-[#737373] text-xs sm:text-sm leading-relaxed">
+              Minimal everyday apparel engineered with super-combed cotton. Built for comfort and lasting structure.
             </p>
           </div>
 
-          <div className="text-xs font-bold text-[#0F3540] px-4 py-2 rounded-full border border-[#DDD3C5] bg-white/95 shadow-sm whitespace-nowrap">
+          <div className="text-xs font-mono font-semibold text-[#111111] px-4 py-2 rounded-full border border-[#E5E5E5] bg-[#FAFAFA] whitespace-nowrap">
             {filteredProducts.length} Styles Available
           </div>
         </div>
@@ -375,7 +365,7 @@ export function ShopPage() {
       {/* =======================================================
            CATEGORY NAV (HORIZONTALLY SCROLLABLE ON MOBILE)
       ======================================================= */}
-      <nav className="border-b border-[#DDD3C5] bg-[#FAF6EE] overflow-x-auto no-scrollbar scroll-smooth">
+      <nav className="border-b border-[#E5E5E5] bg-[#FAFAFA] overflow-x-auto no-scrollbar scroll-smooth">
         <div className="container-bingooo flex gap-2 min-w-max py-3">
           {CATEGORY_TABS.map((tab) => (
             <button
@@ -392,8 +382,8 @@ export function ShopPage() {
               }}
               className={`px-4 py-2 rounded-full border text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === tab.slug
-                  ? 'bg-[#0F3540] text-white border-[#0F3540] shadow-xs'
-                  : 'bg-white text-[#171717] border-[#DDD3C5] hover:border-[#0F3540]'
+                  ? 'bg-[#111111] text-white border-[#111111] shadow-xs'
+                  : 'bg-white text-[#111111] border-[#E5E5E5] hover:border-[#111111]'
               }`}
             >
               {tab.label}
@@ -406,7 +396,7 @@ export function ShopPage() {
         {/* =======================================================
              SHOP TOOLBAR (DESKTOP)
         ======================================================= */}
-        <div className="hidden md:flex py-5 justify-between items-center gap-5 border-b border-[#DDD3C5] mb-6">
+        <div className="hidden md:flex py-5 justify-between items-center gap-5 border-b border-[#E5E5E5] mb-6">
           <div className="flex items-center gap-2">
             {(['ALL', 'NEW', 'BESTSELLERS'] as const).map((filter) => (
               <button
@@ -418,8 +408,8 @@ export function ShopPage() {
                 }}
                 className={`h-9 px-4 rounded-full border text-xs font-semibold transition-all cursor-pointer ${
                   collectionFilter === filter
-                    ? 'bg-[#0F3540] text-white border-[#0F3540] shadow-xs'
-                    : 'border-[#DDD3C5] bg-white text-[#171717] hover:border-[#0F3540]'
+                    ? 'bg-[#111111] text-white border-[#111111] shadow-xs'
+                    : 'border-[#E5E5E5] bg-white text-[#111111] hover:border-[#111111]'
                 }`}
               >
                 {filter === 'ALL' ? 'All' : filter === 'NEW' ? 'New Drops' : 'Bestsellers'}
@@ -428,14 +418,14 @@ export function ShopPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-[#6F6A63] text-xs font-semibold">
+            <span className="text-[#737373] text-xs font-semibold">
               Sort by:
             </span>
 
             <select
               value={sortOption}
               onChange={(e) => setSortOption(e.target.value)}
-              className="h-9 px-3.5 pr-8 rounded-full border border-[#DDD3C5] bg-white outline-none text-xs font-semibold text-[#171717] cursor-pointer focus:border-[#0F3540]"
+              className="h-9 px-3.5 pr-8 rounded-full border border-[#E5E5E5] bg-white outline-none text-xs font-semibold text-[#111111] cursor-pointer focus:border-[#111111]"
             >
               <option value="Recommended">Recommended</option>
               <option value="Newest">Newest</option>
@@ -456,9 +446,9 @@ export function ShopPage() {
               triggerHaptic('light');
               setIsMobileFilterOpen(true);
             }}
-            className="h-11 rounded-full border border-[#DDD3C5] bg-white text-xs font-bold text-[#171717] flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
+            className="h-11 rounded-full border border-[#E5E5E5] bg-white text-xs font-bold text-[#111111] flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
           >
-            <SlidersHorizontal size={14} className="text-[#0F3540]" />
+            <SlidersHorizontal size={14} className="text-[#111111]" />
             <span>Filter {selectedCategories.length + selectedSizes.length > 0 ? `(${selectedCategories.length + selectedSizes.length})` : ''}</span>
           </button>
 
@@ -468,7 +458,7 @@ export function ShopPage() {
               triggerHaptic('light');
               setIsMobileSortOpen(true);
             }}
-            className="h-11 rounded-full border border-[#0F3540] bg-[#0F3540] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+            className="h-11 rounded-full border border-[#111111] bg-[#111111] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
           >
             <ArrowUpDown size={14} />
             <span className="truncate">Sort: {sortOption}</span>
@@ -481,9 +471,9 @@ export function ShopPage() {
         <div className="grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-6 lg:gap-8 pb-[100px]">
 
           {/* ── DESKTOP FILTERS SIDEBAR (Sticky Below Header) ── */}
-          <aside className="hidden md:block sticky top-28 self-start max-h-[calc(100vh-130px)] overflow-y-auto p-5 bg-white rounded-2xl border border-[#DDD3C5] shadow-[0_6px_22px_-12px_rgba(15,53,64,0.1)] no-scrollbar">
-            <div className="flex justify-between items-center pb-3.5 border-b border-[#DDD3C5]">
-              <h2 className="m-0 text-xs font-bold uppercase tracking-wider text-[#0F3540]">
+          <aside className="hidden md:block sticky top-28 self-start max-h-[calc(100vh-130px)] overflow-y-auto p-5 bg-white rounded-2xl border border-[#E5E5E5] shadow-[0_6px_22px_-12px_rgba(15,53,64,0.1)] no-scrollbar">
+            <div className="flex justify-between items-center pb-3.5 border-b border-[#E5E5E5]">
+              <h2 className="m-0 text-xs font-bold uppercase tracking-wider text-[#111111]">
                 Filters
               </h2>
 
@@ -491,7 +481,7 @@ export function ShopPage() {
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="border-0 bg-transparent p-0 text-[#E6321C] text-[9px] font-black uppercase cursor-pointer hover:underline tracking-wider"
+                  className="border-0 bg-transparent p-0 text-[#111111] text-[9px] font-black uppercase cursor-pointer hover:underline tracking-wider"
                 >
                   CLEAR ALL
                 </button>
@@ -499,14 +489,14 @@ export function ShopPage() {
             </div>
 
             {/* Category Filter */}
-            <div className="py-4 border-b border-[#DDD3C5]">
-              <div className="flex justify-between items-center mb-3 text-xs font-bold uppercase text-[#171717] tracking-wider">
+            <div className="py-4 border-b border-[#E5E5E5]">
+              <div className="flex justify-between items-center mb-3 text-xs font-bold uppercase text-[#111111] tracking-wider">
                 <span>Category</span>
-                <span className="font-mono text-xs font-bold text-[#6F6A63]">−</span>
+                <span className="font-mono text-xs font-bold text-[#737373]">−</span>
               </div>
 
               {FILTER_CATEGORIES.map((cat) => (
-                <label key={cat.slug} className="flex items-center gap-2.5 mb-2 text-xs font-semibold text-[#5C574F] cursor-pointer hover:text-[#171717]">
+                <label key={cat.slug} className="flex items-center gap-2.5 mb-2 text-xs font-semibold text-[#525252] cursor-pointer hover:text-[#111111]">
                   <input
                     type="checkbox"
                     checked={selectedCategories.includes(cat.slug)}
@@ -515,7 +505,7 @@ export function ShopPage() {
                         prev.includes(cat.slug) ? prev.filter((c) => c !== cat.slug) : [...prev, cat.slug]
                       );
                     }}
-                    className="appearance-none w-4 h-4 rounded border border-[#CFC3B0] bg-white checked:bg-[#0F3540] checked:border-[#0F3540] relative checked:after:content-[''] checked:after:w-[4px] checked:after:h-[8px] checked:after:border-r-2 checked:after:border-b-2 checked:after:border-white checked:after:rotate-45 checked:after:block checked:after:mx-auto checked:after:mt-[1px] transition-colors"
+                    className="appearance-none w-4 h-4 rounded border border-[#CFC3B0] bg-white checked:bg-[#111111] checked:border-[#111111] relative checked:after:content-[''] checked:after:w-[4px] checked:after:h-[8px] checked:after:border-r-2 checked:after:border-b-2 checked:after:border-white checked:after:rotate-45 checked:after:block checked:after:mx-auto checked:after:mt-[1px] transition-colors"
                   />
                   <span>{cat.label}</span>
                 </label>
@@ -523,10 +513,10 @@ export function ShopPage() {
             </div>
 
             {/* Size Filter */}
-            <div className="py-4 border-b border-[#DDD3C5]">
-              <div className="flex justify-between items-center mb-3 text-xs font-bold uppercase text-[#171717] tracking-wider">
+            <div className="py-4 border-b border-[#E5E5E5]">
+              <div className="flex justify-between items-center mb-3 text-xs font-bold uppercase text-[#111111] tracking-wider">
                 <span>Size</span>
-                <span className="font-mono text-xs font-bold text-[#6F6A63]">−</span>
+                <span className="font-mono text-xs font-bold text-[#737373]">−</span>
               </div>
 
               <div className="grid grid-cols-5 gap-1.5">
@@ -541,8 +531,8 @@ export function ShopPage() {
                     }}
                     className={`h-8 rounded-lg border text-[11px] font-bold transition-all cursor-pointer ${
                       selectedSizes.includes(size)
-                        ? 'bg-[#0F3540] text-white border-[#0F3540] shadow-sm'
-                        : 'border-[#DDD3C5] bg-white text-[#171717] hover:bg-[#F7EEDB]'
+                        ? 'bg-[#111111] text-white border-[#111111] shadow-sm'
+                        : 'border-[#E5E5E5] bg-white text-[#111111] hover:bg-[#FFFFFF]'
                     }`}
                   >
                     {size}
@@ -552,10 +542,10 @@ export function ShopPage() {
             </div>
 
             {/* Price Filter */}
-            <div className="py-4 border-b border-[#DDD3C5]">
-              <div className="flex justify-between items-center mb-3 text-xs font-bold uppercase text-[#171717] tracking-wider">
+            <div className="py-4 border-b border-[#E5E5E5]">
+              <div className="flex justify-between items-center mb-3 text-xs font-bold uppercase text-[#111111] tracking-wider">
                 <span>Price (₹)</span>
-                <span className="font-mono text-xs font-bold text-[#6F6A63]">−</span>
+                <span className="font-mono text-xs font-bold text-[#737373]">−</span>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
@@ -564,23 +554,23 @@ export function ShopPage() {
                   placeholder="MIN"
                   value={minPrice}
                   onChange={(e) => setMinPrice(e.target.value)}
-                  className="w-full h-[36px] rounded-lg border border-[#DDD3C5] bg-white px-2.5 outline-none text-xs font-semibold focus:border-[#0F3540]"
+                  className="w-full h-[36px] rounded-lg border border-[#E5E5E5] bg-white px-2.5 outline-none text-xs font-semibold focus:border-[#111111]"
                 />
                 <input
                   type="number"
                   placeholder="MAX"
                   value={maxPrice}
                   onChange={(e) => setMaxPrice(e.target.value)}
-                  className="w-full h-[36px] rounded-lg border border-[#DDD3C5] bg-white px-2.5 outline-none text-xs font-semibold focus:border-[#0F3540]"
+                  className="w-full h-[36px] rounded-lg border border-[#E5E5E5] bg-white px-2.5 outline-none text-xs font-semibold focus:border-[#111111]"
                 />
               </div>
             </div>
 
             {/* Color Filter */}
-            <div className="py-4 border-b border-[#DDD3C5]">
-              <div className="flex justify-between items-center mb-3 text-xs font-bold uppercase text-[#171717] tracking-wider">
+            <div className="py-4 border-b border-[#E5E5E5]">
+              <div className="flex justify-between items-center mb-3 text-xs font-bold uppercase text-[#111111] tracking-wider">
                 <span>Color</span>
-                <span className="font-mono text-xs font-bold text-[#6F6A63]">−</span>
+                <span className="font-mono text-xs font-bold text-[#737373]">−</span>
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -597,7 +587,7 @@ export function ShopPage() {
                       }}
                       className={`w-[26px] h-[26px] rounded-full border transition-all cursor-pointer ${
                         isSelected
-                          ? 'border-[#0F3540] ring-2 ring-[#E6321C] ring-offset-2 ring-offset-[#FAF6EE] scale-110'
+                          ? 'border-[#111111] ring-2 ring-[#111111] ring-offset-2 ring-offset-[#FAFAFA] scale-110'
                           : 'border-[#CFC3B0] hover:scale-105'
                       }`}
                       style={{
@@ -613,27 +603,27 @@ export function ShopPage() {
 
             {/* Availability Filter */}
             <div className="py-4 border-b-0">
-              <div className="flex justify-between items-center mb-3 text-xs font-bold uppercase text-[#171717] tracking-wider">
+              <div className="flex justify-between items-center mb-3 text-xs font-bold uppercase text-[#111111] tracking-wider">
                 <span>Status</span>
-                <span className="font-mono text-xs font-bold text-[#6F6A63]">−</span>
+                <span className="font-mono text-xs font-bold text-[#737373]">−</span>
               </div>
 
-              <label className="flex items-center gap-2.5 mb-2 text-xs font-semibold text-[#5C574F] cursor-pointer hover:text-[#171717]">
+              <label className="flex items-center gap-2.5 mb-2 text-xs font-semibold text-[#525252] cursor-pointer hover:text-[#111111]">
                 <input
                   type="checkbox"
                   checked={inStockOnly}
                   onChange={(e) => setInStockOnly(e.target.checked)}
-                  className="appearance-none w-4 h-4 rounded border border-[#CFC3B0] bg-white checked:bg-[#0F3540] checked:border-[#0F3540] relative checked:after:content-[''] checked:after:w-[4px] checked:after:h-[8px] checked:after:border-r-2 checked:after:border-b-2 checked:after:border-white checked:after:rotate-45 checked:after:block checked:after:mx-auto checked:after:mt-[1px] transition-colors"
+                  className="appearance-none w-4 h-4 rounded border border-[#CFC3B0] bg-white checked:bg-[#111111] checked:border-[#111111] relative checked:after:content-[''] checked:after:w-[4px] checked:after:h-[8px] checked:after:border-r-2 checked:after:border-b-2 checked:after:border-white checked:after:rotate-45 checked:after:block checked:after:mx-auto checked:after:mt-[1px] transition-colors"
                 />
                 <span>In Stock</span>
               </label>
 
-              <label className="flex items-center gap-2.5 mb-2 text-xs font-semibold text-[#5C574F] cursor-pointer hover:text-[#171717]">
+              <label className="flex items-center gap-2.5 mb-2 text-xs font-semibold text-[#525252] cursor-pointer hover:text-[#111111]">
                 <input
                   type="checkbox"
                   checked={newArrivalsOnly}
                   onChange={(e) => setNewArrivalsOnly(e.target.checked)}
-                  className="appearance-none w-4 h-4 rounded border border-[#CFC3B0] bg-white checked:bg-[#0F3540] checked:border-[#0F3540] relative checked:after:content-[''] checked:after:w-[4px] checked:after:h-[8px] checked:after:border-r-2 checked:after:border-b-2 checked:after:border-white checked:after:rotate-45 checked:after:block checked:after:mx-auto checked:after:mt-[1px] transition-colors"
+                  className="appearance-none w-4 h-4 rounded border border-[#CFC3B0] bg-white checked:bg-[#111111] checked:border-[#111111] relative checked:after:content-[''] checked:after:w-[4px] checked:after:h-[8px] checked:after:border-r-2 checked:after:border-b-2 checked:after:border-white checked:after:rotate-45 checked:after:block checked:after:mx-auto checked:after:mt-[1px] transition-colors"
                 />
                 <span>New Arrivals</span>
               </label>
@@ -649,21 +639,21 @@ export function ShopPage() {
                 ))}
               </div>
             ) : filteredProducts.length === 0 ? (
-              <div className="p-8 sm:p-12 text-center bg-white rounded-2xl border border-[#DDD3C5] shadow-sm">
-                <div className="w-12 h-12 mx-auto mb-4 rounded-full border border-[#DDD3C5] bg-[#FAF6EE] grid place-items-center">
-                  <Sparkles size={20} className="text-[#0F3540]" />
+              <div className="p-8 sm:p-12 text-center bg-white rounded-2xl border border-[#E5E5E5] shadow-sm">
+                <div className="w-12 h-12 mx-auto mb-4 rounded-full border border-[#E5E5E5] bg-[#FAFAFA] grid place-items-center">
+                  <Sparkles size={20} className="text-[#111111]" />
                 </div>
-                <h2 className="text-lg font-bold text-[#171717] mb-2">
+                <h2 className="text-lg font-bold text-[#111111] mb-2">
                   Limited Atelier Production
                 </h2>
-                <p className="text-[#6F6A63] text-xs max-w-md mx-auto mb-6 leading-relaxed">
+                <p className="text-[#737373] text-xs max-w-md mx-auto mb-6 leading-relaxed">
                   Garments in this selection are handcrafted in limited batches. Check back soon for the next drop or message our WhatsApp concierge for restock alerts.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                   <button
                     type="button"
                     onClick={handleClearFilters}
-                    className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#0F3540] text-white text-xs font-bold hover:bg-[#0B2831] transition-all cursor-pointer"
+                    className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#111111] text-white text-xs font-bold hover:bg-[#262626] transition-all cursor-pointer"
                   >
                     Reset Filters
                   </button>
@@ -671,9 +661,9 @@ export function ShopPage() {
                     href={getWhatsAppUrl(`Hi Bingooo Atelier, I am looking for items in ${categoryLabel || 'the catalog'} — when is the next drop scheduled?`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-[#171717] text-xs font-bold border border-[#DDD3C5] hover:border-[#0F3540] transition-all no-underline"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-[#111111] text-xs font-bold border border-[#E5E5E5] hover:border-[#111111] transition-all no-underline"
                   >
-                    <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
+                    <WhatsAppIcon className="w-3.5 h-3.5 text-[#111111]" />
                     <span>WhatsApp Concierge</span>
                   </a>
                 </div>
@@ -687,23 +677,23 @@ export function ShopPage() {
                   return (
                     <article
                       key={product.id}
-                      className="min-w-0 group bg-white rounded-2xl border border-[#DDD3C5] hover:border-[#0F3540]/45 shadow-[0_6px_20px_-12px_rgba(15,53,64,0.1)] hover:shadow-[0_14px_30px_-12px_rgba(15,53,64,0.2)] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                      className="min-w-0 group bg-white rounded-2xl border border-[#E5E5E5] hover:border-[#111111]/45 shadow-[0_6px_20px_-12px_rgba(15,53,64,0.1)] hover:shadow-[0_14px_30px_-12px_rgba(15,53,64,0.2)] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between"
                       onMouseEnter={() => prefetchProduct(product.slug)}
                       onTouchStart={() => prefetchProduct(product.slug)}
                     >
                       <div>
                         {/* Product Image Container */}
-                        <div className="relative aspect-[4/5] overflow-hidden bg-[#F6F3EC] border-b border-[#DDD3C5]/50 p-2.5">
+                        <div className="relative aspect-[4/5] overflow-hidden bg-[#F5F5F5] border-b border-[#E5E5E5]/50 p-2.5">
                           {/* Badges */}
                           {product.badge && (
                             <div className="absolute left-2.5 top-2.5 z-[3] flex flex-col gap-1">
                               <span
                                 className={`px-2.5 py-0.5 rounded-full text-[9px] font-bold tracking-wide uppercase ${
                                   product.badgeType === 'red'
-                                    ? 'bg-[#E6321C] text-white'
+                                    ? 'bg-[#111111] text-white'
                                     : product.badgeType === 'light'
-                                    ? 'bg-white/95 text-[#0F3540] border border-[#DDD3C5]'
-                                    : 'bg-[#0F3540] text-white'
+                                    ? 'bg-white/95 text-[#111111] border border-[#E5E5E5]'
+                                    : 'bg-[#111111] text-white'
                                 }`}
                               >
                                 {product.badge}
@@ -715,16 +705,16 @@ export function ShopPage() {
                           <button
                             type="button"
                             onClick={() => handleToggleWishlist(product.id)}
-                            className={`absolute top-2.5 right-2.5 z-[4] w-8 h-8 rounded-full border border-[#DDD3C5] grid place-items-center transition-all cursor-pointer shadow-xs ${
+                            className={`absolute top-2.5 right-2.5 z-[4] w-8 h-8 rounded-full border border-[#E5E5E5] grid place-items-center transition-all cursor-pointer shadow-xs ${
                               inWishlist
-                                ? 'bg-[#0F3540] text-white border-[#0F3540]'
-                                : 'bg-white/95 text-[#171717] hover:border-[#E6321C] hover:text-[#E6321C]'
+                                ? 'bg-[#111111] text-white border-[#111111]'
+                                : 'bg-white/95 text-[#111111] hover:border-[#111111] hover:text-[#111111]'
                             }`}
                             aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
                           >
                             <Heart
                               size={13}
-                              className={inWishlist ? 'fill-[#E6321C] text-[#E6321C]' : 'text-current'}
+                              className={inWishlist ? 'fill-[#111111] text-[#111111]' : 'text-current'}
                             />
                           </button>
 
@@ -749,7 +739,7 @@ export function ShopPage() {
                           <button
                             type="button"
                             onClick={() => handleQuickAdd(product)}
-                            className="hidden sm:flex items-center justify-center gap-1.5 absolute left-3 right-3 bottom-3 h-9 rounded-full bg-[#0F3540] text-white text-[11px] font-bold tracking-wide translate-y-[55px] group-hover:translate-y-0 transition-transform duration-200 cursor-pointer shadow-md hover:bg-[#E6321C]"
+                            className="hidden sm:flex items-center justify-center gap-1.5 absolute left-3 right-3 bottom-3 h-9 rounded-full bg-[#111111] text-white text-[11px] font-bold tracking-wide translate-y-[55px] group-hover:translate-y-0 transition-transform duration-200 cursor-pointer shadow-md hover:bg-[#111111]"
                           >
                             {isQuickAdded ? (
                               <>
@@ -764,28 +754,28 @@ export function ShopPage() {
 
                         {/* Product Info */}
                         <div className="px-3.5 pt-3 pb-1">
-                          <div className="mb-1 text-[#0F3540]/75 text-[10px] font-semibold">
+                          <div className="mb-1 text-[#111111]/75 text-[10px] font-semibold">
                             {product.category}
                           </div>
 
-                          <h2 className="m-0 mb-1.5 text-xs sm:text-[13px] font-bold text-[#171717] line-clamp-1">
-                            <Link to={`/product/${product.slug}`} className="hover:text-[#0F3540] transition-colors">
+                          <h2 className="m-0 mb-1.5 text-xs sm:text-[13px] font-bold text-[#111111] line-clamp-1">
+                            <Link to={`/product/${product.slug}`} className="hover:text-[#111111] transition-colors">
                               {product.name}
                             </Link>
                           </h2>
 
                           {/* Rating */}
                           <div className="flex items-center gap-1.5 mb-2">
-                            <div className="flex items-center gap-0.5 text-[#B7791F]">
+                            <div className="flex items-center gap-0.5 text-[#525252]">
                               {[1, 2, 3, 4, 5].map((s) => (
                                 <Star
                                   key={s}
                                   size={10}
-                                  className={s <= product.rating ? 'fill-[#B7791F] text-[#B7791F]' : 'text-[#DDD3C5]'}
+                                  className={s <= product.rating ? 'fill-[#525252] text-[#525252]' : 'text-[#E5E5E5]'}
                                 />
                               ))}
                             </div>
-                            <span className="font-mono text-[#6F6A63] text-[10px]">
+                            <span className="font-mono text-[#737373] text-[10px]">
                               ({product.reviewsCount})
                             </span>
                           </div>
@@ -793,21 +783,21 @@ export function ShopPage() {
                       </div>
 
                       {/* Price Row */}
-                      <div className="px-3.5 pb-3.5 pt-2 border-t border-[#F2EDE4] flex items-center justify-between">
+                      <div className="px-3.5 pb-3.5 pt-2 border-t border-[#F5F5F5] flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-xs sm:text-sm font-bold text-[#E6321C]">
+                          <span className="text-xs sm:text-sm font-bold text-[#111111]">
                             ₹{product.price.toLocaleString('en-IN')}
                           </span>
 
                           {product.mrp && (
-                            <span className="text-[#6F6A63] text-[10px] line-through">
+                            <span className="text-[#737373] text-[10px] line-through">
                               ₹{product.mrp.toLocaleString('en-IN')}
                             </span>
                           )}
                         </div>
 
                         {product.discount && (
-                          <span className="px-2 py-0.5 rounded-full bg-[#FDF0EE] text-[#E6321C] text-[9px] font-bold">
+                          <span className="px-2 py-0.5 rounded-full bg-[#F5F5F5] text-[#111111] text-[9px] font-bold">
                             {product.discount}
                           </span>
                         )}
@@ -821,16 +811,16 @@ export function ShopPage() {
             {/* Pagination */}
             {filteredProducts.length > 0 && (
               <div className="flex justify-center items-center gap-2 mt-12">
-                <button type="button" className="w-10 h-10 rounded-full border border-[#0F3540] bg-[#0F3540] text-white text-xs font-bold shadow-xs">
+                <button type="button" className="w-10 h-10 rounded-full border border-[#111111] bg-[#111111] text-white text-xs font-bold shadow-xs">
                   1
                 </button>
-                <button type="button" className="w-10 h-10 rounded-full border border-[#DDD3C5] bg-white text-xs font-bold hover:border-[#0F3540]">
+                <button type="button" className="w-10 h-10 rounded-full border border-[#E5E5E5] bg-white text-xs font-bold hover:border-[#111111]">
                   2
                 </button>
-                <button type="button" className="w-10 h-10 rounded-full border border-[#DDD3C5] bg-white text-xs font-bold hover:border-[#0F3540]">
+                <button type="button" className="w-10 h-10 rounded-full border border-[#E5E5E5] bg-white text-xs font-bold hover:border-[#111111]">
                   3
                 </button>
-                <button type="button" className="w-10 h-10 rounded-full border border-[#DDD3C5] bg-white text-xs font-bold hover:bg-[#0F3540] hover:text-white transition-colors">
+                <button type="button" className="w-10 h-10 rounded-full border border-[#E5E5E5] bg-white text-xs font-bold hover:bg-[#111111] hover:text-white transition-colors">
                   →
                 </button>
               </div>
@@ -850,28 +840,28 @@ export function ShopPage() {
           onClick={() => setIsMobileFilterOpen(false)}
         >
           <aside
-            className="w-[min(350px,90%)] h-full p-6 bg-[#FAF6EE] border-r border-[#DDD3C5] overflow-y-auto shadow-2xl flex flex-col justify-between"
+            className="w-[min(350px,90%)] h-full p-6 bg-[#FAFAFA] border-r border-[#E5E5E5] overflow-y-auto shadow-2xl flex flex-col justify-between"
             onClick={(e) => e.stopPropagation()}
           >
             <div>
-              <div className="flex justify-between items-center pb-4 border-b border-[#DDD3C5]">
-                <h2 className="m-0 font-script text-[26px] text-[#0F3540] leading-none">
+              <div className="flex justify-between items-center pb-4 border-b border-[#E5E5E5]">
+                <h2 className="m-0 font-heading font-bold tracking-tight text-[26px] text-[#111111] leading-none">
                   Filters
                 </h2>
                 <button
                   type="button"
                   onClick={() => setIsMobileFilterOpen(false)}
-                  className="w-8 h-8 rounded-full border border-[#DDD3C5] bg-white text-base font-bold grid place-items-center hover:bg-[#0F3540] hover:text-white transition-all cursor-pointer"
+                  className="w-8 h-8 rounded-full border border-[#E5E5E5] bg-white text-base font-bold grid place-items-center hover:bg-[#111111] hover:text-white transition-all cursor-pointer"
                 >
                   ×
                 </button>
               </div>
 
               {/* Category */}
-              <div className="py-4 border-b border-[#DDD3C5]">
-                <div className="text-xs font-bold uppercase text-[#171717] mb-3 tracking-wider">Category</div>
+              <div className="py-4 border-b border-[#E5E5E5]">
+                <div className="text-xs font-bold uppercase text-[#111111] mb-3 tracking-wider">Category</div>
                 {FILTER_CATEGORIES.map((cat) => (
-                  <label key={cat.slug} className="flex items-center gap-2.5 mb-2.5 text-xs font-semibold text-[#5C574F] cursor-pointer hover:text-[#171717]">
+                  <label key={cat.slug} className="flex items-center gap-2.5 mb-2.5 text-xs font-semibold text-[#525252] cursor-pointer hover:text-[#111111]">
                     <input
                       type="checkbox"
                       checked={selectedCategories.includes(cat.slug)}
@@ -880,7 +870,7 @@ export function ShopPage() {
                           prev.includes(cat.slug) ? prev.filter((c) => c !== cat.slug) : [...prev, cat.slug]
                         );
                       }}
-                      className="appearance-none w-4 h-4 rounded border border-[#CFC3B0] bg-white checked:bg-[#0F3540] checked:border-[#0F3540] relative checked:after:content-[''] checked:after:w-[4px] checked:after:h-[8px] checked:after:border-r-2 checked:after:border-b-2 checked:after:border-white checked:after:rotate-45 checked:after:block checked:after:mx-auto checked:after:mt-[1px] transition-colors"
+                      className="appearance-none w-4 h-4 rounded border border-[#CFC3B0] bg-white checked:bg-[#111111] checked:border-[#111111] relative checked:after:content-[''] checked:after:w-[4px] checked:after:h-[8px] checked:after:border-r-2 checked:after:border-b-2 checked:after:border-white checked:after:rotate-45 checked:after:block checked:after:mx-auto checked:after:mt-[1px] transition-colors"
                     />
                     <span>{cat.label}</span>
                   </label>
@@ -888,8 +878,8 @@ export function ShopPage() {
               </div>
 
               {/* Size */}
-              <div className="py-4 border-b border-[#DDD3C5]">
-                <div className="text-xs font-bold uppercase text-[#171717] mb-3 tracking-wider">Size</div>
+              <div className="py-4 border-b border-[#E5E5E5]">
+                <div className="text-xs font-bold uppercase text-[#111111] mb-3 tracking-wider">Size</div>
                 <div className="grid grid-cols-5 gap-1.5">
                   {FILTER_SIZES.map((size) => (
                     <button
@@ -902,8 +892,8 @@ export function ShopPage() {
                       }}
                       className={`h-9 rounded-lg border text-[11px] font-bold transition-all ${
                         selectedSizes.includes(size)
-                          ? 'bg-[#0F3540] text-white border-[#0F3540] shadow-sm'
-                          : 'border-[#DDD3C5] bg-white text-[#171717]'
+                          ? 'bg-[#111111] text-white border-[#111111] shadow-sm'
+                          : 'border-[#E5E5E5] bg-white text-[#111111]'
                       }`}
                     >
                       {size}
@@ -913,29 +903,29 @@ export function ShopPage() {
               </div>
 
               {/* Price */}
-              <div className="py-4 border-b border-[#DDD3C5]">
-                <div className="text-xs font-bold uppercase text-[#171717] mb-3 tracking-wider">Price (₹)</div>
+              <div className="py-4 border-b border-[#E5E5E5]">
+                <div className="text-xs font-bold uppercase text-[#111111] mb-3 tracking-wider">Price (₹)</div>
                 <div className="grid grid-cols-2 gap-2">
                   <input
                     type="number"
                     placeholder="MIN"
                     value={minPrice}
                     onChange={(e) => setMinPrice(e.target.value)}
-                    className="h-9 rounded-lg border border-[#DDD3C5] bg-white px-2.5 text-xs font-semibold outline-none focus:border-[#0F3540]"
+                    className="h-9 rounded-lg border border-[#E5E5E5] bg-white px-2.5 text-xs font-semibold outline-none focus:border-[#111111]"
                   />
                   <input
                     type="number"
                     placeholder="MAX"
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(e.target.value)}
-                    className="h-9 rounded-lg border border-[#DDD3C5] bg-white px-2.5 text-xs font-semibold outline-none focus:border-[#0F3540]"
+                    className="h-9 rounded-lg border border-[#E5E5E5] bg-white px-2.5 text-xs font-semibold outline-none focus:border-[#111111]"
                   />
                 </div>
               </div>
 
               {/* Color */}
               <div className="py-4 border-b-0">
-                <div className="text-xs font-bold uppercase text-[#171717] mb-3 tracking-wider">Color</div>
+                <div className="text-xs font-bold uppercase text-[#111111] mb-3 tracking-wider">Color</div>
                 <div className="flex flex-wrap gap-2.5">
                   {FILTER_COLORS.map((col) => {
                     const isSelected = selectedColors.includes(col.hex);
@@ -948,7 +938,7 @@ export function ShopPage() {
                             prev.includes(col.hex) ? prev.filter((c) => c !== col.hex) : [...prev, col.hex]
                           );
                         }}
-                        className={`w-7 h-7 rounded-full border transition-all ${isSelected ? 'border-[#0F3540] ring-2 ring-[#E6321C] ring-offset-2 ring-offset-[#FAF6EE] scale-110' : 'border-[#CFC3B0]'}`}
+                        className={`w-7 h-7 rounded-full border transition-all ${isSelected ? 'border-[#111111] ring-2 ring-[#111111] ring-offset-2 ring-offset-[#FAFAFA] scale-110' : 'border-[#CFC3B0]'}`}
                         style={{ backgroundColor: col.hex }}
                         aria-label={col.name}
                       />
@@ -958,18 +948,18 @@ export function ShopPage() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#DDD3C5] flex gap-2.5">
+            <div className="pt-4 border-t border-[#E5E5E5] flex gap-2.5">
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="flex-1 h-12 rounded-full border border-[#DDD3C5] bg-white text-xs font-bold uppercase tracking-wider hover:border-[#0F3540] transition-colors"
+                className="flex-1 h-12 rounded-full border border-[#E5E5E5] bg-white text-xs font-bold uppercase tracking-wider hover:border-[#111111] transition-colors"
               >
                 Reset
               </button>
               <button
                 type="button"
                 onClick={() => setIsMobileFilterOpen(false)}
-                className="flex-1 h-12 rounded-full bg-[#0F3540] hover:bg-[#0B2831] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-colors"
+                className="flex-1 h-12 rounded-full bg-[#111111] hover:bg-[#262626] text-white text-xs font-bold uppercase tracking-wider shadow-sm transition-colors"
               >
                 Apply ({filteredProducts.length})
               </button>
@@ -989,15 +979,15 @@ export function ShopPage() {
           onClick={() => setIsMobileSortOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-t-3xl bg-[#FAF6EE] p-6 border-t border-x border-[#DDD3C5] shadow-2xl"
+            className="w-full max-w-md rounded-t-3xl bg-[#FAFAFA] p-6 border-t border-x border-[#E5E5E5] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex justify-between items-center pb-4 border-b border-[#DDD3C5] mb-4">
-              <h3 className="m-0 font-script text-[24px] text-[#0F3540]">Sort by</h3>
+            <div className="flex justify-between items-center pb-4 border-b border-[#E5E5E5] mb-4">
+              <h3 className="m-0 font-heading font-bold tracking-tight text-[24px] text-[#111111]">Sort by</h3>
               <button
                 type="button"
                 onClick={() => setIsMobileSortOpen(false)}
-                className="w-8 h-8 rounded-full border border-[#DDD3C5] bg-white grid place-items-center text-sm font-bold hover:bg-[#0F3540] hover:text-white transition-colors"
+                className="w-8 h-8 rounded-full border border-[#E5E5E5] bg-white grid place-items-center text-sm font-bold hover:bg-[#111111] hover:text-white transition-colors"
               >
                 ×
               </button>
@@ -1020,8 +1010,8 @@ export function ShopPage() {
                   }}
                   className={`py-3 px-4 rounded-xl text-left text-xs font-bold uppercase border transition-all ${
                     sortOption === opt
-                      ? 'bg-[#0F3540] text-white border-[#0F3540] shadow-sm'
-                      : 'bg-white text-[#171717] border-[#DDD3C5] hover:bg-[#F7EEDB]'
+                      ? 'bg-[#111111] text-white border-[#111111] shadow-sm'
+                      : 'bg-white text-[#111111] border-[#E5E5E5] hover:bg-[#FFFFFF]'
                   }`}
                 >
                   {opt}

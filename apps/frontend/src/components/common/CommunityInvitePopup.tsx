@@ -10,11 +10,19 @@ import { triggerHaptic } from '../../lib/native/capacitorBridge';
 
 const COMMUNITY_URL = BINGOOO_COMMUNITY_URL;
 const STORAGE_KEY = 'bingooo_team_community_v1';
-const SHOW_DELAY_MS = 2400; // Trigger smoothly 2.4s after initial mount
-const SNOOZE_MS = 24 * 60 * 60 * 1000; // 24 hours snooze if dismissed
+const SHOW_DELAY_MS = 2400;
+const SNOOZE_MS = 24 * 60 * 60 * 1000;
 
-// Never interrupt checkout or auth flows
-const QUIET_ROUTES = ['/checkout', '/order-success', '/payment', '/auth', '/login', '/signup', '/forgot-password', '/reset-password'];
+const QUIET_ROUTES = [
+  '/checkout',
+  '/order-success',
+  '/payment',
+  '/auth',
+  '/login',
+  '/signup',
+  '/forgot-password',
+  '/reset-password',
+];
 
 type InviteRecord = { status: 'joined' | 'dismissed'; at: number };
 
@@ -77,7 +85,6 @@ export function CommunityInvitePopup() {
     };
   }, [openInvite]);
 
-  // Dismiss records 24h snooze
   useEffect(() => {
     if (wasOpenRef.current && !open && !joinedRef.current) {
       writeRecord('dismissed');
@@ -111,72 +118,67 @@ export function CommunityInvitePopup() {
           role="dialog"
           aria-modal="false"
           aria-labelledby="community-invite-title"
-          className="fixed z-[95] left-3 right-3 bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] md:left-auto md:right-6 md:bottom-6 md:w-[380px] rounded-2xl bg-[#FAF6EE] text-[#171717] border border-[#DDD3C5] shadow-2xl font-sans overflow-hidden"
-          initial={{ y: 40, opacity: 0, scale: 0.95 }}
+          className="fixed z-[95] left-3 right-3 bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] md:left-auto md:right-6 md:bottom-6 md:w-[360px] rounded-xl bg-white text-[#111111] border border-[#E5E5E5] shadow-xl font-sans overflow-hidden"
+          initial={{ y: 32, opacity: 0, scale: 0.96 }}
           animate={{ y: 0, opacity: 1, scale: 1 }}
-          exit={{ y: 30, opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
-          transition={{ type: 'spring', stiffness: 350, damping: 28 }}
+          exit={{ y: 24, opacity: 0, scale: 0.96, transition: { duration: 0.18 } }}
+          transition={{ type: 'spring', stiffness: 360, damping: 28 }}
         >
-          {/* Top Brand Banner */}
-          <div className="bg-[#0F3540] text-[#F7EEDB] px-4 py-2 flex items-center justify-between text-[10px] font-mono font-bold tracking-wider uppercase">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
-              <span>TEAM BINGOOO COMMUNITY</span>
+          <div className="bg-[#111111] text-white px-4 py-2 flex items-center justify-between text-[10px] font-mono font-semibold tracking-wider uppercase">
+            <div className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+              <span>Team Bingooo</span>
             </div>
-            <span className="text-[#E6321C]">WHATSAPP VIP</span>
+            <span className="text-neutral-400">WhatsApp VIP</span>
           </div>
 
           <div className="p-4 sm:p-5 relative">
-            {/* Close Button */}
             <button
               type="button"
               onClick={handleDismiss}
               aria-label="Close invitation"
-              className="absolute right-3 top-3 w-8 h-8 rounded-full border border-[#DDD3C5] bg-white text-[#171717] hover:bg-[#0F3540] hover:text-white hover:border-[#0F3540] transition-colors grid place-items-center"
+              className="absolute right-3 top-3 w-8 h-8 rounded-full border border-[#E5E5E5] bg-white text-[#111111] hover:bg-[#111111] hover:text-white hover:border-[#111111] transition-colors grid place-items-center"
             >
-              <X size={15} />
+              <X size={14} />
             </button>
 
-            {/* Title */}
             <div className="pr-8">
-              <h2 id="community-invite-title" className="m-0 font-script text-[24px] leading-tight text-[#0F3540]">
-                Join Team Bingooo<span className="text-[#E6321C]">.</span>
+              <h2 id="community-invite-title" className="m-0 text-xl font-bold tracking-tight text-[#111111]">
+                Join Team Bingooo.
               </h2>
-              <p className="mt-1 text-xs text-[#5C574F] font-medium leading-relaxed">
-                Be in our inner circle. Get early drop alerts, secret discounts & direct atelier support.
+              <p className="mt-1 text-xs text-[#737373] leading-relaxed">
+                Early drop alerts, release updates, and direct WhatsApp support.
               </p>
             </div>
 
-            {/* Perks Badges */}
-            <div className="my-3 py-2.5 px-3 rounded-xl bg-white border border-[#DDD3C5] flex flex-col gap-1.5 text-[11px] font-semibold text-[#171717]">
-              <div className="flex items-center gap-2 font-bold">
-                <Sparkles size={13} className="text-[#E6321C] shrink-0" />
+            <div className="my-3.5 py-2.5 px-3 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] flex flex-col gap-1.5 text-[11px] font-medium text-[#111111]">
+              <div className="flex items-center gap-2">
+                <Sparkles size={13} className="text-[#111111] shrink-0" />
                 <span>Priority Early Drop Access</span>
               </div>
-              <div className="flex items-center gap-2 font-bold">
-                <ShieldCheck size={13} className="text-[#25D366] shrink-0" />
-                <span>Exclusive Member Flash Discounts</span>
+              <div className="flex items-center gap-2">
+                <ShieldCheck size={13} className="text-[#111111] shrink-0" />
+                <span>Member-Only Releases</span>
               </div>
             </div>
 
-            {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mt-3.5">
               <a
                 href={COMMUNITY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={handleJoin}
-                className="flex-1 min-h-[44px] rounded-full inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0F3540] hover:bg-[#0B2831] text-white font-bold text-xs tracking-wider shadow-sm transition-all no-underline"
+                className="flex-1 min-h-[42px] rounded-full inline-flex items-center justify-center gap-2 px-5 py-2 bg-[#111111] hover:bg-[#262626] text-white font-semibold text-xs tracking-wide transition-colors no-underline"
               >
-                <WhatsAppIcon className="w-4 h-4 shrink-0 text-[#25D366]" />
+                <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
                 <span>Join Community</span>
-                <ArrowRight size={13} className="shrink-0 ml-0.5" />
+                <ArrowRight size={13} className="shrink-0" />
               </a>
 
               <button
                 type="button"
                 onClick={handleDismiss}
-                className="py-2 px-3 text-[11px] font-mono font-bold text-[#171717]/70 hover:text-[#171717] uppercase tracking-wider text-center transition-colors"
+                className="py-2 px-3 text-[11px] font-mono font-semibold text-[#737373] hover:text-[#111111] uppercase tracking-wider text-center transition-colors"
               >
                 Maybe later
               </button>

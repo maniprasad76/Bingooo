@@ -36,10 +36,10 @@ interface ProductVariantForm {
 }
 
 const PRESET_COLORS = [
-  { name: 'Charcoal Black', hex: '#171717' },
-  { name: 'Vintage Cream', hex: '#F7EEDB' },
+  { name: 'Charcoal Black', hex: '#111111' },
+  { name: 'Vintage Cream', hex: '#FFFFFF' },
   { name: 'Pure White', hex: '#FFFFFF' },
-  { name: 'Atelier Crimson', hex: '#E6321C' },
+  { name: 'Atelier Crimson', hex: '#111111' },
   { name: 'Heather Grey', hex: '#77736D' },
   { name: 'Midnight Navy', hex: '#1E293B' },
   { name: 'Olive Drab', hex: '#4A553E' },
@@ -148,9 +148,9 @@ export function ProductEditorPage() {
 
   // ── 5. COLORS WHAT WE HAVE ──
   const [selectedColors, setSelectedColors] = useState<Array<{ name: string; hex: string }>>([
-    { name: 'Charcoal Black', hex: '#171717' },
-    { name: 'Vintage Cream', hex: '#F7EEDB' },
-    { name: 'Atelier Crimson', hex: '#E6321C' },
+    { name: 'Charcoal Black', hex: '#111111' },
+    { name: 'Vintage Cream', hex: '#FFFFFF' },
+    { name: 'Atelier Crimson', hex: '#111111' },
   ]);
   const [customColorName, setCustomColorName] = useState('');
   const [customColorHex, setCustomColorHex] = useState('#2563EB');
@@ -270,7 +270,7 @@ export function ProductEditorPage() {
               sku: v.sku,
               size: v.size || 'M',
               color: v.color || 'Standard',
-              colorHex: v.colorHex || v.color_hex || '#171717',
+              colorHex: v.colorHex || v.color_hex || '#111111',
               price: Number(v.price) || p.base_price,
               stockQuantity: Number(v.stockQuantity ?? v.stock_quantity ?? 10),
             }))
@@ -280,7 +280,7 @@ export function ProductEditorPage() {
           const colorMap = new Map<string, string>();
           const sizeSet = new Set<string>();
           p.variants.forEach((v: any) => {
-            if (v.color) colorMap.set(v.color, v.colorHex || v.color_hex || '#171717');
+            if (v.color) colorMap.set(v.color, v.colorHex || v.color_hex || '#111111');
             if (v.size) sizeSet.add(v.size);
           });
           if (colorMap.size > 0) {
@@ -552,11 +552,11 @@ export function ProductEditorPage() {
       {/* ─────────────────────────────────────────────────────────
           STICKY TOP ACTION BAR
       ───────────────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-paper/95 backdrop-blur-md py-3 border-b-2 border-[#171717]">
+      <div className="sticky top-0 z-30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-paper/95 backdrop-blur-md py-3 border-b-2 border-[#111111]">
         <div className="flex items-center gap-3 min-w-0 flex-1">
           <Link
             to="/products"
-            className="w-8 h-8 shrink-0 rounded-lg border-2 border-[#171717] flex items-center justify-center text-muted hover:text-ink hover:bg-beige transition-colors"
+            className="w-8 h-8 shrink-0 rounded-lg border-2 border-[#111111] flex items-center justify-center text-muted hover:text-ink hover:bg-beige transition-colors"
             title="Back to products"
           >
             <ArrowLeft size={16} />
@@ -578,7 +578,7 @@ export function ProductEditorPage() {
                 {status}
               </span>
               {isBestseller && (
-                <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-sm text-[9px] font-black uppercase bg-[#171717] text-white">
+                <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-sm text-[9px] font-black uppercase bg-[#111111] text-white">
                   <Flame size={10} /> Bestseller
                 </span>
               )}
@@ -653,7 +653,7 @@ export function ProductEditorPage() {
         <div className="lg:col-span-7 space-y-6">
           {/* 1. BASIC INFORMATION */}
           <div className="admin-card p-5 space-y-4">
-            <div className="flex items-center justify-between border-b-2 border-[#171717] pb-3">
+            <div className="flex items-center justify-between border-b-2 border-[#111111] pb-3">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-brand-red" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-ink">1. Basic Information</h3>
@@ -693,7 +693,7 @@ export function ProductEditorPage() {
                   </button>
                 </div>
                 <div className="flex items-center">
-                  <span className="inline-flex items-center px-2.5 h-9 border-2 border-r-0 border-[#171717] bg-beige text-xs text-muted font-mono">
+                  <span className="inline-flex items-center px-2.5 h-9 border-2 border-r-0 border-[#111111] bg-beige text-xs text-muted font-mono">
                     /product/
                   </span>
                   <input
@@ -739,7 +739,7 @@ export function ProductEditorPage() {
 
           {/* 2. 5 PRODUCT IMAGES (EXPLICIT SLOTS) */}
           <div className="admin-card p-5 space-y-4">
-            <div className="flex items-center justify-between border-b-2 border-[#171717] pb-3">
+            <div className="flex items-center justify-between border-b-2 border-[#111111] pb-3">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-brand-red" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-ink">
@@ -772,7 +772,7 @@ export function ProductEditorPage() {
                   >
                     {/* Thumbnail + Slot Title */}
                     <div className="flex items-center gap-3">
-                      <div className="relative w-14 h-14 rounded-md overflow-hidden bg-[#EDE0CC] border-2 border-[#171717] shrink-0 flex items-center justify-center">
+                      <div className="relative w-14 h-14 rounded-md overflow-hidden bg-[#F5F5F5] border-2 border-[#111111] shrink-0 flex items-center justify-center">
                         {currentImg ? (
                           <img
                             src={resolveImageUrl(currentImg)}
@@ -854,7 +854,7 @@ export function ProductEditorPage() {
 
           {/* 3. PRICING, SALE TAG & MERCHANDISING BADGES */}
           <div className="admin-card p-5 space-y-4">
-            <div className="flex items-center justify-between border-b-2 border-[#171717] pb-3">
+            <div className="flex items-center justify-between border-b-2 border-[#111111] pb-3">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-brand-red" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-ink">
@@ -904,7 +904,7 @@ export function ProductEditorPage() {
             </div>
 
             {/* Badges & Tags Matrix */}
-            <div className="p-3.5 rounded-lg border-2 border-[#171717] bg-beige/20 space-y-3">
+            <div className="p-3.5 rounded-lg border-2 border-[#111111] bg-beige/20 space-y-3">
               <p className="text-xs font-bold text-ink">Storefront Badges & Flags</p>
 
               {/* Sale Tag Controls */}
@@ -995,7 +995,7 @@ export function ProductEditorPage() {
 
           {/* 4. GARMENT & FABRIC SPECIFICATIONS (DIRECTLY FEEDS "THE DETAILS") */}
           <div className="admin-card p-5 space-y-4">
-            <div className="flex items-center justify-between border-b-2 border-[#171717] pb-3">
+            <div className="flex items-center justify-between border-b-2 border-[#111111] pb-3">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-brand-red" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-ink">
@@ -1091,7 +1091,7 @@ export function ProductEditorPage() {
 
           {/* 5. COLORS WHAT WE HAVE */}
           <div className="admin-card p-5 space-y-4">
-            <div className="flex items-center justify-between border-b-2 border-[#171717] pb-3">
+            <div className="flex items-center justify-between border-b-2 border-[#111111] pb-3">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-brand-red" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-ink">
@@ -1111,7 +1111,7 @@ export function ProductEditorPage() {
                     onClick={() => toggleColorPreset(c)}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-semibold border-2 transition-all ${
                       isSelected
-                        ? 'border-brand-red bg-brand-red/5 text-ink shadow-[3px_3px_0px_#171717]'
+                        ? 'border-brand-red bg-brand-red/5 text-ink shadow-[3px_3px_0px_#111111]'
                         : 'border-border bg-white text-muted hover:border-ink'
                     }`}
                   >
@@ -1132,7 +1132,7 @@ export function ProductEditorPage() {
                 type="color"
                 value={customColorHex}
                 onChange={(e) => setCustomColorHex(e.target.value)}
-                className="w-8 h-8 rounded border-2 border-[#171717] cursor-pointer p-0.5 bg-white"
+                className="w-8 h-8 rounded border-2 border-[#111111] cursor-pointer p-0.5 bg-white"
                 title="Choose custom hex"
               />
               <input
@@ -1155,7 +1155,7 @@ export function ProductEditorPage() {
 
           {/* 6. SIZES WHAT WE HAVE */}
           <div className="admin-card p-5 space-y-4">
-            <div className="flex items-center justify-between border-b-2 border-[#171717] pb-3">
+            <div className="flex items-center justify-between border-b-2 border-[#111111] pb-3">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-brand-red" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-ink">
@@ -1188,7 +1188,7 @@ export function ProductEditorPage() {
 
           {/* 7. VARIANT MATRIX TABLE & STOCK MANAGEMENT */}
           <div className="admin-card p-5 space-y-4">
-            <div className="flex items-center justify-between border-b-2 border-[#171717] pb-3">
+            <div className="flex items-center justify-between border-b-2 border-[#111111] pb-3">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-brand-red" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-ink">
@@ -1199,7 +1199,7 @@ export function ProductEditorPage() {
             </div>
 
             {/* Matrix generator & Bulk Stock toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-beige/40 p-3 rounded-lg border-2 border-[#171717]">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-beige/40 p-3 rounded-lg border-2 border-[#111111]">
               <button
                 type="button"
                 onClick={generateVariantMatrix}
@@ -1220,7 +1220,7 @@ export function ProductEditorPage() {
                 <button
                   type="button"
                   onClick={applyBulkStock}
-                  className="btn-ghost text-xs py-1 px-2.5 border-2 border-[#171717]"
+                  className="btn-ghost text-xs py-1 px-2.5 border-2 border-[#111111]"
                 >
                   Apply All
                 </button>
@@ -1229,7 +1229,7 @@ export function ProductEditorPage() {
 
             {/* Table */}
             {variants.length > 0 && (
-              <div className="overflow-x-auto border-2 border-[#171717] rounded-lg max-h-80 overflow-y-auto">
+              <div className="overflow-x-auto border-2 border-[#111111] rounded-lg max-h-80 overflow-y-auto">
                 <table className="admin-table text-xs">
                   <thead className="sticky top-0 bg-beige/95 backdrop-blur-xs z-10">
                     <tr>
@@ -1305,7 +1305,7 @@ export function ProductEditorPage() {
 
           {/* 8. CATALOG TAGS & SEO */}
           <div className="admin-card p-5 space-y-4">
-            <div className="flex items-center justify-between border-b-2 border-[#171717] pb-3">
+            <div className="flex items-center justify-between border-b-2 border-[#111111] pb-3">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-brand-red" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-ink">8. Search Tags & Google SEO</h3>
@@ -1315,11 +1315,11 @@ export function ProductEditorPage() {
 
             <div>
               <label className="admin-label">Search Tags (Press Enter or Comma)</label>
-              <div className="flex flex-wrap items-center gap-1.5 p-2 rounded-lg border-2 border-[#171717] bg-white min-h-[42px]">
+              <div className="flex flex-wrap items-center gap-1.5 p-2 rounded-lg border-2 border-[#111111] bg-white min-h-[42px]">
                 {tags.map((t) => (
                   <span
                     key={t}
-                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-beige border border-[#171717] font-mono text-xs font-medium text-ink"
+                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm bg-beige border border-[#111111] font-mono text-xs font-medium text-ink"
                   >
                     #{t}
                     <button
@@ -1366,7 +1366,7 @@ export function ProductEditorPage() {
             </div>
 
             {/* Google SERP card */}
-            <div className="p-3 rounded-lg border-2 border-[#171717] bg-white space-y-1">
+            <div className="p-3 rounded-lg border-2 border-[#111111] bg-white space-y-1">
               <span className="text-[10px] font-mono text-muted uppercase tracking-wider">Search Engine Snippet</span>
               <p className="text-xs text-blue-700 font-medium hover:underline cursor-pointer truncate">
                 {seoTitle || `${(title || 'Product Title').toUpperCase()} — BINGOOO`}
@@ -1386,13 +1386,13 @@ export function ProductEditorPage() {
         ======================================================= */}
         <div className="lg:col-span-5 sticky top-20 space-y-4">
           {/* Tab Selector */}
-          <div className="flex items-center justify-between bg-beige/60 p-1 rounded-lg border-2 border-[#171717]">
+          <div className="flex items-center justify-between bg-beige/60 p-1 rounded-lg border-2 border-[#111111]">
             <div className="flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => setPreviewTab('card')}
                 className={`px-3 py-1 text-xs font-bold rounded-md transition-all ${
-                  previewTab === 'card' ? 'bg-white text-ink shadow-[3px_3px_0px_#171717]' : 'text-muted hover:text-ink'
+                  previewTab === 'card' ? 'bg-white text-ink shadow-[3px_3px_0px_#111111]' : 'text-muted hover:text-ink'
                 }`}
               >
                 Storefront Card
@@ -1401,7 +1401,7 @@ export function ProductEditorPage() {
                 type="button"
                 onClick={() => setPreviewTab('details')}
                 className={`px-3 py-1 text-xs font-bold rounded-md transition-all ${
-                  previewTab === 'details' ? 'bg-white text-ink shadow-[3px_3px_0px_#171717]' : 'text-muted hover:text-ink'
+                  previewTab === 'details' ? 'bg-white text-ink shadow-[3px_3px_0px_#111111]' : 'text-muted hover:text-ink'
                 }`}
               >
                 Product Page (Full)
@@ -1414,15 +1414,15 @@ export function ProductEditorPage() {
 
           {/* PREVIEW TAB 1: STOREFRONT CATALOG CARD */}
           {previewTab === 'card' && (
-            <div className="bg-[#F7EEDB] border-2 border-[#171717] p-4 shadow-[4px_4px_0px_#171717]">
-              <div className="text-[10px] font-bold uppercase tracking-widest text-[#6F6A63] mb-2 flex items-center justify-between">
+            <div className="bg-[#FFFFFF] border-2 border-[#111111] p-4 shadow-[4px_4px_0px_#111111]">
+              <div className="text-[10px] font-bold uppercase tracking-widest text-[#737373] mb-2 flex items-center justify-between">
                 <span>CATALOG GRID CARD PREVIEW</span>
                 <span>/shop</span>
               </div>
 
-              <div className="bg-[#F7EEDB] border-2 border-[#171717] overflow-hidden rounded-lg max-w-sm mx-auto shadow-[3px_3px_0px_#171717]">
+              <div className="bg-[#FFFFFF] border-2 border-[#111111] overflow-hidden rounded-lg max-w-sm mx-auto shadow-[3px_3px_0px_#111111]">
                 {/* Image */}
-                <div className="relative aspect-[4/5] bg-[#EDE0CC] overflow-hidden">
+                <div className="relative aspect-[4/5] bg-[#F5F5F5] overflow-hidden">
                   {validImages[0] ? (
                     <img
                       src={validImages[0]}
@@ -1433,7 +1433,7 @@ export function ProductEditorPage() {
                       }}
                     />
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-[#6F6A63]/70">
+                    <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-[#737373]/70">
                       <ImageIcon size={28} />
                       <span className="text-[9px] font-mono font-bold uppercase tracking-widest">No image yet</span>
                     </div>
@@ -1442,24 +1442,24 @@ export function ProductEditorPage() {
                   {/* Badges */}
                   <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10 select-none">
                     {isBestseller && (
-                      <span className="px-2 py-0.5 bg-[#171717] text-white text-[8px] font-black tracking-widest uppercase">
+                      <span className="px-2 py-0.5 bg-[#111111] text-white text-[8px] font-black tracking-widest uppercase">
                         BESTSELLER
                       </span>
                     )}
                     {(isSale || compareAtPrice > basePrice) && (
-                      <span className="px-2 py-0.5 bg-[#E6321C] text-white text-[8px] font-black tracking-widest uppercase">
+                      <span className="px-2 py-0.5 bg-[#111111] text-white text-[8px] font-black tracking-widest uppercase">
                         {effectiveSaleTag}
                       </span>
                     )}
                     {badgeText && !isBestseller && (
-                      <span className="px-2 py-0.5 bg-[#171717] text-white text-[8px] font-black tracking-widest uppercase">
+                      <span className="px-2 py-0.5 bg-[#111111] text-white text-[8px] font-black tracking-widest uppercase">
                         {badgeText}
                       </span>
                     )}
                   </div>
 
                   {customizationEnabled && (
-                    <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 bg-white/90 backdrop-blur-xs text-[#171717] text-[8px] font-extrabold uppercase tracking-wider border-2 border-[#171717]">
+                    <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 bg-white/90 backdrop-blur-xs text-[#111111] text-[8px] font-extrabold uppercase tracking-wider border-2 border-[#111111]">
                       Custom Studio
                     </span>
                   )}
@@ -1467,10 +1467,10 @@ export function ProductEditorPage() {
 
                 {/* Card details */}
                 <div className="p-3.5 space-y-1.5">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#6F6A63]">
+                  <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#737373]">
                     BINGOOO / {selectedCategoryName.toUpperCase()}
                   </p>
-                  <h4 className="text-sm font-extrabold uppercase tracking-tight text-[#171717] leading-tight truncate">
+                  <h4 className="text-sm font-extrabold uppercase tracking-tight text-[#111111] leading-tight truncate">
                     {title || 'CLASSIC OVERSIZED TEE'}
                   </h4>
 
@@ -1482,7 +1482,7 @@ export function ProductEditorPage() {
                         type="button"
                         onClick={() => setPreviewColorIdx(i)}
                         className={`w-3.5 h-3.5 rounded-full border ${
-                          previewColorIdx === i ? 'ring-2 ring-[#171717] ring-offset-1' : 'border-black/20'
+                          previewColorIdx === i ? 'ring-2 ring-[#111111] ring-offset-1' : 'border-black/20'
                         }`}
                         style={{ backgroundColor: c.hex }}
                         title={c.name}
@@ -1491,10 +1491,10 @@ export function ProductEditorPage() {
                   </div>
 
                   {/* Pricing */}
-                  <div className="flex items-baseline gap-2 pt-1 border-t border-[#DDD3C5]/60 mt-2">
-                    <span className="text-sm font-black text-[#171717]">₹{basePrice}</span>
+                  <div className="flex items-baseline gap-2 pt-1 border-t border-[#E5E5E5]/60 mt-2">
+                    <span className="text-sm font-black text-[#111111]">₹{basePrice}</span>
                     {compareAtPrice > basePrice && (
-                      <span className="text-xs text-[#6F6A63] line-through">₹{compareAtPrice}</span>
+                      <span className="text-xs text-[#737373] line-through">₹{compareAtPrice}</span>
                     )}
                     <span className="text-[9px] text-emerald-700 font-bold ml-auto">
                       5% off prepaid
@@ -1507,15 +1507,15 @@ export function ProductEditorPage() {
 
           {/* PREVIEW TAB 2: FULL PRODUCT PAGE (GALLERY + DETAILS) */}
           {previewTab === 'details' && (
-            <div className="bg-[#F7EEDB] border-2 border-[#171717] p-4 shadow-[4px_4px_0px_#171717] space-y-4 max-h-[82vh] overflow-y-auto">
-              <div className="text-[10px] font-bold uppercase tracking-widest text-[#6F6A63] flex items-center justify-between pb-2 border-b border-[#DDD3C5]">
+            <div className="bg-[#FFFFFF] border-2 border-[#111111] p-4 shadow-[4px_4px_0px_#111111] space-y-4 max-h-[82vh] overflow-y-auto">
+              <div className="text-[10px] font-bold uppercase tracking-widest text-[#737373] flex items-center justify-between pb-2 border-b border-[#E5E5E5]">
                 <span>PRODUCT PAGE PREVIEW</span>
                 <span>/product/{slug || 'preview'}</span>
               </div>
 
               {/* 5-Image Gallery Simulation */}
               <div className="space-y-2">
-                <span className="text-[10px] font-bold uppercase text-[#6F6A63] block">
+                <span className="text-[10px] font-bold uppercase text-[#737373] block">
                   Gallery ({validImages.length} images)
                 </span>
                 <div className="flex gap-2 items-center">
@@ -1526,8 +1526,8 @@ export function ProductEditorPage() {
                         key={i}
                         type="button"
                         onClick={() => setPreviewActiveImage(i)}
-                        className={`w-10 h-10 rounded border overflow-hidden bg-[#EDE0CC] ${
-                          previewActiveImage === i ? 'border-2 border-[#171717]' : 'border-[#DDD3C5]'
+                        className={`w-10 h-10 rounded border overflow-hidden bg-[#F5F5F5] ${
+                          previewActiveImage === i ? 'border-2 border-[#111111]' : 'border-[#E5E5E5]'
                         }`}
                       >
                         <img src={src} alt="thumb" className="w-full h-full object-cover" />
@@ -1536,7 +1536,7 @@ export function ProductEditorPage() {
                   </div>
 
                   {/* Main Preview Image */}
-                  <div className="relative aspect-[4/5] flex-1 bg-[#EDE0CC] rounded-lg overflow-hidden border-2 border-[#171717]">
+                  <div className="relative aspect-[4/5] flex-1 bg-[#F5F5F5] rounded-lg overflow-hidden border-2 border-[#111111]">
                     {validImages[previewActiveImage] || validImages[0] ? (
                       <img
                         src={validImages[previewActiveImage] || validImages[0]}
@@ -1544,7 +1544,7 @@ export function ProductEditorPage() {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-[#6F6A63]/70">
+                      <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-[#737373]/70">
                         <ImageIcon size={28} />
                         <span className="text-[9px] font-mono font-bold uppercase tracking-widest">No image yet</span>
                       </div>
@@ -1552,12 +1552,12 @@ export function ProductEditorPage() {
                     {/* Badge */}
                     <div className="absolute top-2 left-2 flex flex-col gap-1 select-none">
                       {isBestseller && (
-                        <span className="px-2 py-0.5 bg-[#171717] text-white text-[8px] font-black uppercase">
+                        <span className="px-2 py-0.5 bg-[#111111] text-white text-[8px] font-black uppercase">
                           BESTSELLER
                         </span>
                       )}
                       {(isSale || compareAtPrice > basePrice) && (
-                        <span className="px-2 py-0.5 bg-[#E6321C] text-white text-[8px] font-black uppercase">
+                        <span className="px-2 py-0.5 bg-[#111111] text-white text-[8px] font-black uppercase">
                           {effectiveSaleTag}
                         </span>
                       )}
@@ -1567,21 +1567,21 @@ export function ProductEditorPage() {
               </div>
 
               {/* Title & Price Header */}
-              <div className="space-y-1.5 pt-2 border-t border-[#DDD3C5]">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6F6A63]">
+              <div className="space-y-1.5 pt-2 border-t border-[#E5E5E5]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#737373]">
                   BINGOOO / {selectedCategoryName.toUpperCase()}
                 </p>
-                <h3 className="text-base font-black uppercase tracking-tight text-[#171717]">
+                <h3 className="text-base font-black uppercase tracking-tight text-[#111111]">
                   {(title || 'CLASSIC LOGO TEE').toUpperCase()}
                 </h3>
 
                 <div className="flex items-baseline gap-2 pt-1">
-                  <span className="text-lg font-black text-[#171717]">₹{basePrice}</span>
+                  <span className="text-lg font-black text-[#111111]">₹{basePrice}</span>
                   {compareAtPrice > basePrice && (
-                    <span className="text-xs text-[#6F6A63] line-through">₹{compareAtPrice}</span>
+                    <span className="text-xs text-[#737373] line-through">₹{compareAtPrice}</span>
                   )}
                   {discountPercent > 0 && (
-                    <span className="px-1.5 py-0.5 bg-[#E6321C] text-white text-[8px] font-black uppercase">
+                    <span className="px-1.5 py-0.5 bg-[#111111] text-white text-[8px] font-black uppercase">
                       Save {discountPercent}%
                     </span>
                   )}
@@ -1589,9 +1589,9 @@ export function ProductEditorPage() {
               </div>
 
               {/* Colors & Sizes What We Have */}
-              <div className="space-y-2 pt-2 border-t border-[#DDD3C5]">
+              <div className="space-y-2 pt-2 border-t border-[#E5E5E5]">
                 <div>
-                  <span className="text-[10px] font-bold uppercase text-[#171717] block mb-1">
+                  <span className="text-[10px] font-bold uppercase text-[#111111] block mb-1">
                     Colors: {selectedColors.map((c) => c.name).join(', ')}
                   </span>
                   <div className="flex gap-1.5">
@@ -1607,14 +1607,14 @@ export function ProductEditorPage() {
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-bold uppercase text-[#171717] block mb-1">
+                  <span className="text-[10px] font-bold uppercase text-[#111111] block mb-1">
                     Sizes What We Have
                   </span>
                   <div className="flex flex-wrap gap-1">
                     {selectedSizes.map((sz) => (
                       <span
                         key={sz}
-                        className="px-2 py-0.5 rounded text-[10px] font-bold border-2 border-[#171717] bg-white text-[#171717]"
+                        className="px-2 py-0.5 rounded text-[10px] font-bold border-2 border-[#111111] bg-white text-[#111111]"
                       >
                         {sz}
                       </span>
@@ -1624,30 +1624,30 @@ export function ProductEditorPage() {
               </div>
 
               {/* "THE DETAILS" 4-Box Section Preview */}
-              <div className="space-y-2 pt-2 border-t border-[#DDD3C5]">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#171717] block">
+              <div className="space-y-2 pt-2 border-t border-[#E5E5E5]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#111111] block">
                   THE DETAILS (Product Page Grid)
                 </span>
-                <p className="text-[11px] text-[#6F6A63] leading-relaxed italic">
+                <p className="text-[11px] text-[#737373] leading-relaxed italic">
                   "{description || 'Designed for everyday movement and built around effortless styling...'}"
                 </p>
 
                 <div className="grid grid-cols-2 gap-1.5 text-[10px]">
-                  <div className="p-2 bg-white border-2 border-[#171717]">
-                    <span className="font-bold text-[9px] uppercase text-[#6F6A63] block">Fabric</span>
-                    <span className="font-semibold text-[#171717]">{fabric || '240 GSM Combed Cotton'}</span>
+                  <div className="p-2 bg-white border-2 border-[#111111]">
+                    <span className="font-bold text-[9px] uppercase text-[#737373] block">Fabric</span>
+                    <span className="font-semibold text-[#111111]">{fabric || '240 GSM Combed Cotton'}</span>
                   </div>
-                  <div className="p-2 bg-white border-2 border-[#171717]">
-                    <span className="font-bold text-[9px] uppercase text-[#6F6A63] block">Fit</span>
-                    <span className="font-semibold text-[#171717]">{fit || 'Boxy Drop Shoulder'}</span>
+                  <div className="p-2 bg-white border-2 border-[#111111]">
+                    <span className="font-bold text-[9px] uppercase text-[#737373] block">Fit</span>
+                    <span className="font-semibold text-[#111111]">{fit || 'Boxy Drop Shoulder'}</span>
                   </div>
-                  <div className="p-2 bg-white border-2 border-[#171717]">
-                    <span className="font-bold text-[9px] uppercase text-[#6F6A63] block">Design</span>
-                    <span className="font-semibold text-[#171717]">{designDetails || 'Signature minimal print'}</span>
+                  <div className="p-2 bg-white border-2 border-[#111111]">
+                    <span className="font-bold text-[9px] uppercase text-[#737373] block">Design</span>
+                    <span className="font-semibold text-[#111111]">{designDetails || 'Signature minimal print'}</span>
                   </div>
-                  <div className="p-2 bg-white border-2 border-[#171717]">
-                    <span className="font-bold text-[9px] uppercase text-[#6F6A63] block">Care</span>
-                    <span className="font-semibold text-[#171717]">{careInstructions || 'Machine wash cold'}</span>
+                  <div className="p-2 bg-white border-2 border-[#111111]">
+                    <span className="font-bold text-[9px] uppercase text-[#737373] block">Care</span>
+                    <span className="font-semibold text-[#111111]">{careInstructions || 'Machine wash cold'}</span>
                   </div>
                 </div>
               </div>
@@ -1658,19 +1658,19 @@ export function ProductEditorPage() {
           <div className="admin-card p-4 space-y-2">
             <h4 className="text-xs font-bold uppercase tracking-wider text-ink">Catalog Summary</h4>
             <div className="grid grid-cols-2 gap-2 pt-1 text-xs">
-              <div className="p-2.5 bg-[#F7EEDB] border-2 border-[#171717]">
+              <div className="p-2.5 bg-[#FFFFFF] border-2 border-[#111111]">
                 <span className="text-[10px] text-muted uppercase block">Active Colors</span>
                 <span className="text-sm font-black text-ink">{selectedColors.length} Colors</span>
               </div>
-              <div className="p-2.5 bg-[#F7EEDB] border-2 border-[#171717]">
+              <div className="p-2.5 bg-[#FFFFFF] border-2 border-[#111111]">
                 <span className="text-[10px] text-muted uppercase block">Active Sizes</span>
                 <span className="text-sm font-black text-ink">{selectedSizes.length} Sizes</span>
               </div>
-              <div className="p-2.5 bg-[#F7EEDB] border-2 border-[#171717]">
+              <div className="p-2.5 bg-[#FFFFFF] border-2 border-[#111111]">
                 <span className="text-[10px] text-muted uppercase block">Total SKUs</span>
                 <span className="text-sm font-black text-ink">{variants.length}</span>
               </div>
-              <div className="p-2.5 bg-[#F7EEDB] border-2 border-[#171717]">
+              <div className="p-2.5 bg-[#FFFFFF] border-2 border-[#111111]">
                 <span className="text-[10px] text-muted uppercase block">Total Units</span>
                 <span className="text-sm font-black text-ink">{totalInventory}</span>
               </div>

@@ -136,7 +136,7 @@ export function OrderSuccessPage() {
       };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#F7EEDB] font-sans text-[#171717] antialiased">
+    <div className="relative min-h-screen overflow-hidden bg-[#FFFFFF] font-sans text-[#111111] antialiased">
       <SEO
         title={isConfirmed ? `Order confirmed · ${order.order_number}` : `Order ${order.order_number}`}
         description="Thank you for shopping with Bingooo."
@@ -146,7 +146,7 @@ export function OrderSuccessPage() {
       {/* Soft glow behind the hero */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[900px] max-w-[160vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,#EDE0CC,transparent)] print:hidden"
+        className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[900px] max-w-[160vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,#F5F5F5,transparent)] print:hidden"
       />
 
       <div className="relative mx-auto max-w-[1120px] px-4 pb-20 pt-10 sm:px-6 sm:pt-16">
@@ -156,21 +156,21 @@ export function OrderSuccessPage() {
 
           <m.p
             {...fadeUp(0.35)}
-            className="mt-7 mb-0 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E6321C]"
+            className="mt-7 mb-0 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#111111]"
           >
             {isPaid ? 'Order confirmed' : 'Awaiting payment'}
           </m.p>
 
           <m.h1
             {...fadeUp(0.45)}
-            className="m-0 mt-3 font-script text-[clamp(36px,7vw,68px)] leading-[1.02] text-[#0F3540]"
+            className="m-0 mt-3 font-heading font-bold tracking-tight text-[clamp(36px,7vw,68px)] leading-[1.02] text-[#111111]"
           >
             {isConfirmed ? (
               <>
                 Thank you{firstName ? ',' : ''}
                 {firstName && (
                   <>
-                    <br className="sm:hidden" /> <span className="text-[#E6321C]">{firstName}.</span>
+                    <br className="sm:hidden" /> <span className="text-[#111111]">{firstName}.</span>
                   </>
                 )}
                 {!firstName && '.'}
@@ -182,7 +182,7 @@ export function OrderSuccessPage() {
 
           <m.p
             {...fadeUp(0.55)}
-            className="mx-auto mb-0 mt-5 max-w-[540px] text-xs sm:text-sm font-medium leading-relaxed text-[#5C574F]"
+            className="mx-auto mb-0 mt-5 max-w-[540px] text-xs sm:text-sm font-medium leading-relaxed text-[#525252]"
           >
             {isPaid
               ? 'Your payment was received and your order is confirmed. We’re getting your pieces ready for dispatch.'
@@ -193,18 +193,18 @@ export function OrderSuccessPage() {
             <button
               type="button"
               onClick={handleCopy}
-              className="group inline-flex items-center gap-2.5 rounded-full border border-[#DDD3C5] bg-white px-4 py-2 shadow-xs hover:border-[#0F3540] transition-all cursor-pointer"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-[#E5E5E5] bg-white px-4 py-2 shadow-xs hover:border-[#111111] transition-all cursor-pointer"
               aria-label={`Copy order number ${order.order_number}`}
             >
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#6F6A63]">ORDER</span>
-              <span className="font-mono text-xs font-bold tracking-wider text-[#0F3540]">{order.order_number}</span>
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#737373]">ORDER</span>
+              <span className="font-mono text-xs font-bold tracking-wider text-[#111111]">{order.order_number}</span>
               {copied ? (
-                <Check size={14} className="text-[#E6321C]" />
+                <Check size={14} className="text-[#111111]" />
               ) : (
-                <Copy size={14} className="text-[#6F6A63] transition-colors group-hover:text-[#0F3540]" />
+                <Copy size={14} className="text-[#737373] transition-colors group-hover:text-[#111111]" />
               )}
             </button>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD3C5] bg-[#FAF6EE] px-4 py-2 font-mono text-[11px] font-bold text-[#0F3540]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E5] bg-[#FAFAFA] px-4 py-2 font-mono text-[11px] font-bold text-[#111111]">
               <Clock size={12} />
               {placedDate} · {placedTime}
             </span>
@@ -213,16 +213,16 @@ export function OrderSuccessPage() {
           {isPaid && maskedPhone && (whatsappStatus === 'sent' || whatsappStatus === 'sending') && (
             <m.div
               {...fadeUp(0.75)}
-              className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#DDD3C5] bg-white px-4 py-1.5 font-mono text-[11px] font-bold text-[#171717] shadow-xs"
+              className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#E5E5E5] bg-white px-4 py-1.5 font-mono text-[11px] font-bold text-[#111111] shadow-xs"
               aria-live="polite"
             >
-              <WhatsAppIcon className="h-3.5 w-3.5 text-[#25D366]" />
+              <WhatsAppIcon className="h-3.5 w-3.5 text-[#111111]" />
               {whatsappStatus === 'sent' ? (
                 <span>
-                  Confirmation sent on WhatsApp <span className="font-mono text-[#E6321C]">{maskedPhone}</span>
+                  Confirmation sent on WhatsApp <span className="font-mono text-[#111111]">{maskedPhone}</span>
                 </span>
               ) : (
-                <span className="text-[#6F6A63]">Sending confirmation on WhatsApp…</span>
+                <span className="text-[#737373]">Sending confirmation on WhatsApp…</span>
               )}
             </m.div>
           )}
@@ -230,14 +230,14 @@ export function OrderSuccessPage() {
           <m.div {...fadeUp(0.8)} className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row print:hidden">
             <Link
               to={trackHref}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F3540] hover:bg-[#0B2831] text-white px-7 py-3.5 text-xs font-bold tracking-wider shadow-sm transition-all no-underline"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#111111] hover:bg-[#262626] text-white px-7 py-3.5 text-xs font-bold tracking-wider shadow-sm transition-all no-underline"
             >
               <Truck size={15} />
               <span>Track Order</span>
             </Link>
             <Link
               to="/shop"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#171717] border border-[#DDD3C5] hover:border-[#0F3540] px-7 py-3.5 text-xs font-bold tracking-wider shadow-xs transition-all no-underline"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#111111] border border-[#E5E5E5] hover:border-[#111111] px-7 py-3.5 text-xs font-bold tracking-wider shadow-xs transition-all no-underline"
             >
               <span>Continue Shopping</span>
               <ArrowRight size={15} />
@@ -250,19 +250,19 @@ export function OrderSuccessPage() {
           {/* Receipt */}
           <m.section
             {...fadeUp(0.9)}
-            className="relative rounded-2xl border border-[#DDD3C5] bg-white shadow-sm lg:col-span-7 overflow-hidden"
+            className="relative rounded-2xl border border-[#E5E5E5] bg-white shadow-sm lg:col-span-7 overflow-hidden"
             aria-labelledby="order-summary-heading"
           >
-            <div className="flex items-center justify-between gap-3 px-5 pb-4 pt-5 border-b border-[#DDD3C5] sm:px-7 sm:pt-6">
-              <h2 id="order-summary-heading" className="m-0 font-script text-2xl text-[#0F3540]">
+            <div className="flex items-center justify-between gap-3 px-5 pb-4 pt-5 border-b border-[#E5E5E5] sm:px-7 sm:pt-6">
+              <h2 id="order-summary-heading" className="m-0 font-heading font-bold tracking-tight text-2xl text-[#111111]">
                 Your Order
               </h2>
-              <span className="rounded-full border border-[#DDD3C5] bg-[#FAF6EE] px-3 py-0.5 font-mono text-[10px] font-bold uppercase text-[#0F3540]">
+              <span className="rounded-full border border-[#E5E5E5] bg-[#FAFAFA] px-3 py-0.5 font-mono text-[10px] font-bold uppercase text-[#111111]">
                 {itemCount} {itemCount === 1 ? 'Piece' : 'Pieces'}
               </span>
             </div>
 
-            <ul className="m-0 list-none divide-y divide-[#DDD3C5] px-5 sm:px-7">
+            <ul className="m-0 list-none divide-y divide-[#E5E5E5] px-5 sm:px-7">
               {items.map((item) => {
                 const title = item.product_title || item.title_snapshot || 'Item';
                 const variant = item.variant_snapshot_json || {};
@@ -270,7 +270,7 @@ export function OrderSuccessPage() {
                 const lineTotal = item.total ?? Number(item.unit_price || 0) * Number(item.quantity || 1);
                 return (
                   <li key={item.id} className="flex items-center gap-4 py-4">
-                    <div className="h-[84px] w-[68px] shrink-0 overflow-hidden rounded-xl border border-[#DDD3C5] bg-[#FAF6EE]">
+                    <div className="h-[84px] w-[68px] shrink-0 overflow-hidden rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]">
                       {item.image_url ? (
                         <img src={item.image_url} alt={title} className="h-full w-full object-cover" loading="lazy" />
                       ) : (
@@ -278,25 +278,25 @@ export function OrderSuccessPage() {
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="m-0 truncate text-[14px] font-bold leading-snug sm:text-[15px] text-[#171717]">{title}</p>
-                      {meta && <p className="m-0 mt-0.5 font-mono text-[11px] text-[#6F6A63]">{meta}</p>}
+                      <p className="m-0 truncate text-[14px] font-bold leading-snug sm:text-[15px] text-[#111111]">{title}</p>
+                      {meta && <p className="m-0 mt-0.5 font-mono text-[11px] text-[#737373]">{meta}</p>}
                       <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                        <span className="font-mono text-[10px] font-bold text-[#6F6A63] rounded-full border border-[#DDD3C5] px-2 py-0.5">Qty {item.quantity || 1}</span>
+                        <span className="font-mono text-[10px] font-bold text-[#737373] rounded-full border border-[#E5E5E5] px-2 py-0.5">Qty {item.quantity || 1}</span>
                         {item.customization && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#E6321C] text-white px-2 py-0.5 font-mono text-[9px] font-bold uppercase">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#111111] text-white px-2 py-0.5 font-mono text-[9px] font-bold uppercase">
                             <Sparkles size={9} />
                             CUSTOM
                           </span>
                         )}
                       </div>
                     </div>
-                    <span className="shrink-0 font-mono text-[14px] font-bold text-[#E6321C]">{formatINR(lineTotal)}</span>
+                    <span className="shrink-0 font-mono text-[14px] font-bold text-[#111111]">{formatINR(lineTotal)}</span>
                   </li>
                 );
               })}
             </ul>
 
-            <dl className="m-0 space-y-2 px-5 pb-6 pt-4 border-t border-[#DDD3C5] font-mono text-xs sm:px-7">
+            <dl className="m-0 space-y-2 px-5 pb-6 pt-4 border-t border-[#E5E5E5] font-mono text-xs sm:px-7">
               <SummaryRow label="SUBTOTAL" value={formatINR(order.subtotal ?? order.total)} />
               {discount > 0 && <SummaryRow label="DISCOUNT" value={`−${formatINR(discount)}`} accent />}
               <SummaryRow
@@ -305,16 +305,16 @@ export function OrderSuccessPage() {
                 accent={!order.shipping_fee}
               />
               <SummaryRow label="TAXES" value="INCLUSIVE" />
-              <div className="flex items-end justify-between border-t border-[#DDD3C5] pt-4 mt-2">
-                <dt className="text-xs font-bold uppercase text-[#171717]">
+              <div className="flex items-end justify-between border-t border-[#E5E5E5] pt-4 mt-2">
+                <dt className="text-xs font-bold uppercase text-[#111111]">
                   {isPaid ? 'Total Paid' : 'Total Amount'}
-                  <span className="mt-0.5 block font-mono text-[10px] font-normal text-[#6F6A63]">
+                  <span className="mt-0.5 block font-mono text-[10px] font-normal text-[#737373]">
                     {isPaid
                       ? 'Paid Online • 100% Secure'
                       : 'Payment Pending'}
                   </span>
                 </dt>
-                <dd className="m-0 font-mono text-2xl font-bold tracking-tight text-[#0F3540] sm:text-3xl">
+                <dd className="m-0 font-mono text-2xl font-bold tracking-tight text-[#111111] sm:text-3xl">
                   {formatINR(order.total)}
                 </dd>
               </div>
@@ -323,8 +323,8 @@ export function OrderSuccessPage() {
 
           <div className="space-y-6 lg:col-span-5">
             {/* What happens next */}
-            <m.section {...fadeUp(1)} className="rounded-2xl border border-[#DDD3C5] bg-white p-5 sm:p-7 shadow-sm" aria-labelledby="next-heading">
-              <h2 id="next-heading" className="m-0 font-script text-2xl text-[#0F3540] pb-3 border-b border-[#DDD3C5]">
+            <m.section {...fadeUp(1)} className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-sm" aria-labelledby="next-heading">
+              <h2 id="next-heading" className="m-0 font-heading font-bold tracking-tight text-2xl text-[#111111] pb-3 border-b border-[#E5E5E5]">
                 What Happens Next
               </h2>
               <ProgressTimeline status={String(order.status || '')} paid={isConfirmed} placedTime={placedTime} />
@@ -332,30 +332,30 @@ export function OrderSuccessPage() {
 
             {/* Delivery address */}
             {(address.line1 || address.city) && (
-              <m.section {...fadeUp(1.1)} className="rounded-2xl border border-[#DDD3C5] bg-white p-5 sm:p-7 shadow-sm" aria-labelledby="address-heading">
-                <h2 id="address-heading" className="m-0 flex items-center gap-2 font-script text-2xl text-[#0F3540] pb-3 border-b border-[#DDD3C5]">
-                  <MapPin size={16} className="text-[#E6321C]" />
+              <m.section {...fadeUp(1.1)} className="rounded-2xl border border-[#E5E5E5] bg-white p-5 sm:p-7 shadow-sm" aria-labelledby="address-heading">
+                <h2 id="address-heading" className="m-0 flex items-center gap-2 font-heading font-bold tracking-tight text-2xl text-[#111111] pb-3 border-b border-[#E5E5E5]">
+                  <MapPin size={16} className="text-[#111111]" />
                   Delivering To
                 </h2>
-                <div className="mt-3 text-xs leading-relaxed text-[#6F6A63]">
-                  {address.name && <p className="m-0 text-sm font-bold text-[#171717]">{address.name}</p>}
+                <div className="mt-3 text-xs leading-relaxed text-[#737373]">
+                  {address.name && <p className="m-0 text-sm font-bold text-[#111111]">{address.name}</p>}
                   <p className="m-0 mt-1">
                     {[address.line1, address.line2].filter(Boolean).join(', ')}
                     <br />
                     {[address.city, address.state].filter(Boolean).join(', ')}
                     {address.postalCode ? ` ${address.postalCode}` : ''}
                   </p>
-                  {address.phone && <p className="m-0 mt-1.5 font-mono text-xs font-bold text-[#171717]">{address.phone}</p>}
+                  {address.phone && <p className="m-0 mt-1.5 font-mono text-xs font-bold text-[#111111]">{address.phone}</p>}
                 </div>
               </m.section>
             )}
 
             {/* Help */}
-            <m.section {...fadeUp(1.2)} className="rounded-2xl bg-[#0F3540] p-5 text-white sm:p-7 shadow-md print:hidden">
-              <h2 className="m-0 font-script text-2xl text-white pb-3 border-b border-white/15">
+            <m.section {...fadeUp(1.2)} className="rounded-2xl bg-[#111111] p-5 text-white sm:p-7 shadow-md print:hidden">
+              <h2 className="m-0 font-heading font-bold tracking-tight text-2xl text-white pb-3 border-b border-white/15">
                 Need Assistance?
               </h2>
-              <p className="m-0 mt-2 text-xs leading-relaxed text-[#CBDCE0]">
+              <p className="m-0 mt-2 text-xs leading-relaxed text-[#D4D4D4]">
                 Size swap, address fix or delivery query — connect with us directly on WhatsApp with your order number.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -364,9 +364,9 @@ export function OrderSuccessPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => triggerHaptic('light')}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#0F3540] hover:bg-[#F7EEDB] transition-all no-underline"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#111111] hover:bg-[#FFFFFF] transition-all no-underline"
                 >
-                  <WhatsAppIcon className="h-3.5 w-3.5 text-[#25D366]" />
+                  <WhatsAppIcon className="h-3.5 w-3.5 text-[#111111]" />
                   <span>WhatsApp Concierge</span>
                 </a>
                 <Link
@@ -396,8 +396,8 @@ export function OrderSuccessPage() {
 function SummaryRow({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
     <div className="flex items-center justify-between">
-      <dt className="text-[#6F6A63]">{label}</dt>
-      <dd className={`m-0 font-mono ${accent ? 'font-semibold text-[#E6321C]' : 'text-[#171717]'}`}>{value}</dd>
+      <dt className="text-[#737373]">{label}</dt>
+      <dd className={`m-0 font-mono ${accent ? 'font-semibold text-[#111111]' : 'text-[#111111]'}`}>{value}</dd>
     </div>
   );
 }
@@ -408,7 +408,7 @@ const CONFETTI = Array.from({ length: 20 }, (_, i) => {
   return {
     x: Math.cos(angle) * distance,
     y: Math.sin(angle) * distance * 0.8,
-    color: ['#E6321C', '#171717', '#C9B79C', '#E6321C'][i % 4],
+    color: ['#111111', '#111111', '#C9B79C', '#111111'][i % 4],
     round: i % 3 === 0,
     size: 5 + (i % 3) * 2,
     rotate: (i * 67) % 360,
@@ -422,7 +422,7 @@ function ConfirmedBadge({ reduceMotion }: { reduceMotion: boolean }) {
         <>
           <m.span
             aria-hidden
-            className="absolute h-24 w-24 rounded-full border-2 border-[#E6321C] print:hidden"
+            className="absolute h-24 w-24 rounded-full border-2 border-[#111111] print:hidden"
             initial={{ scale: 0.8, opacity: 0.6 }}
             animate={{ scale: 1.9, opacity: 0 }}
             transition={{ duration: 1.4, delay: 0.3, ease: 'easeOut' }}
@@ -441,7 +441,7 @@ function ConfirmedBadge({ reduceMotion }: { reduceMotion: boolean }) {
         </>
       )}
       <m.div
-        className="relative grid h-24 w-24 place-items-center rounded-full bg-[#E6321C] text-white shadow-[0_18px_50px_-14px_rgba(230,50,28,0.75)]"
+        className="relative grid h-24 w-24 place-items-center rounded-full bg-[#111111] text-white shadow-[0_18px_50px_-14px_rgba(230,50,28,0.75)]"
         initial={reduceMotion ? false : { scale: 0.5, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 260, damping: 17 }}
@@ -461,7 +461,7 @@ function ConfirmedBadge({ reduceMotion }: { reduceMotion: boolean }) {
 
 function PendingBadge() {
   return (
-    <div className="grid h-24 w-24 place-items-center rounded-full border border-[#DDD3C5] bg-white text-[#171717]">
+    <div className="grid h-24 w-24 place-items-center rounded-full border border-[#E5E5E5] bg-white text-[#111111]">
       <Clock size={38} strokeWidth={2.2} />
     </div>
   );
@@ -495,28 +495,28 @@ function ProgressTimeline({ status, paid, placedTime }: { status: string; paid: 
             {i < STEPS.length - 1 && (
               <span
                 aria-hidden
-                className={`absolute left-[15px] top-8 h-[calc(100%-32px)] w-[2px] rounded-full ${i < done ? 'bg-[#E6321C]' : 'bg-[#EDE0CC]'}`}
+                className={`absolute left-[15px] top-8 h-[calc(100%-32px)] w-[2px] rounded-full ${i < done ? 'bg-[#111111]' : 'bg-[#F5F5F5]'}`}
               />
             )}
             <span
               className={`relative grid h-8 w-8 shrink-0 place-items-center rounded-full ${isDone
-                ? 'bg-[#E6321C] text-white'
+                ? 'bg-[#111111] text-white'
                 : isNext
-                  ? 'border-2 border-[#171717] bg-white text-[#171717]'
-                  : 'border border-[#DDD3C5] bg-[#F7EEDB] text-[#6F6A63]'
+                  ? 'border-2 border-[#111111] bg-white text-[#111111]'
+                  : 'border border-[#E5E5E5] bg-[#FFFFFF] text-[#737373]'
                 }`}
             >
               <Icon size={15} strokeWidth={isDone ? 3 : 2} />
             </span>
             <div className="min-w-0 pt-1">
-              <p className={`m-0 flex flex-wrap items-center gap-2 text-[14px] font-bold ${isDone || isNext ? 'text-[#171717]' : 'text-[#6F6A63]'}`}>
+              <p className={`m-0 flex flex-wrap items-center gap-2 text-[14px] font-bold ${isDone || isNext ? 'text-[#111111]' : 'text-[#737373]'}`}>
                 {step.title}
-                {i === 0 && isDone && <span className="font-mono text-[10px] font-normal text-[#6F6A63]">{placedTime}</span>}
+                {i === 0 && isDone && <span className="font-mono text-[10px] font-normal text-[#737373]">{placedTime}</span>}
                 {isNext && (
-                  <span className="rounded-full bg-[#171717] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">Up next</span>
+                  <span className="rounded-full bg-[#111111] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">Up next</span>
                 )}
               </p>
-              <p className="m-0 mt-0.5 text-[12.5px] leading-relaxed text-[#6F6A63]">{step.body}</p>
+              <p className="m-0 mt-0.5 text-[12.5px] leading-relaxed text-[#737373]">{step.body}</p>
             </div>
           </li>
         );
@@ -531,16 +531,16 @@ function OrderUnavailable({ paymentFailed, orderNumber }: { paymentFailed: boole
     : `Hi Bingooo, I need help finding my order${orderNumber ? ` #${orderNumber}` : ''}.`;
 
   return (
-    <div className="min-h-[70vh] bg-[#F7EEDB] px-4 py-16 sm:py-24 font-sans text-[#171717]">
+    <div className="min-h-[70vh] bg-[#FFFFFF] px-4 py-16 sm:py-24 font-sans text-[#111111]">
       <SEO title={paymentFailed ? 'Payment Not Completed' : 'Order Details'} noindex />
-      <div className="mx-auto max-w-[520px] rounded-2xl border border-[#DDD3C5] bg-white p-7 sm:p-9 text-center shadow-sm">
-        <div className="mx-auto mb-5 grid h-12 w-12 place-items-center rounded-2xl border border-[#DDD3C5] bg-[#FAF6EE]">
-          {paymentFailed ? <AlertCircle size={22} className="text-[#E6321C]" /> : <PackageCheck size={22} className="text-[#0F3540]" />}
+      <div className="mx-auto max-w-[520px] rounded-2xl border border-[#E5E5E5] bg-white p-7 sm:p-9 text-center shadow-sm">
+        <div className="mx-auto mb-5 grid h-12 w-12 place-items-center rounded-2xl border border-[#E5E5E5] bg-[#FAFAFA]">
+          {paymentFailed ? <AlertCircle size={22} className="text-[#111111]" /> : <PackageCheck size={22} className="text-[#111111]" />}
         </div>
-        <h1 className="m-0 font-script text-3xl sm:text-4xl text-[#0F3540]">
+        <h1 className="m-0 font-heading font-bold tracking-tight text-3xl sm:text-4xl text-[#111111]">
           {paymentFailed ? 'Payment Not Completed' : 'Order Details Pending'}
         </h1>
-        <p className="mx-auto mt-3 mb-0 max-w-[400px] text-xs leading-relaxed text-[#6F6A63]">
+        <p className="mx-auto mt-3 mb-0 max-w-[400px] text-xs leading-relaxed text-[#737373]">
           {paymentFailed
             ? 'Your transaction did not complete, so no charges were placed. Your bag remains preserved so you can easily retry.'
             : `${orderNumber ? `Order #${orderNumber} is registered. ` : ''}Sign in to review full status and dispatch telemetry under My Orders.`}
@@ -548,7 +548,7 @@ function OrderUnavailable({ paymentFailed, orderNumber }: { paymentFailed: boole
         <div className="mt-7 flex flex-col sm:flex-row items-stretch justify-center gap-3">
           <Link
             to={paymentFailed ? '/cart' : '/account/orders'}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F3540] hover:bg-[#0B2831] px-6 py-3 text-xs font-bold tracking-wider text-white shadow-sm transition-all no-underline"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#111111] hover:bg-[#262626] px-6 py-3 text-xs font-bold tracking-wider text-white shadow-sm transition-all no-underline"
           >
             {paymentFailed ? 'Return to Bag' : 'View My Orders'}
             <ArrowRight size={14} />
@@ -557,9 +557,9 @@ function OrderUnavailable({ paymentFailed, orderNumber }: { paymentFailed: boole
             href={getWhatsAppUrl(helpMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#DDD3C5] bg-white px-6 py-3 text-xs font-bold tracking-wider text-[#171717] hover:border-[#0F3540] transition-all no-underline"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E5E5E5] bg-white px-6 py-3 text-xs font-bold tracking-wider text-[#111111] hover:border-[#111111] transition-all no-underline"
           >
-            <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+            <WhatsAppIcon className="w-4 h-4 text-[#111111]" />
             <span>Get Help</span>
           </a>
         </div>

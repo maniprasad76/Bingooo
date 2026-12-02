@@ -16,13 +16,13 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="flex flex-col gap-1.5 w-full">
         {label && (
-          <label htmlFor={inputId} className="text-xs font-bold tracking-wide text-[#171717]">
+          <label htmlFor={inputId} className="text-xs font-semibold tracking-wide text-[#111111]">
             {label}
           </label>
         )}
         <div className="relative flex items-center w-full">
           {leftIcon && (
-            <div className="pointer-events-none absolute left-3.5 flex items-center justify-center text-[#5C574F]">
+            <div className="pointer-events-none absolute left-3.5 flex items-center justify-center text-[#737373]">
               {leftIcon}
             </div>
           )}
@@ -30,16 +30,16 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             className={cn(
-              'h-11 w-full rounded-xl border bg-white px-3.5 text-sm font-medium text-[#171717]',
-              'placeholder:text-[#8C867E] placeholder:font-normal',
+              'h-11 w-full rounded-lg border bg-white px-3.5 text-sm font-medium text-[#111111]',
+              'placeholder:text-[#A3A3A3] placeholder:font-normal',
               'transition-all duration-150',
-              'focus:outline-none focus:ring-2 focus:ring-[#0F3540]/15',
-              'disabled:bg-[#EDE0CC]/40 disabled:opacity-60 disabled:cursor-not-allowed',
+              'focus:outline-none focus:ring-2 focus:ring-[#111111]/10',
+              'disabled:bg-[#F5F5F5] disabled:opacity-60 disabled:cursor-not-allowed',
               leftIcon && 'pl-10',
               rightElement && 'pr-11',
               error
-                ? 'border-[#E6321C] focus:border-[#E6321C] focus:ring-[#E6321C]/15'
-                : 'border-[#DDD3C5] focus:border-[#0F3540]',
+                ? 'border-[#111111] focus:border-[#111111]'
+                : 'border-[#E5E5E5] focus:border-[#111111]',
               className,
             )}
             aria-invalid={error ? 'true' : undefined}
@@ -53,12 +53,12 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           )}
         </div>
         {error && (
-          <p id={`${inputId}-error`} className="text-xs font-semibold text-[#E6321C]" role="alert">
+          <p id={`${inputId}-error`} className="text-xs font-semibold text-[#111111]" role="alert">
             {error}
           </p>
         )}
         {hint && !error && (
-          <p id={`${inputId}-hint`} className="text-xs text-[#6F6A63]">
+          <p id={`${inputId}-hint`} className="text-xs text-[#737373]">
             {hint}
           </p>
         )}

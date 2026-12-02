@@ -39,7 +39,6 @@ import {
   localBusinessSchema,
   GOOGLE_MAPS_STORE_URL,
 } from '../src/lib/seo/catalog-seo.mjs';
-import { ABOUT_HERO_SIZES, ABOUT_HERO_WIDTHS } from '../src/lib/hero-image.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '../dist');
@@ -218,7 +217,7 @@ function renderPage(page) {
     // (the loading screen covers it meanwhile). Same content the app renders.
     html = html.replace(
       /<div id="root">/,
-      `<div id="root"><div id="seo-prerender" style="max-width:1100px;margin:0 auto;padding:32px 20px;font-family:Manrope,system-ui,sans-serif;color:#171717;background:#F7EEDB;line-height:1.6">${page.bodyHtml}</div>`,
+      `<div id="root"><div id="seo-prerender" style="max-width:1100px;margin:0 auto;padding:32px 20px;font-family:Manrope,system-ui,sans-serif;color:#111111;background:#FFFFFF;line-height:1.6">${page.bodyHtml}</div>`,
     );
   }
   return html;
@@ -252,16 +251,6 @@ function routeChunkPreloads(src) {
     .map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`);
 }
 
-/**
- * Preload for a page's largest image (public/img/v1/<name>-<width>.avif), which the
- * app only renders once its JavaScript has loaded. `widths` and `sizes` must match the
- * page's <Picture> exactly or the browser downloads the image twice. Browsers without
- * AVIF skip this and fetch the WebP when the page renders.
- */
-function imagePreload(name, widths, sizes) {
-  return `<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="${widths.map((w) => `/img/v1/${name}-${w}.avif ${w}w`).join(', ')}" imagesizes="${sizes}" />`;
-}
-
 function writePage(routePath, html) {
   const dir = routePath ? path.join(DIST_DIR, routePath) : DIST_DIR;
   fs.mkdirSync(dir, { recursive: true });
@@ -278,7 +267,7 @@ const POLICY_FACTS = [
 
 const nav = (crumbs) =>
   `<nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px">${crumbs
-    .map((c, i) => (i === crumbs.length - 1 ? esc(c.name) : `<a href="${esc(c.url)}" style="color:#E6321C">${esc(c.name)}</a>`))
+    .map((c, i) => (i === crumbs.length - 1 ? esc(c.name) : `<a href="${esc(c.url)}" style="color:#111111;text-decoration:underline">${esc(c.name)}</a>`))
     .join(' › ')}</nav>`;
 
 const policyList = () => `<ul>${POLICY_FACTS.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>`;
@@ -386,7 +375,6 @@ const STATIC_PAGES = [
       url: `${SITE_URL}/about`,
       mainEntity: localBusinessSchema(),
     },
-    extraHead: [imagePreload('about-atelier', ABOUT_HERO_WIDTHS, ABOUT_HERO_SIZES)],
     body: `<h1>About Bingooo</h1><p>Bingooo was founded in Srikakulam, Andhra Pradesh, to make heavyweight garments that outlast fast fashion: 240–280 GSM combed cotton, boxy drop-shoulder fits, and custom printing.</p><p>Address: Bypass Junction, near Jalsa Restaurant, Simhadwaram, Gujarathipeta, Srikakulam, Andhra Pradesh 532410 · Phone / WhatsApp: +91 79817 87317 · Open daily 9 AM–9 PM IST</p><p><a href="${GOOGLE_MAPS_STORE_URL}">View Flagship Atelier on Google Maps</a></p>`,
   },
   {
@@ -454,8 +442,6 @@ const homeHtml = renderPage({
   description: stripHtml(builtHtml.match(/<meta name="description" content="([^"]*)"/)?.[1] || '').replace(/&amp;/g, '&'),
   canonical: `${SITE_URL}/`,
   keepHomeFaq: true,
-  // Preload the primary storybook meadow artwork straight away for instant hero paint.
-  extraHead: ['<link rel="preload" as="image" href="/art/hero-meadow.jpg" fetchpriority="high" />'],
   bodyHtml: `<h1>Bingooo — Heavyweight Oversized T-Shirts &amp; Streetwear in India</h1><p>240–280 GSM combed cotton oversized t-shirts, hoodies and custom printing, made in Srikakulam, Andhra Pradesh.</p>${policyList()}${catalogOverview(categories, productsByCategory, products)}<p><a href="/shop">Shop all</a> · <a href="/customize">Design your own</a> · <a href="/faq">FAQ</a></p>`,
 });
 fs.writeFileSync(TEMPLATE_PATH, homeHtml, 'utf-8');
@@ -591,7 +577,7 @@ fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemap, 'utf-8');
 const llms = [
   '# Bingooo',
   '',
-  '> Bingooo is an Indian streetwear brand from Srikakulam, Andhra Pradesh, selling heavyweight (240–280 GSM) combed-cotton oversized t-shirts, hoodies and other menswear online at bingooo.co.in, plus a design studio for custom-printed t-shirts.',
+  '> Bingooo is an Indian streetwear brand from Srikakulam, Andhra Pradesh, selling heavyweight (240–280 GSM) combed-cotton oversized t-shirts, hoodies and custom apparel online at bingooo.co.in, plus a design studio for custom-printed t-shirts.',
   '',
   '## Key facts',
   '',

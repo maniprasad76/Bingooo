@@ -29,12 +29,12 @@ export function RouteErrorBoundary() {
 
   return (
     <div className="flex min-h-[70vh] w-full flex-col items-center justify-center px-4 py-12 text-center bg-[#FAF8F5]">
-      <div className="mx-auto w-full max-w-md rounded-[2px] border border-[#DDD3C5] bg-white p-8 shadow-xs">
+      <div className="mx-auto w-full max-w-md rounded-[2px] border border-[#E5E5E5] bg-white p-8 shadow-xs">
         <div className="mb-6 flex justify-center">
           <Logo variant="red" size="md" />
         </div>
 
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#E6321C]/10 text-[#E6321C]">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#111111]/10 text-[#111111]">
           <AlertTriangle size={28} />
         </div>
 
@@ -42,7 +42,7 @@ export function RouteErrorBoundary() {
           {isDynamicImportError ? 'Updating Atelier Experience' : 'Something Went Wrong'}
         </h1>
 
-        <p className="mt-2 text-sm text-[#6F6A63] leading-relaxed">
+        <p className="mt-2 text-sm text-[#737373] leading-relaxed">
           {isDynamicImportError
             ? 'A fresh update of the Bingooo application was deployed. Click below to refresh and load the latest experience.'
             : 'We encountered an unexpected issue while loading this page. You can retry or head back to the storefront.'}

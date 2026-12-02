@@ -26,7 +26,7 @@ export function Breadcrumbs({ items, className = '', showSchema = true }: Breadc
       )}
       <nav
         aria-label="Breadcrumb"
-        className={`flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#6F6A63] ${className}`}
+        className={`flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#737373] ${className}`}
       >
         <ol className="flex items-center flex-wrap gap-1.5" role="list">
           {fullItems.map((item, index) => {
@@ -39,14 +39,14 @@ export function Breadcrumbs({ items, className = '', showSchema = true }: Breadc
                 {isLast ? (
                   <span
                     aria-current="page"
-                    className="border border-[#DDD3C5] bg-white text-[#0F3540] px-2.5 py-0.5 rounded-full font-bold truncate max-w-[200px] sm:max-w-[320px] shadow-xs"
+                    className="border border-[#E5E5E5] bg-white text-[#111111] px-2.5 py-0.5 rounded-full font-bold truncate max-w-[200px] sm:max-w-[320px] shadow-xs"
                   >
                     {item.name}
                   </span>
                 ) : (
                   <Link
                     to={item.url}
-                    className="font-semibold text-[#6F6A63] hover:text-[#0F3540] transition-colors focus-visible:outline-none"
+                    className="font-semibold text-[#737373] hover:text-[#111111] transition-colors focus-visible:outline-none"
                   >
                     {item.name}
                   </Link>

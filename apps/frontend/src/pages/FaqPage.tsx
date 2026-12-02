@@ -1,6 +1,4 @@
 import { useState, useMemo } from 'react';
-import { Picture } from '../components/ui/Picture';
-import { IMAGES } from '../lib/images';
 import { Link } from 'react-router-dom';
 import { m, AnimatePresence } from 'framer-motion';
 import { SEO } from '../components/common/SEO';
@@ -242,10 +240,10 @@ export function FaqPage() {
   }, [activeCategory, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-[#F7EEDB] text-[#171717] font-sans selection:bg-[#E6321C] selection:text-white pb-12 sm:pb-20">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#111111] font-sans selection:bg-[#111111] selection:text-white pb-12 sm:pb-20">
       <SEO
         title="FAQs — BINGOOO"
-        description="Find answers to all frequently asked questions about Bingooo Men's Wear: orders, delivery times, size guides, return policies, custom studio, and payments."
+        description="Find answers to all frequently asked questions about Bingooo: orders, delivery times, size guides, return policies, custom studio, and payments."
         canonical="https://www.bingooo.co.in/faq"
         schema={generateFaqSchema(FAQ_ITEMS.map((f) => ({ question: f.question, answer: f.answer })))}
       />
@@ -253,31 +251,31 @@ export function FaqPage() {
       {/* =======================================================
            FAQ HERO
       ======================================================== */}
-      <section className="relative min-h-[380px] sm:min-h-[450px] overflow-hidden flex items-center bg-[#F7EEDB] border-b border-[#DDD3C5]">
+      <section className="relative min-h-[380px] sm:min-h-[450px] overflow-hidden flex items-center bg-[#FFFFFF] border-b border-[#E5E5E5]">
         <div className="w-[min(calc(100%-32px),1440px)] sm:w-[min(calc(100%-80px),1440px)] mx-auto relative z-[3] py-10 sm:py-[70px] pb-14 sm:pb-[55px]">
 
           {/* KICKER */}
-          <div className="w-[120px] mb-4 sm:mb-[25px] text-[9px] sm:text-[10px] leading-[1.9] font-extrabold tracking-[3px] uppercase text-[#171717]">
+          <div className="w-[120px] mb-4 sm:mb-[25px] text-[9px] sm:text-[10px] leading-[1.9] font-extrabold tracking-[3px] uppercase text-[#111111]">
             QUESTIONS
             <br />
             LEAD TO
             <br />
             BETTER STYLE.
-            <div className="w-[35px] h-[1px] bg-[#171717] mt-2 sm:mt-[10px]" />
+            <div className="w-[35px] h-[1px] bg-[#111111] mt-2 sm:mt-[10px]" />
           </div>
 
           {/* GIANT TITLE */}
-          <h1 className="font-script text-[clamp(76px,13vw,175px)] leading-[0.88] text-[#0F3540] select-none">
+          <h1 className="font-heading font-bold tracking-tight text-[clamp(76px,13vw,175px)] leading-[0.88] text-[#111111] select-none">
             FAQ
           </h1>
 
           {/* CAPTION */}
-          <div className="mt-4 sm:mt-[18px] ml-1 sm:ml-2 text-[11px] sm:text-[13px] tracking-[3px] sm:tracking-[4px] font-bold uppercase text-[#0F3540]">
+          <div className="mt-4 sm:mt-[18px] ml-1 sm:ml-2 text-[11px] sm:text-[13px] tracking-[3px] sm:tracking-[4px] font-bold uppercase text-[#111111]">
             We're here to help.
           </div>
 
           {/* SIDE TEXT */}
-          <div className="absolute right-4 sm:right-[25px] bottom-6 sm:bottom-[35px] w-[80px] sm:w-[100px] text-[8px] sm:text-[9px] leading-[1.9] font-extrabold tracking-[2px] sm:tracking-[3px] uppercase text-[#171717] text-right sm:text-left">
+          <div className="absolute right-4 sm:right-[25px] bottom-6 sm:bottom-[35px] w-[80px] sm:w-[100px] text-[8px] sm:text-[9px] leading-[1.9] font-extrabold tracking-[2px] sm:tracking-[3px] uppercase text-[#111111] text-right sm:text-left">
             NOT
             <br />
             JUST
@@ -285,33 +283,17 @@ export function FaqPage() {
             CLOTHES.
             <br />
             A YOU.
-            <div className="w-[30px] sm:w-[34px] h-[1px] bg-[#171717] mt-2 sm:mt-[9px] ml-auto sm:ml-0" />
+            <div className="w-[30px] sm:w-[34px] h-[1px] bg-[#111111] mt-2 sm:mt-[9px] ml-auto sm:ml-0" />
           </div>
         </div>
 
-        {/* HERO MODEL EDITORIAL IMAGE */}
         <div
-          className="absolute right-[-10px] sm:right-[8%] lg:right-[17%] bottom-0 w-[170px] sm:w-[260px] lg:w-[330px] h-[260px] sm:h-[340px] lg:h-[405px] z-[2] pointer-events-none select-none opacity-85 sm:opacity-100"
+          className="hidden sm:flex absolute right-8 bottom-8 z-[2] pointer-events-none select-none flex-col items-end text-right"
           aria-hidden="true"
         >
-          <div className="w-full h-full relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-[#d5cfc5] to-[#8d8983]">
-            <Picture
-              image={IMAGES.aboutAtelier}
-              sizes="(min-width: 1024px) 610px, (min-width: 640px) 510px, 390px"
-              loading="eager"
-              alt="Bingooo Editorial Menswear"
-              className="w-full h-full object-cover object-top grayscale contrast-110 mix-blend-multiply opacity-90"
-              onError={(e) => {
-                // Fallback graceful editorial placeholder if image is unavailable
-                e.currentTarget.style.display = 'none';
-              }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#F7EEDB] via-transparent to-transparent opacity-60" />
-            <div className="absolute bottom-4 left-4 right-4 text-center text-white text-[9px] sm:text-[11px] font-extrabold tracking-[2px] uppercase drop-shadow-sm pointer-events-none">
-              BINGOOO <br />
-              EDITORIAL ARCHIVE
-            </div>
-          </div>
+          <span className="font-mono text-[10px] font-bold tracking-[0.22em] uppercase text-[#737373]">
+            HELP CENTER &middot; 2026
+          </span>
         </div>
       </section>
 
@@ -324,17 +306,17 @@ export function FaqPage() {
           {/* BREADCRUMB */}
           <nav
             aria-label="Breadcrumbs"
-            className="py-5 sm:py-[22px] flex items-center gap-[9px] text-[10px] sm:text-[11px] font-medium text-[#6F6A63]"
+            className="py-5 sm:py-[22px] flex items-center gap-[9px] text-[10px] sm:text-[11px] font-medium text-[#737373]"
           >
-            <Link to="/" className="py-1.5 hover:text-[#171717] transition-colors">
+            <Link to="/" className="py-1.5 hover:text-[#111111] transition-colors">
               Home
             </Link>
-            <span className="text-[#DDD3C5]">›</span>
-            <Link to="/contact" className="hover:text-[#171717] transition-colors">
+            <span className="text-[#E5E5E5]">›</span>
+            <Link to="/contact" className="hover:text-[#111111] transition-colors">
               Help
             </Link>
-            <span className="text-[#DDD3C5]">›</span>
-            <strong className="text-[#171717] font-bold">FAQs</strong>
+            <span className="text-[#E5E5E5]">›</span>
+            <strong className="text-[#111111] font-bold">FAQs</strong>
           </nav>
 
           {/* FAQ SECTION */}
@@ -349,7 +331,7 @@ export function FaqPage() {
                 <div
                   role="tablist"
                   aria-label="FAQ Categories"
-                  className="flex lg:flex-col overflow-x-auto lg:overflow-visible gap-2 lg:gap-0 border-0 lg:border lg:border-[#DDD3C5] bg-transparent lg:bg-white/[0.28] scrollbar-none pb-1 lg:pb-0"
+                  className="flex lg:flex-col overflow-x-auto lg:overflow-visible gap-2 lg:gap-0 border-0 lg:border lg:border-[#E5E5E5] bg-transparent lg:bg-white/[0.28] scrollbar-none pb-1 lg:pb-0"
                 >
                   {CATEGORIES.map((cat, idx) => {
                     const isActive = activeCategory === cat.id;
@@ -361,10 +343,10 @@ export function FaqPage() {
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => handleCategoryChange(cat.id)}
-                        className={`w-auto lg:w-full min-h-[40px] lg:min-h-[54px] px-4 lg:px-5 rounded-xl lg:rounded-none flex items-center justify-between border shrink-0 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3540] ${isActive
-                          ? 'bg-[#0F3540] text-white font-bold border-[#0F3540]'
-                          : 'bg-white/60 lg:bg-transparent text-[#0F3540] hover:bg-[#FAF6EE] font-semibold border-[#DDD3C5]'
-                          } ${!isLast ? 'lg:border-b lg:border-[#DDD3C5]' : 'lg:border-b-0'}`}
+                        className={`w-auto lg:w-full min-h-[40px] lg:min-h-[54px] px-4 lg:px-5 rounded-xl lg:rounded-none flex items-center justify-between border shrink-0 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] ${isActive
+                          ? 'bg-[#111111] text-white font-bold border-[#111111]'
+                          : 'bg-white/60 lg:bg-transparent text-[#111111] hover:bg-[#FAFAFA] font-semibold border-[#E5E5E5]'
+                          } ${!isLast ? 'lg:border-b lg:border-[#E5E5E5]' : 'lg:border-b-0'}`}
                       >
                         <span>{cat.label}</span>
                         <span className="hidden lg:inline text-[17px] font-normal opacity-70 ml-2" aria-hidden="true">
@@ -376,25 +358,25 @@ export function FaqPage() {
                 </div>
 
                 {/* SUPPORT CARD (Desktop / Tablet) */}
-                <div className="hidden lg:block mt-6 p-6 bg-[#FAF6EE] rounded-2xl border border-[#DDD3C5] shadow-sm">
-                  <h3 className="font-script text-2xl text-[#0F3540] mb-2">
+                <div className="hidden lg:block mt-6 p-6 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] shadow-sm">
+                  <h3 className="font-heading font-bold tracking-tight text-2xl text-[#111111] mb-2">
                     Still Need Help?
                   </h3>
-                  <p className="text-[12px] text-[#6F6A63] mb-5 leading-relaxed">
+                  <p className="text-[12px] text-[#737373] mb-5 leading-relaxed">
                     Our concierge support team is here for you.
                   </p>
 
                   <Link
                     to="/contact"
-                    className="inline-flex h-10 px-6 items-center justify-center rounded-full bg-[#0F3540] text-white text-[11px] font-semibold tracking-wider uppercase hover:bg-[#0B2831] transition-colors focus-visible:ring-2 focus-visible:ring-[#0F3540]"
+                    className="inline-flex h-10 px-6 items-center justify-center rounded-full bg-[#111111] text-white text-[11px] font-semibold tracking-wider uppercase hover:bg-[#262626] transition-colors focus-visible:ring-2 focus-visible:ring-[#111111]"
                   >
                     Contact Us →
                   </Link>
 
-                  <div className="grid gap-2.5 mt-5 pt-4 border-t border-[#DDD3C5]/70">
-                    <div className="flex items-center gap-2.5 text-[10px] font-semibold text-[#171717]">
+                  <div className="grid gap-2.5 mt-5 pt-4 border-t border-[#E5E5E5]/70">
+                    <div className="flex items-center gap-2.5 text-[10px] font-semibold text-[#111111]">
                       <svg
-                        className="w-[18px] h-[18px] text-[#171717] shrink-0"
+                        className="w-[18px] h-[18px] text-[#111111] shrink-0"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -409,10 +391,10 @@ export function FaqPage() {
 
                     <a
                       href="mailto:bingooo.sklm@gmail.com"
-                      className="flex items-center gap-2.5 text-[10px] font-semibold text-[#171717] hover:text-[#E6321C] transition-colors"
+                      className="flex items-center gap-2.5 text-[10px] font-semibold text-[#111111] hover:text-[#111111] transition-colors"
                     >
                       <svg
-                        className="w-[18px] h-[18px] text-[#171717] shrink-0"
+                        className="w-[18px] h-[18px] text-[#111111] shrink-0"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -444,10 +426,10 @@ export function FaqPage() {
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search your question..."
                     autoComplete="off"
-                    className="w-full h-[48px] sm:h-[53px] pl-5 pr-12 rounded-full bg-white border border-[#DDD3C5] outline-none text-[#171717] text-xs sm:text-[13px] focus:border-[#0F3540] placeholder:text-[#8c867e] transition-colors shadow-xs"
+                    className="w-full h-[48px] sm:h-[53px] pl-5 pr-12 rounded-full bg-white border border-[#E5E5E5] outline-none text-[#111111] text-xs sm:text-[13px] focus:border-[#111111] placeholder:text-[#8c867e] transition-colors shadow-xs"
                   />
                   <svg
-                    className="absolute right-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-[#0F3540] pointer-events-none"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-[#111111] pointer-events-none"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -460,7 +442,7 @@ export function FaqPage() {
                 </div>
 
                 {/* ACCORDION LIST */}
-                <div className="rounded-2xl border border-[#DDD3C5] bg-white overflow-hidden shadow-xs" id="faqList">
+                <div className="rounded-2xl border border-[#E5E5E5] bg-white overflow-hidden shadow-xs" id="faqList">
                   {filteredItems.length > 0 ? (
                     filteredItems.map((item, idx) => {
                       const isOpen = !!openItems[item.id];
@@ -469,7 +451,7 @@ export function FaqPage() {
                       return (
                         <div
                           key={item.id}
-                          className={`border-b border-[#DDD3C5] transition-colors ${isLast ? 'border-b-0' : ''
+                          className={`border-b border-[#E5E5E5] transition-colors ${isLast ? 'border-b-0' : ''
                             }`}
                         >
                           <button
@@ -477,11 +459,11 @@ export function FaqPage() {
                             onClick={() => toggleItem(item.id)}
                             aria-expanded={isOpen}
                             aria-controls={`answer-${item.id}`}
-                            className="w-full min-h-[57px] sm:min-h-[59px] px-3.5 sm:px-[18px] py-3 flex items-center justify-between gap-4 text-left font-extrabold text-[12px] sm:text-[13px] text-[#171717] hover:bg-[#EDE0CC]/45 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E6321C]"
+                            className="w-full min-h-[57px] sm:min-h-[59px] px-3.5 sm:px-[18px] py-3 flex items-center justify-between gap-4 text-left font-extrabold text-[12px] sm:text-[13px] text-[#111111] hover:bg-[#F5F5F5]/45 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
                           >
                             <span>{item.question}</span>
                             <span
-                              className="w-5 shrink-0 text-center text-[22px] font-normal leading-none select-none text-[#171717]"
+                              className="w-5 shrink-0 text-center text-[22px] font-normal leading-none select-none text-[#111111]"
                               aria-hidden="true"
                             >
                               {isOpen ? '−' : '+'}
@@ -498,7 +480,7 @@ export function FaqPage() {
                                 transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                                 className="overflow-hidden"
                               >
-                                <div className="px-3.5 sm:px-[18px] pr-8 sm:pr-[50px] pb-5 text-[11px] sm:text-[11.5px] leading-[1.75] text-[#6F6A63] border-t border-[#DDD3C5]/30 pt-2 font-normal">
+                                <div className="px-3.5 sm:px-[18px] pr-8 sm:pr-[50px] pb-5 text-[11px] sm:text-[11.5px] leading-[1.75] text-[#737373] border-t border-[#E5E5E5]/30 pt-2 font-normal">
                                   {item.answer}
                                 </div>
                               </m.div>
@@ -508,33 +490,33 @@ export function FaqPage() {
                       );
                     })
                   ) : (
-                    <div className="py-12 px-5 text-center text-[#6F6A63] text-[12px]">
+                    <div className="py-12 px-5 text-center text-[#737373] text-[12px]">
                       No questions found. Try another search keyword or select another category.
                     </div>
                   )}
                 </div>
 
                 {/* MOBILE SUPPORT CARD */}
-                <div className="block lg:hidden mt-8 p-5 bg-[#FAF6EE] rounded-2xl border border-[#DDD3C5] shadow-sm">
-                  <h3 className="font-script text-2xl text-[#0F3540] mb-1">
+                <div className="block lg:hidden mt-8 p-5 bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] shadow-sm">
+                  <h3 className="font-heading font-bold tracking-tight text-2xl text-[#111111] mb-1">
                     Still Need Help?
                   </h3>
-                  <p className="text-[12px] text-[#6F6A63] mb-4">
+                  <p className="text-[12px] text-[#737373] mb-4">
                     Our concierge support team is here for you.
                   </p>
                   <Link
                     to="/contact"
-                    className="inline-flex h-10 px-5 items-center justify-center rounded-full bg-[#0F3540] text-white text-[11px] font-semibold tracking-wider uppercase hover:bg-[#0B2831] transition-colors"
+                    className="inline-flex h-10 px-5 items-center justify-center rounded-full bg-[#111111] text-white text-[11px] font-semibold tracking-wider uppercase hover:bg-[#262626] transition-colors"
                   >
                     Contact Us →
                   </Link>
-                  <div className="flex flex-col gap-2 mt-4 pt-3 border-t border-[#DDD3C5]">
-                    <span className="text-[10px] font-semibold text-[#171717]">
+                  <div className="flex flex-col gap-2 mt-4 pt-3 border-t border-[#E5E5E5]">
+                    <span className="text-[10px] font-semibold text-[#111111]">
                       Mon – Sat, 10AM – 7PM IST
                     </span>
                     <a
                       href="mailto:bingooo.sklm@gmail.com"
-                      className="text-[10px] font-semibold text-[#171717] underline"
+                      className="text-[10px] font-semibold text-[#111111] underline"
                     >
                       bingooo.sklm@gmail.com
                     </a>
@@ -551,14 +533,14 @@ export function FaqPage() {
         {/* =====================================================
              SERVICE STRIP
         ====================================================== */}
-        <section className="border-t border-b border-[#DDD3C5] py-7 sm:py-[28px] mt-1 bg-[#F7EEDB]">
+        <section className="border-t border-b border-[#E5E5E5] py-7 sm:py-[28px] mt-1 bg-[#FFFFFF]">
           <div className="w-[min(calc(100%-32px),1440px)] sm:w-[min(calc(100%-80px),1440px)] mx-auto">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-[30px]">
 
               {/* FAST DELIVERY */}
               <div className="flex items-center gap-3 sm:gap-[13px]">
                 <svg
-                  className="w-6 h-6 sm:w-[29px] sm:h-[29px] text-[#171717] shrink-0 stroke-[1.4]"
+                  className="w-6 h-6 sm:w-[29px] sm:h-[29px] text-[#111111] shrink-0 stroke-[1.4]"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -570,10 +552,10 @@ export function FaqPage() {
                   <circle cx="18" cy="18" r="2" />
                 </svg>
                 <div>
-                  <div className="text-[9px] font-extrabold tracking-[0.4px] uppercase text-[#171717] mb-[2px]">
+                  <div className="text-[9px] font-extrabold tracking-[0.4px] uppercase text-[#111111] mb-[2px]">
                     Fast Delivery
                   </div>
-                  <div className="text-[9px] text-[#6F6A63]">
+                  <div className="text-[9px] text-[#737373]">
                     Quick & safe delivery
                   </div>
                 </div>
@@ -582,7 +564,7 @@ export function FaqPage() {
               {/* EASY RETURNS */}
               <div className="flex items-center gap-3 sm:gap-[13px]">
                 <svg
-                  className="w-6 h-6 sm:w-[29px] sm:h-[29px] text-[#171717] shrink-0 stroke-[1.4]"
+                  className="w-6 h-6 sm:w-[29px] sm:h-[29px] text-[#111111] shrink-0 stroke-[1.4]"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -593,10 +575,10 @@ export function FaqPage() {
                   <path d="M8 12h8" />
                 </svg>
                 <div>
-                  <div className="text-[9px] font-extrabold tracking-[0.4px] uppercase text-[#171717] mb-[2px]">
+                  <div className="text-[9px] font-extrabold tracking-[0.4px] uppercase text-[#111111] mb-[2px]">
                     Easy Returns
                   </div>
-                  <div className="text-[9px] text-[#6F6A63]">
+                  <div className="text-[9px] text-[#737373]">
                     Within applicable policy
                   </div>
                 </div>
@@ -605,7 +587,7 @@ export function FaqPage() {
               {/* QUALITY ASSURED */}
               <div className="flex items-center gap-3 sm:gap-[13px]">
                 <svg
-                  className="w-6 h-6 sm:w-[29px] sm:h-[29px] text-[#171717] shrink-0 stroke-[1.4]"
+                  className="w-6 h-6 sm:w-[29px] sm:h-[29px] text-[#111111] shrink-0 stroke-[1.4]"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -615,10 +597,10 @@ export function FaqPage() {
                   <path d="m8.5 12 2.3 2.3 4.7-5" />
                 </svg>
                 <div>
-                  <div className="text-[9px] font-extrabold tracking-[0.4px] uppercase text-[#171717] mb-[2px]">
+                  <div className="text-[9px] font-extrabold tracking-[0.4px] uppercase text-[#111111] mb-[2px]">
                     Quality Assured
                   </div>
-                  <div className="text-[9px] text-[#6F6A63]">
+                  <div className="text-[9px] text-[#737373]">
                     Best fashion, best quality
                   </div>
                 </div>
@@ -627,7 +609,7 @@ export function FaqPage() {
               {/* SECURE PAYMENT */}
               <div className="flex items-center gap-3 sm:gap-[13px]">
                 <svg
-                  className="w-6 h-6 sm:w-[29px] sm:h-[29px] text-[#171717] shrink-0 stroke-[1.4]"
+                  className="w-6 h-6 sm:w-[29px] sm:h-[29px] text-[#111111] shrink-0 stroke-[1.4]"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -637,10 +619,10 @@ export function FaqPage() {
                   <path d="M8 10V7a4 4 0 0 1 8 0v3" />
                 </svg>
                 <div>
-                  <div className="text-[9px] font-extrabold tracking-[0.4px] uppercase text-[#171717] mb-[2px]">
+                  <div className="text-[9px] font-extrabold tracking-[0.4px] uppercase text-[#111111] mb-[2px]">
                     Secure Payment
                   </div>
-                  <div className="text-[9px] text-[#6F6A63]">
+                  <div className="text-[9px] text-[#737373]">
                     100% secure checkout
                   </div>
                 </div>

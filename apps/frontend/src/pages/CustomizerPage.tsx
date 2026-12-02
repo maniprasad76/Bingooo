@@ -489,11 +489,11 @@ export function CustomizerPage() {
 
   if (studioState === 'loading') {
     return (
-      <div className="min-h-screen bg-[#F7EEDB] flex items-center justify-center px-6">
+      <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center px-6">
         <SEO title="Custom Studio · Bingooo" description="Design your own custom garment with Bingooo." />
-        <div className="flex flex-col items-center gap-3 text-[#0F3540]">
-          <span className="w-10 h-10 border-[3px] border-[#DDD3C5] border-t-[#0F3540] rounded-full animate-spin" />
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0F3540]">Loading Custom Studio…</span>
+        <div className="flex flex-col items-center gap-3 text-[#111111]">
+          <span className="w-10 h-10 border-[3px] border-[#E5E5E5] border-t-[#111111] rounded-full animate-spin" />
+          <span className="text-xs font-bold uppercase tracking-widest text-[#111111]">Loading Custom Studio…</span>
         </div>
       </div>
     );
@@ -523,50 +523,38 @@ export function CustomizerPage() {
         description="Design your custom oversized t-shirt, hoodie, or polo with live PNG preview, 240+ GSM heavyweight cotton, direct quote submission, and instant WhatsApp quotation."
       />
 
-      <div className="min-h-screen bg-[#F7EEDB] text-[#171717] pt-10 pb-24 md:py-16 px-3 sm:px-6 lg:px-10 flex flex-col justify-center">
+      <div className="min-h-screen bg-[#FFFFFF] text-[#111111] pt-10 pb-24 md:py-16 px-3 sm:px-6 lg:px-10 flex flex-col justify-center">
         {/* Outer Studio Container */}
-        <div className="max-w-[1360px] w-full mx-auto bg-[#FAF6EE] border border-[#DDD3C5] rounded-3xl shadow-[0_18px_50px_-14px_rgba(15,53,64,0.18)] overflow-hidden flex flex-col lg:flex-row">
+        <div className="max-w-[1360px] w-full mx-auto bg-[#FAFAFA] border border-[#E5E5E5] rounded-3xl shadow-[0_18px_50px_-14px_rgba(15,53,64,0.18)] overflow-hidden flex flex-col lg:flex-row">
           {/* ═══════════════════════════════════════════════════════════════
-              LEFT PANEL: OCEAN-TEAL STUDIO LIVE VISUALIZER
+              LEFT PANEL: MONOCHROME STUDIO CANVAS
              ═══════════════════════════════════════════════════════════════ */}
-          <div className="w-full lg:w-[52%] bg-gradient-to-br from-[#0F3540] via-[#0B2831] to-[#134250] relative flex flex-col justify-between p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-[#DDD3C5] min-h-[520px] sm:min-h-[650px] select-none overflow-hidden">
-            {/* Soft studio spotlight halo behind garment */}
-            <div
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                background: 'radial-gradient(circle at 50% 48%, rgba(247,238,219,0.14) 0%, rgba(15,53,64,0) 64%)',
-              }}
-              aria-hidden="true"
-            />
-
-            {/* Subtle Typographic Watermark */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-              <span className="text-white/[0.04] font-extrabold tracking-tighter text-[90px] sm:text-[140px] md:text-[180px] leading-none uppercase">
-                BINGOOO.
-              </span>
-            </div>
-
+          <div className="w-full lg:w-[52%] bg-[#F5F5F5] relative flex flex-col justify-between p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-[#E5E5E5] min-h-[500px] sm:min-h-[640px] select-none overflow-hidden">
             {/* Top Bar: Studio Brand + Live Preview Pill */}
             <div className="relative z-10 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#E6321C] animate-pulse" />
-                <span className="text-xs uppercase font-bold tracking-widest text-[#F7EEDB]">
-                  BINGOOO. STUDIO
+              <div className="flex items-center gap-2.5">
+                <img
+                  src="/bingooo-logo.png?v=3"
+                  alt="Bingooo"
+                  className="h-4 w-auto object-contain select-none"
+                />
+                <span className="text-[11px] font-mono uppercase font-bold tracking-widest text-[#737373]">
+                  STUDIO
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 {usingFallbackCatalog && (
-                  <span className="bg-white/10 text-[#F7EEDB] border border-white/20 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase">
+                  <span className="bg-white text-[#737373] border border-[#E5E5E5] px-3 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase">
                     Preview Catalog
                   </span>
                 )}
-                <div className="bg-[#E6321C] text-white px-3.5 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase shadow-sm">
+                <div className="bg-[#111111] text-white px-3.5 py-1 rounded-full text-[10px] font-mono font-bold tracking-widest uppercase">
                   LIVE PREVIEW
                 </div>
               </div>
             </div>
 
-            {/* Garment Mockup & Artwork Projection Layer */}
+            {/* Garment Frame & Artwork Layer */}
             <div className="relative z-10 flex-1 flex items-center justify-center my-6">
               <div className="relative w-full max-w-[400px] sm:max-w-[460px] aspect-square flex items-center justify-center">
                 <GarmentStage
@@ -579,6 +567,7 @@ export function CustomizerPage() {
                     currentGarment.printAreas || DEFAULT_PRINT_AREAS[currentGarment.style] || DEFAULT_PRINT_AREAS.tshirt
                   }
                   inkColor={activeColor.textContrast}
+                  activeFrontPlacement={frontPlacement}
                   front={stageArtwork(artworks.center)}
                   chest={stageArtwork(artworks.left_chest)}
                   back={stageArtwork(artworks.back)}
@@ -588,20 +577,20 @@ export function CustomizerPage() {
 
             {/* Bottom Controls: Front / Back Pill & Placement Status */}
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-2">
-              <div className="flex items-center gap-1 bg-[#FAF6EE] p-1 rounded-full shadow-md border border-[#DDD3C5]">
+              <div className="flex items-center gap-1 bg-white p-1 rounded-full border border-[#E5E5E5]">
                 <button
                   type="button"
                   onClick={() => {
                     triggerHaptic('selection');
                     setCurrentView('FRONT');
                   }}
-                  className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 ${
-                    currentView === 'FRONT' ? 'bg-[#0F3540] text-white shadow-xs' : 'text-[#0F3540] hover:bg-[#F7EEDB]'
+                  className={`px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all flex items-center gap-1.5 ${
+                    currentView === 'FRONT' ? 'bg-[#111111] text-white' : 'text-[#737373] hover:text-[#111111]'
                   }`}
                 >
                   <span>FRONT</span>
                   {Boolean(artworks.center || artworks.left_chest) && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#E6321C]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-current" />
                   )}
                 </button>
                 <button
@@ -610,19 +599,19 @@ export function CustomizerPage() {
                     triggerHaptic('selection');
                     setCurrentView('BACK');
                   }}
-                  className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 ${
-                    currentView === 'BACK' ? 'bg-[#0F3540] text-white shadow-xs' : 'text-[#0F3540] hover:bg-[#F7EEDB]'
+                  className={`px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all flex items-center gap-1.5 ${
+                    currentView === 'BACK' ? 'bg-[#111111] text-white' : 'text-[#737373] hover:text-[#111111]'
                   }`}
                 >
                   <span>BACK</span>
-                  {Boolean(artworks.back) && <span className="w-1.5 h-1.5 rounded-full bg-[#E6321C]" />}
+                  {Boolean(artworks.back) && <span className="w-1.5 h-1.5 rounded-full bg-current" />}
                 </button>
               </div>
 
-              <div className="text-[#F7EEDB] text-xs font-medium tracking-tight bg-white/10 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/15">
+              <div className="text-[#111111] text-xs font-medium tracking-tight bg-white px-3.5 py-1.5 rounded-full border border-[#E5E5E5]">
                 {(artworks.center || artworks.left_chest) && artworks.back ? (
-                  <span className="text-emerald-300 font-bold flex items-center gap-1.5">
-                    <Check size={13} /> Front & Back Applied ({uploadedCount})
+                  <span className="font-semibold flex items-center gap-1.5">
+                    <Check size={13} /> Front &amp; Back Applied ({uploadedCount})
                   </span>
                 ) : artworks.center || artworks.left_chest ? (
                   <span>Front Added ({uploadedCount}) · Back Optional</span>
@@ -636,28 +625,27 @@ export function CustomizerPage() {
           </div>
 
           {/* ═══════════════════════════════════════════════════════════════
-              RIGHT PANEL: STORYBOOK CONFIGURATION DECK
+              RIGHT PANEL: MONOCHROME CONFIGURATION DECK
              ═══════════════════════════════════════════════════════════════ */}
-          <div className="w-full lg:w-[48%] bg-[#FAF6EE] flex flex-col justify-between p-6 sm:p-10">
+          <div className="w-full lg:w-[48%] bg-white flex flex-col justify-between p-6 sm:p-10">
             <div>
               {/* Header */}
               <div className="mb-6">
-                <h1 className="font-script font-normal text-3xl sm:text-4xl md:text-5xl text-[#0F3540] flex items-baseline">
-                  Build Yours
-                  <span className="text-[#E6321C] font-sans font-extrabold text-4xl sm:text-5xl leading-none">.</span>
+                <h1 className="font-heading font-bold tracking-tight text-3xl sm:text-4xl text-[#111111] flex items-baseline">
+                  Build Yours.
                 </h1>
-                <p className="text-xs sm:text-sm font-medium text-[#6F6A63] mt-1">
+                <p className="text-xs sm:text-sm font-normal text-[#737373] mt-1">
                   {currentGarment.description || 'Bespoke DTF & Screen Printing · 100% Combed Heavy Cotton'}
                 </p>
               </div>
 
               {/* STEP 01: PICK A FIT */}
-              <div className="pt-5 border-t border-[#DDD3C5]">
+              <div className="pt-5 border-t border-[#E5E5E5]">
                 <div className="flex items-center gap-3 mb-3.5">
-                  <span className="w-7 h-7 rounded-full bg-[#0F3540] text-white font-bold text-xs flex items-center justify-center shrink-0">
+                  <span className="w-7 h-7 rounded-full bg-[#111111] text-white font-bold text-xs flex items-center justify-center shrink-0">
                     01
                   </span>
-                  <span className="text-xs uppercase font-bold tracking-widest text-[#0F3540]">PICK A FIT</span>
+                  <span className="text-xs uppercase font-bold tracking-widest text-[#111111]">PICK A FIT</span>
                 </div>
 
                 <div
@@ -677,8 +665,8 @@ export function CustomizerPage() {
                         }}
                         className={`py-3 px-2.5 rounded-2xl border text-center transition-all ${
                           isSelected
-                            ? 'bg-[#0F3540] text-white border-[#0F3540] shadow-sm'
-                            : 'bg-white text-[#171717] border-[#DDD3C5] hover:border-[#0F3540]'
+                            ? 'bg-[#111111] text-white border-[#111111] shadow-sm'
+                            : 'bg-white text-[#111111] border-[#E5E5E5] hover:border-[#111111]'
                         }`}
                       >
                         <div className="font-bold text-xs sm:text-sm tracking-wide uppercase truncate">
@@ -686,14 +674,14 @@ export function CustomizerPage() {
                         </div>
                         <div
                           className={`text-[11px] font-semibold mt-0.5 flex items-center justify-center gap-1.5 ${
-                            isSelected ? 'text-[#F7EEDB]' : 'text-[#6F6A63]'
+                            isSelected ? 'text-[#FFFFFF]' : 'text-[#737373]'
                           }`}
                         >
                           <span>₹{g.price}</span>
                           {g.compareAtPrice && g.compareAtPrice > g.price && (
                             <span
                               className={`line-through text-[10px] ${
-                                isSelected ? 'text-white/55' : 'text-[#9B9489]'
+                                isSelected ? 'text-white/55' : 'text-[#A3A3A3]'
                               }`}
                             >
                               ₹{g.compareAtPrice}
@@ -707,30 +695,30 @@ export function CustomizerPage() {
               </div>
 
               {/* STEP 02: COLOUR & SIZE */}
-              <div className="pt-6 mt-6 border-t border-[#DDD3C5]">
+              <div className="pt-6 mt-6 border-t border-[#E5E5E5]">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                   <div className="flex items-center gap-3">
-                    <span className="w-7 h-7 rounded-full bg-[#0F3540] text-white font-bold text-xs flex items-center justify-center shrink-0">
+                    <span className="w-7 h-7 rounded-full bg-[#111111] text-white font-bold text-xs flex items-center justify-center shrink-0">
                       02
                     </span>
-                    <span className="text-xs uppercase font-bold tracking-widest text-[#0F3540]">COLOUR & SIZE</span>
+                    <span className="text-xs uppercase font-bold tracking-widest text-[#111111]">COLOUR & SIZE</span>
                   </div>
 
                   <div className="flex items-center gap-2.5">
                     <button
                       type="button"
                       onClick={() => setShowAdvisorModal(true)}
-                      className="flex items-center gap-1 text-xs font-bold text-[#E6321C] hover:underline transition-colors"
+                      className="flex items-center gap-1 text-xs font-bold text-[#111111] hover:underline transition-colors"
                       title="Interactive fit advisor based on height & weight"
                     >
                       <Sparkles size={13} />
                       <span>Find Your Fit</span>
                     </button>
-                    <span className="text-[#DDD3C5] text-xs">|</span>
+                    <span className="text-[#E5E5E5] text-xs">|</span>
                     <button
                       type="button"
                       onClick={() => setShowSizeModal(true)}
-                      className="flex items-center gap-1.5 text-xs font-bold text-[#0F3540] hover:text-[#E6321C] underline underline-offset-2 transition-colors"
+                      className="flex items-center gap-1.5 text-xs font-bold text-[#111111] hover:text-[#111111] underline underline-offset-2 transition-colors"
                     >
                       <Ruler size={14} />
                       <span>Size Chart</span>
@@ -751,8 +739,8 @@ export function CustomizerPage() {
                           setSelectedColorId(color.id);
                         }}
                         title={color.name}
-                        className={`relative w-9 h-9 rounded-full border border-[#DDD3C5] transition-transform ${
-                          isSelected ? 'scale-110 ring-2 ring-offset-2 ring-[#0F3540] shadow-sm' : 'hover:scale-105'
+                        className={`relative w-9 h-9 rounded-full border border-[#E5E5E5] transition-transform ${
+                          isSelected ? 'scale-110 ring-2 ring-offset-2 ring-[#111111] shadow-sm' : 'hover:scale-105'
                         }`}
                         style={{ backgroundColor: color.hex }}
                       >
@@ -767,7 +755,7 @@ export function CustomizerPage() {
                       </button>
                     );
                   })}
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#6F6A63] ml-1">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#737373] ml-1">
                     {activeColor.name}
                   </span>
                 </div>
@@ -786,8 +774,8 @@ export function CustomizerPage() {
                         }}
                         className={`min-w-11 px-3 h-11 rounded-xl border font-bold text-xs sm:text-sm uppercase flex items-center justify-center transition-all ${
                           isSelected
-                            ? 'bg-[#0F3540] text-white border-[#0F3540] shadow-xs'
-                            : 'bg-white text-[#171717] border-[#DDD3C5] hover:border-[#0F3540]'
+                            ? 'bg-[#111111] text-white border-[#111111] shadow-xs'
+                            : 'bg-white text-[#111111] border-[#E5E5E5] hover:border-[#111111]'
                         }`}
                       >
                         {sz}
@@ -798,17 +786,17 @@ export function CustomizerPage() {
               </div>
 
               {/* STEP 03: ADD YOUR ARTWORK */}
-              <div className="pt-6 mt-6 border-t border-[#DDD3C5]">
+              <div className="pt-6 mt-6 border-t border-[#E5E5E5]">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
-                    <span className="w-7 h-7 rounded-full bg-[#0F3540] text-white font-bold text-xs flex items-center justify-center shrink-0">
+                    <span className="w-7 h-7 rounded-full bg-[#111111] text-white font-bold text-xs flex items-center justify-center shrink-0">
                       03
                     </span>
-                    <span className="text-xs uppercase font-bold tracking-widest text-[#0F3540]">
+                    <span className="text-xs uppercase font-bold tracking-widest text-[#111111]">
                       ADD YOUR ARTWORK
                     </span>
                   </div>
-                  <span className="text-[11px] font-bold bg-[#FEF2F2] text-[#E6321C] px-2.5 py-0.5 rounded-full border border-[#E6321C]/20">
+                  <span className="text-[11px] font-bold bg-[#FEF2F2] text-[#111111] px-2.5 py-0.5 rounded-full border border-[#111111]/20">
                     PNG · 300 DPI
                   </span>
                 </div>
@@ -865,7 +853,7 @@ export function CustomizerPage() {
             </div>
 
             {/* STICKY ACTION BAR (PRICE + DIRECT QUOTE + WHATSAPP) */}
-            <div className="mt-8 bg-[#0F3540] text-white p-5 sm:p-6 rounded-2xl flex flex-col gap-4 shadow-md">
+            <div className="mt-8 bg-[#111111] text-white p-5 sm:p-6 rounded-2xl flex flex-col gap-4 shadow-md">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="flex items-baseline flex-wrap gap-2.5">
                   <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
@@ -874,7 +862,7 @@ export function CustomizerPage() {
                   {currentGarment.compareAtPrice && currentGarment.compareAtPrice > currentGarment.price && (
                     <>
                       <span className="text-sm text-white/55 line-through">₹{currentGarment.compareAtPrice}</span>
-                      <span className="text-[11px] font-bold text-white bg-[#E6321C] rounded-full px-2.5 py-0.5 whitespace-nowrap">
+                      <span className="text-[11px] font-bold text-white bg-[#111111] rounded-full px-2.5 py-0.5 whitespace-nowrap">
                         {Math.round(
                           ((currentGarment.compareAtPrice - currentGarment.price) / currentGarment.compareAtPrice) *
                             100,
@@ -884,7 +872,7 @@ export function CustomizerPage() {
                     </>
                   )}
                 </div>
-                <p className="text-[11px] font-semibold text-[#F7EEDB]/85 uppercase tracking-wider whitespace-nowrap">
+                <p className="text-[11px] font-semibold text-[#FFFFFF]/85 uppercase tracking-wider whitespace-nowrap">
                   Direct Studio Price · Incl. All Taxes
                 </p>
               </div>
@@ -893,7 +881,7 @@ export function CustomizerPage() {
                 <button
                   type="button"
                   onClick={openDirectQuoteModal}
-                  className="w-full bg-[#E6321C] hover:bg-[#c8220e] text-white px-5 py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wide inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all active:scale-[0.98] shadow-sm"
+                  className="w-full bg-[#111111] hover:bg-[#262626] text-white px-5 py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wide inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all active:scale-[0.98] shadow-sm"
                 >
                   <ClipboardCheck size={16} className="shrink-0" />
                   <span>Submit Quote</span>
@@ -901,7 +889,7 @@ export function CustomizerPage() {
                 <button
                   type="button"
                   onClick={handleWhatsAppQuote}
-                  className="w-full bg-[#FAF6EE] hover:bg-white text-[#0F3540] px-5 py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wide inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all active:scale-[0.98] shadow-sm"
+                  className="w-full bg-[#FAFAFA] hover:bg-white text-[#111111] px-5 py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wide inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all active:scale-[0.98] shadow-sm"
                   title="Send custom specifications directly on WhatsApp"
                 >
                   <WhatsAppIcon className="w-4 h-4 shrink-0" />
@@ -917,12 +905,12 @@ export function CustomizerPage() {
           DIRECT QUOTE & DESIGN SAVE MODAL
          ═══════════════════════════════════════════════════════════════════ */}
       {showQuoteModal && (
-        <div className="fixed inset-0 z-50 bg-[#0B2831]/65 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#FAF6EE] border border-[#DDD3C5] rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-8 max-h-[92vh] overflow-y-auto relative">
+        <div className="fixed inset-0 z-50 bg-[#262626]/65 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-8 max-h-[92vh] overflow-y-auto relative">
             <button
               type="button"
               onClick={() => setShowQuoteModal(false)}
-              className="absolute top-4 right-4 w-8 h-8 rounded-full border border-[#DDD3C5] bg-white hover:bg-[#E6321C] hover:text-white hover:border-[#E6321C] flex items-center justify-center transition-colors"
+              className="absolute top-4 right-4 w-8 h-8 rounded-full border border-[#E5E5E5] bg-white hover:bg-[#111111] hover:text-white hover:border-[#111111] flex items-center justify-center transition-colors"
               aria-label="Close quote modal"
             >
               <X size={16} />
@@ -930,35 +918,35 @@ export function CustomizerPage() {
 
             {quoteResult ? (
               <div className="text-center py-2">
-                <div className="w-14 h-14 rounded-full bg-[#0F3540] text-white flex items-center justify-center mx-auto mb-4 shadow-md">
+                <div className="w-14 h-14 rounded-full bg-[#111111] text-white flex items-center justify-center mx-auto mb-4 shadow-md">
                   <Check size={28} />
                 </div>
-                <h3 className="font-script text-3xl text-[#0F3540] mb-1.5">Quote Request Saved!</h3>
-                <p className="text-xs sm:text-sm text-[#6F6A63] mb-5 leading-relaxed">
+                <h3 className="font-heading font-bold tracking-tight text-3xl text-[#111111] mb-1.5">Quote Request Saved!</h3>
+                <p className="text-xs sm:text-sm text-[#737373] mb-5 leading-relaxed">
                   Our custom printing studio received your specifications and will contact you shortly with a print proof and payment link.
                 </p>
 
-                <div className="bg-white border border-[#DDD3C5] rounded-2xl p-4 text-left text-xs space-y-1.5 mb-5">
+                <div className="bg-white border border-[#E5E5E5] rounded-2xl p-4 text-left text-xs space-y-1.5 mb-5">
                   <div className="flex justify-between">
-                    <span className="text-[#6F6A63]">Reference ID</span>
-                    <span className="font-bold text-[#0F3540]">{quoteResult.id}</span>
+                    <span className="text-[#737373]">Reference ID</span>
+                    <span className="font-bold text-[#111111]">{quoteResult.id}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#6F6A63]">Garment</span>
-                    <span className="font-bold text-[#171717]">
+                    <span className="text-[#737373]">Garment</span>
+                    <span className="font-bold text-[#111111]">
                       {currentGarment.name} ({activeColor.name}, {selectedSize})
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#6F6A63]">Quantity</span>
-                    <span className="font-bold text-[#171717]">{quoteResult.quantity} pcs</span>
+                    <span className="text-[#737373]">Quantity</span>
+                    <span className="font-bold text-[#111111]">{quoteResult.quantity} pcs</span>
                   </div>
-                  <div className="flex justify-between pt-1.5 border-t border-[#DDD3C5]">
-                    <span className="text-[#6F6A63] font-semibold">Estimated Total</span>
-                    <span className="font-extrabold text-[#E6321C]">₹{quoteResult.estimatedTotal}</span>
+                  <div className="flex justify-between pt-1.5 border-t border-[#E5E5E5]">
+                    <span className="text-[#737373] font-semibold">Estimated Total</span>
+                    <span className="font-extrabold text-[#111111]">₹{quoteResult.estimatedTotal}</span>
                   </div>
                   {quoteResult.savedToAccount && (
-                    <p className="pt-1 text-[11px] font-semibold text-emerald-700">
+                    <p className="pt-1 text-[11px] font-semibold text-[#111111]">
                       Design configuration saved to your Bingooo account.
                     </p>
                   )}
@@ -969,7 +957,7 @@ export function CustomizerPage() {
                     href={buildWhatsAppUrl(quoteResult.quantity, quoteResult.id)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 bg-[#E6321C] hover:bg-[#c8220e] text-white py-3 px-4 rounded-xl text-xs font-bold tracking-wide inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors no-underline"
+                    className="flex-1 bg-[#111111] hover:bg-[#262626] text-white py-3 px-4 rounded-xl text-xs font-bold tracking-wide inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors no-underline"
                   >
                     <WhatsAppIcon className="w-4 h-4 shrink-0" />
                     <span>Share PNG Files on WhatsApp</span>
@@ -977,7 +965,7 @@ export function CustomizerPage() {
                   <button
                     type="button"
                     onClick={() => setShowQuoteModal(false)}
-                    className="px-5 py-3 rounded-xl border border-[#DDD3C5] bg-white hover:border-[#0F3540] text-xs font-bold text-[#0F3540] whitespace-nowrap transition-colors"
+                    className="px-5 py-3 rounded-xl border border-[#E5E5E5] bg-white hover:border-[#111111] text-xs font-bold text-[#111111] whitespace-nowrap transition-colors"
                   >
                     Back to Studio
                   </button>
@@ -986,26 +974,26 @@ export function CustomizerPage() {
             ) : (
               <form onSubmit={handleSubmitDirectQuote} className="space-y-4">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#E6321C]">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#111111]">
                     Direct Studio Inquiry
                   </span>
-                  <h3 className="font-script text-3xl text-[#0F3540] leading-tight">
+                  <h3 className="font-heading font-bold tracking-tight text-3xl text-[#111111] leading-tight">
                     Save & Request Quote
                   </h3>
-                  <p className="text-xs text-[#6F6A63] mt-0.5">
+                  <p className="text-xs text-[#737373] mt-0.5">
                     Works for single custom pieces or team/bulk orders.
                   </p>
                 </div>
 
                 {/* Config Summary Pill Box */}
-                <div className="bg-white border border-[#DDD3C5] rounded-2xl p-3.5 text-xs space-y-1">
-                  <div className="flex items-center justify-between font-bold text-[#0F3540]">
+                <div className="bg-white border border-[#E5E5E5] rounded-2xl p-3.5 text-xs space-y-1">
+                  <div className="flex items-center justify-between font-bold text-[#111111]">
                     <span>
                       {currentGarment.name} · {activeColor.name} · {selectedSize}
                     </span>
                     <span>₹{currentGarment.price}/pc</span>
                   </div>
-                  <p className="text-[#6F6A63]">
+                  <p className="text-[#737373]">
                     {configuredPlacements.length > 0
                       ? `Artwork: ${configuredPlacements.join(' + ')}`
                       : 'No PNG uploaded yet — our team can review blank garments or help with artwork.'}
@@ -1014,54 +1002,54 @@ export function CustomizerPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#0F3540] mb-1">Full Name *</label>
+                    <label className="block text-xs font-bold text-[#111111] mb-1">Full Name *</label>
                     <input
                       type="text"
                       required
                       value={quoteName}
                       onChange={(e) => setQuoteName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full rounded-xl border border-[#DDD3C5] bg-white px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#0F3540]"
+                      className="w-full rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-2.5 text-sm text-[#111111] focus:outline-none focus:border-[#111111]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#0F3540] mb-1">Email *</label>
+                    <label className="block text-xs font-bold text-[#111111] mb-1">Email *</label>
                     <input
                       type="email"
                       required
                       value={quoteEmail}
                       onChange={(e) => setQuoteEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full rounded-xl border border-[#DDD3C5] bg-white px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#0F3540]"
+                      className="w-full rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-2.5 text-sm text-[#111111] focus:outline-none focus:border-[#111111]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#0F3540] mb-1">Phone / WhatsApp</label>
+                    <label className="block text-xs font-bold text-[#111111] mb-1">Phone / WhatsApp</label>
                     <input
                       type="tel"
                       value={quotePhone}
                       onChange={(e) => setQuotePhone(e.target.value)}
                       placeholder="+91 98765 43210"
-                      className="w-full rounded-xl border border-[#DDD3C5] bg-white px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#0F3540]"
+                      className="w-full rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-2.5 text-sm text-[#111111] focus:outline-none focus:border-[#111111]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#0F3540] mb-1">Target Date (Optional)</label>
+                    <label className="block text-xs font-bold text-[#111111] mb-1">Target Date (Optional)</label>
                     <input
                       type="date"
                       value={quoteTargetDate}
                       onChange={(e) => setQuoteTargetDate(e.target.value)}
-                      className="w-full rounded-xl border border-[#DDD3C5] bg-white px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#0F3540]"
+                      className="w-full rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-2.5 text-sm text-[#111111] focus:outline-none focus:border-[#111111]"
                     />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-bold text-[#0F3540]">Quantity (pcs)</label>
+                    <label className="text-xs font-bold text-[#111111]">Quantity (pcs)</label>
                     <div className="flex items-center gap-1.5">
                       {[1, 10, 25, 50].map((preset) => (
                         <button
@@ -1070,8 +1058,8 @@ export function CustomizerPage() {
                           onClick={() => setQuoteQty(preset)}
                           className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition-colors ${
                             quoteQty === preset
-                              ? 'bg-[#0F3540] text-white border-[#0F3540]'
-                              : 'bg-white text-[#6F6A63] border-[#DDD3C5] hover:border-[#0F3540]'
+                              ? 'bg-[#111111] text-white border-[#111111]'
+                              : 'bg-white text-[#737373] border-[#E5E5E5] hover:border-[#111111]'
                           }`}
                         >
                           {preset}
@@ -1085,32 +1073,32 @@ export function CustomizerPage() {
                     max={5000}
                     value={quoteQty}
                     onChange={(e) => setQuoteQty(Math.max(1, Number(e.target.value) || 1))}
-                    className="w-full rounded-xl border border-[#DDD3C5] bg-white px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#0F3540]"
+                    className="w-full rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-2.5 text-sm text-[#111111] focus:outline-none focus:border-[#111111]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#0F3540] mb-1">Print & Sizing Notes</label>
+                  <label className="block text-xs font-bold text-[#111111] mb-1">Print & Sizing Notes</label>
                   <textarea
                     rows={3}
                     value={quoteNotes}
                     onChange={(e) => setQuoteNotes(e.target.value)}
                     placeholder="Mixed sizes breakdown, neck label preferences, or artwork questions..."
-                    className="w-full rounded-xl border border-[#DDD3C5] bg-white px-3.5 py-2.5 text-sm text-[#171717] focus:outline-none focus:border-[#0F3540]"
+                    className="w-full rounded-xl border border-[#E5E5E5] bg-white px-3.5 py-2.5 text-sm text-[#111111] focus:outline-none focus:border-[#111111]"
                   />
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-[#DDD3C5]">
+                <div className="flex items-center justify-between pt-2 border-t border-[#E5E5E5]">
                   <div>
-                    <span className="text-[11px] uppercase tracking-wider text-[#6F6A63] block">Estimated Total</span>
-                    <span className="text-xl font-extrabold text-[#0F3540]">
+                    <span className="text-[11px] uppercase tracking-wider text-[#737373] block">Estimated Total</span>
+                    <span className="text-xl font-extrabold text-[#111111]">
                       ₹{currentGarment.price * Math.max(1, quoteQty)}
                     </span>
                   </div>
                   <button
                     type="submit"
                     disabled={quoteSubmitting}
-                    className="bg-[#0F3540] hover:bg-[#0B2831] disabled:opacity-60 text-white px-6 py-3 rounded-full text-xs sm:text-sm font-bold tracking-wide inline-flex items-center gap-2 transition-colors shadow-sm"
+                    className="bg-[#111111] hover:bg-[#262626] disabled:opacity-60 text-white px-6 py-3 rounded-full text-xs sm:text-sm font-bold tracking-wide inline-flex items-center gap-2 transition-colors shadow-sm"
                   >
                     {quoteSubmitting ? <Loader2 size={15} className="animate-spin" /> : <ArrowRight size={15} />}
                     <span>{quoteSubmitting ? 'Submitting…' : 'Submit Request'}</span>
@@ -1126,32 +1114,32 @@ export function CustomizerPage() {
           SIZE SPECIFICATIONS CHART MODAL
          ═══════════════════════════════════════════════════════════════════ */}
       {showSizeModal && (
-        <div className="fixed inset-0 z-50 bg-[#0B2831]/65 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#FAF6EE] border border-[#DDD3C5] rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-start justify-between pb-4 border-b border-[#DDD3C5] mb-6">
+        <div className="fixed inset-0 z-50 bg-[#262626]/65 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-start justify-between pb-4 border-b border-[#E5E5E5] mb-6">
               <div>
-                <h3 className="font-script text-3xl text-[#0F3540]">{currentGarment.name}</h3>
-                <p className="text-xs text-[#6F6A63] uppercase tracking-wider mt-0.5">
+                <h3 className="font-heading font-bold tracking-tight text-3xl text-[#111111]">{currentGarment.name}</h3>
+                <p className="text-xs text-[#737373] uppercase tracking-wider mt-0.5">
                   Official Factory Size Chart & Tolerance Specs
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowSizeModal(false)}
-                className="w-8 h-8 rounded-full border border-[#DDD3C5] bg-white hover:bg-[#E6321C] hover:text-white hover:border-[#E6321C] flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full border border-[#E5E5E5] bg-white hover:bg-[#111111] hover:text-white hover:border-[#111111] flex items-center justify-center transition-colors"
               >
                 <X size={18} />
               </button>
             </div>
 
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-bold uppercase text-[#0F3540]">Measurement Unit:</span>
-              <div className="flex items-center border border-[#DDD3C5] rounded-full bg-white p-1">
+              <span className="text-xs font-bold uppercase text-[#111111]">Measurement Unit:</span>
+              <div className="flex items-center border border-[#E5E5E5] rounded-full bg-white p-1">
                 <button
                   type="button"
                   onClick={() => setSizeUnit('in')}
                   className={`px-3.5 py-1 rounded-full text-xs font-bold uppercase transition-colors ${
-                    sizeUnit === 'in' ? 'bg-[#0F3540] text-white' : 'text-[#6F6A63]'
+                    sizeUnit === 'in' ? 'bg-[#111111] text-white' : 'text-[#737373]'
                   }`}
                 >
                   Inches (IN)
@@ -1160,7 +1148,7 @@ export function CustomizerPage() {
                   type="button"
                   onClick={() => setSizeUnit('cm')}
                   className={`px-3.5 py-1 rounded-full text-xs font-bold uppercase transition-colors ${
-                    sizeUnit === 'cm' ? 'bg-[#0F3540] text-white' : 'text-[#6F6A63]'
+                    sizeUnit === 'cm' ? 'bg-[#111111] text-white' : 'text-[#737373]'
                   }`}
                 >
                   Centimeters (CM)
@@ -1168,10 +1156,10 @@ export function CustomizerPage() {
               </div>
             </div>
 
-            <div className="overflow-x-auto border border-[#DDD3C5] rounded-2xl bg-white mb-6">
+            <div className="overflow-x-auto border border-[#E5E5E5] rounded-2xl bg-white mb-6">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#0F3540] text-white uppercase">
+                  <tr className="bg-[#111111] text-white uppercase">
                     <th className="p-3 border-r border-white/15">SIZE</th>
                     {chartColumns.map((col) => (
                       <th key={col.key} className="p-3 border-r border-white/15 last:border-r-0">
@@ -1180,17 +1168,17 @@ export function CustomizerPage() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DDD3C5] font-medium">
+                <tbody className="divide-y divide-[#E5E5E5] font-medium">
                   {chartRows.map((row) => {
                     const isSelected = selectedSize === row.size;
                     return (
-                      <tr key={row.size} className={`transition-colors ${isSelected ? 'bg-[#F7EEDB] font-bold' : 'hover:bg-[#FAF6EE]'}`}>
-                        <td className="p-3 border-r border-[#DDD3C5] font-bold text-[#0F3540] flex items-center gap-1.5">
-                          {isSelected && <span className="w-2 h-2 rounded-full bg-[#E6321C]" />}
+                      <tr key={row.size} className={`transition-colors ${isSelected ? 'bg-[#FFFFFF] font-bold' : 'hover:bg-[#FAFAFA]'}`}>
+                        <td className="p-3 border-r border-[#E5E5E5] font-bold text-[#111111] flex items-center gap-1.5">
+                          {isSelected && <span className="w-2 h-2 rounded-full bg-[#111111]" />}
                           {row.size}
                         </td>
                         {chartColumns.map((col) => (
-                          <td key={col.key} className="p-3 border-r border-[#DDD3C5] last:border-r-0">
+                          <td key={col.key} className="p-3 border-r border-[#E5E5E5] last:border-r-0">
                             {(row as unknown as Record<string, string | undefined>)[col.key] || '—'}
                           </td>
                         ))}
@@ -1201,8 +1189,8 @@ export function CustomizerPage() {
               </table>
             </div>
 
-            <div className="bg-white p-4 border border-[#DDD3C5] rounded-2xl text-xs space-y-1 text-[#6F6A63]">
-              <p className="font-bold uppercase text-[#0F3540]">Fitting Advice:</p>
+            <div className="bg-white p-4 border border-[#E5E5E5] rounded-2xl text-xs space-y-1 text-[#737373]">
+              <p className="font-bold uppercase text-[#111111]">Fitting Advice:</p>
               <p>• Drop-Shoulder Oversized tees have a relaxed streetwear drape with extended sleeve drops.</p>
               <p>• Hoodie measurements represent total chest circumference and back neck-to-hem height.</p>
               <p>• Standard ±0.5 inch tailoring tolerance applies across all batches.</p>
@@ -1212,7 +1200,7 @@ export function CustomizerPage() {
               <button
                 type="button"
                 onClick={() => setShowSizeModal(false)}
-                className="bg-[#0F3540] hover:bg-[#0B2831] text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors"
+                className="bg-[#111111] hover:bg-[#262626] text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors"
               >
                 Close
               </button>
@@ -1236,26 +1224,26 @@ export function CustomizerPage() {
           WHATSAPP ARTWORK CHECKPOINT MODAL
          ═══════════════════════════════════════════════════════════════════ */}
       {showPromptModal && (
-        <div className="fixed inset-0 z-50 bg-[#0B2831]/65 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#FAF6EE] border border-[#DDD3C5] rounded-3xl shadow-2xl max-w-md w-full p-6 sm:p-7 relative">
+        <div className="fixed inset-0 z-50 bg-[#262626]/65 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-3xl shadow-2xl max-w-md w-full p-6 sm:p-7 relative">
             <button
               type="button"
               onClick={() => setShowPromptModal(null)}
-              className="absolute top-4 right-4 w-7 h-7 rounded-full border border-[#DDD3C5] bg-white hover:bg-[#E6321C] hover:text-white hover:border-[#E6321C] flex items-center justify-center transition-colors"
+              className="absolute top-4 right-4 w-7 h-7 rounded-full border border-[#E5E5E5] bg-white hover:bg-[#111111] hover:text-white hover:border-[#111111] flex items-center justify-center transition-colors"
             >
               <X size={16} />
             </button>
 
             <div className="flex items-center gap-2 mb-2.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#E6321C]" />
-              <span className="text-[11px] uppercase font-bold tracking-widest text-[#0F3540]">Studio Checkpoint</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-[#111111]" />
+              <span className="text-[11px] uppercase font-bold tracking-widest text-[#111111]">Studio Checkpoint</span>
             </div>
 
             {showPromptModal === 'ask_back' && (
               <>
-                <h3 className="font-script text-3xl text-[#0F3540] mb-2 leading-tight">Add a Back Design?</h3>
-                <p className="text-xs sm:text-sm text-[#6F6A63] mb-5 leading-relaxed">
-                  You added artwork for the <strong className="text-[#171717]">front side only</strong>. Want to add a back design before opening WhatsApp?
+                <h3 className="font-heading font-bold tracking-tight text-3xl text-[#111111] mb-2 leading-tight">Add a Back Design?</h3>
+                <p className="text-xs sm:text-sm text-[#737373] mb-5 leading-relaxed">
+                  You added artwork for the <strong className="text-[#111111]">front side only</strong>. Want to add a back design before opening WhatsApp?
                 </p>
                 <div className="flex flex-col gap-2.5">
                   <button
@@ -1267,7 +1255,7 @@ export function CustomizerPage() {
                       backCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                       setTimeout(() => backFileInputRef.current?.click(), 300);
                     }}
-                    className="w-full bg-[#E6321C] hover:bg-[#c8220e] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+                    className="w-full bg-[#111111] hover:bg-[#262626] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                   >
                     <Plus size={16} />
                     <span>Yes, Add Back Artwork</span>
@@ -1275,7 +1263,7 @@ export function CustomizerPage() {
                   <button
                     type="button"
                     onClick={proceedToWhatsApp}
-                    className="w-full bg-[#0F3540] hover:bg-[#0B2831] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+                    className="w-full bg-[#111111] hover:bg-[#262626] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                   >
                     <span>Continue With Front Only →</span>
                   </button>
@@ -1285,9 +1273,9 @@ export function CustomizerPage() {
 
             {showPromptModal === 'ask_front' && (
               <>
-                <h3 className="font-script text-3xl text-[#0F3540] mb-2 leading-tight">Add a Front Design?</h3>
-                <p className="text-xs sm:text-sm text-[#6F6A63] mb-5 leading-relaxed">
-                  You added artwork for the <strong className="text-[#171717]">back side only</strong>. Want to add a front design before opening WhatsApp?
+                <h3 className="font-heading font-bold tracking-tight text-3xl text-[#111111] mb-2 leading-tight">Add a Front Design?</h3>
+                <p className="text-xs sm:text-sm text-[#737373] mb-5 leading-relaxed">
+                  You added artwork for the <strong className="text-[#111111]">back side only</strong>. Want to add a front design before opening WhatsApp?
                 </p>
                 <div className="flex flex-col gap-2.5">
                   <button
@@ -1299,7 +1287,7 @@ export function CustomizerPage() {
                       frontCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                       setTimeout(() => frontFileInputRef.current?.click(), 300);
                     }}
-                    className="w-full bg-[#E6321C] hover:bg-[#c8220e] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+                    className="w-full bg-[#111111] hover:bg-[#262626] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                   >
                     <Plus size={16} />
                     <span>Yes, Add Front Artwork</span>
@@ -1307,7 +1295,7 @@ export function CustomizerPage() {
                   <button
                     type="button"
                     onClick={proceedToWhatsApp}
-                    className="w-full bg-[#0F3540] hover:bg-[#0B2831] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+                    className="w-full bg-[#111111] hover:bg-[#262626] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                   >
                     <span>Continue With Back Only →</span>
                   </button>
@@ -1317,8 +1305,8 @@ export function CustomizerPage() {
 
             {showPromptModal === 'ask_empty' && (
               <>
-                <h3 className="font-script text-3xl text-[#0F3540] mb-2 leading-tight">No Artwork Uploaded</h3>
-                <p className="text-xs sm:text-sm text-[#6F6A63] mb-5 leading-relaxed">
+                <h3 className="font-heading font-bold tracking-tight text-3xl text-[#111111] mb-2 leading-tight">No Artwork Uploaded</h3>
+                <p className="text-xs sm:text-sm text-[#737373] mb-5 leading-relaxed">
                   Upload your PNG artwork now, or request a WhatsApp quote for blank heavyweight garments.
                 </p>
                 <div className="flex flex-col gap-2.5">
@@ -1330,7 +1318,7 @@ export function CustomizerPage() {
                       frontCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                       setTimeout(() => frontFileInputRef.current?.click(), 300);
                     }}
-                    className="w-full bg-[#E6321C] hover:bg-[#c8220e] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+                    className="w-full bg-[#111111] hover:bg-[#262626] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                   >
                     <Upload size={16} />
                     <span>Upload Artwork (PNG)</span>
@@ -1338,7 +1326,7 @@ export function CustomizerPage() {
                   <button
                     type="button"
                     onClick={proceedToWhatsApp}
-                    className="w-full bg-[#0F3540] hover:bg-[#0B2831] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+                    className="w-full bg-[#111111] hover:bg-[#262626] text-white py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
                   >
                     <span>Request Blank Garment Quote →</span>
                   </button>
@@ -1353,28 +1341,28 @@ export function CustomizerPage() {
           WHATSAPP QUOTE CONFIRMATION MODAL
          ═══════════════════════════════════════════════════════════════════ */}
       {quoteSuccessModal && (
-        <div className="fixed inset-0 z-50 bg-[#0B2831]/65 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#FAF6EE] border border-[#DDD3C5] rounded-3xl shadow-2xl max-w-md w-full p-6 text-center">
-            <div className="w-14 h-14 rounded-full bg-white border border-[#DDD3C5] flex items-center justify-center mx-auto mb-4 shadow-xs">
+        <div className="fixed inset-0 z-50 bg-[#262626]/65 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-3xl shadow-2xl max-w-md w-full p-6 text-center">
+            <div className="w-14 h-14 rounded-full bg-white border border-[#E5E5E5] flex items-center justify-center mx-auto mb-4 shadow-xs">
               <WhatsAppIcon className="w-7 h-7" />
             </div>
 
-            <h3 className="font-script text-3xl text-[#0F3540] mb-2">WhatsApp Opened!</h3>
-            <p className="text-xs sm:text-sm text-[#6F6A63] mb-4 leading-relaxed">
+            <h3 className="font-heading font-bold tracking-tight text-3xl text-[#111111] mb-2">WhatsApp Opened!</h3>
+            <p className="text-xs sm:text-sm text-[#737373] mb-4 leading-relaxed">
               Your custom specs are pre-filled in WhatsApp. Attach your PNG artwork files in the chat so our production team can confirm your print.
             </p>
 
-            <div className="bg-white border border-[#DDD3C5] rounded-2xl p-3.5 text-left mb-6 text-xs space-y-1">
-              <p className="font-bold text-[#0F3540]">Quotation Summary</p>
-              <p className="text-[#171717]">• Garment: {currentGarment.name}</p>
-              <p className="text-[#171717]">• Size: {selectedSize} · Color: {activeColor.name}</p>
-              <p className="text-[#171717]">• Estimated Price: ₹{currentGarment.price}</p>
+            <div className="bg-white border border-[#E5E5E5] rounded-2xl p-3.5 text-left mb-6 text-xs space-y-1">
+              <p className="font-bold text-[#111111]">Quotation Summary</p>
+              <p className="text-[#111111]">• Garment: {currentGarment.name}</p>
+              <p className="text-[#111111]">• Size: {selectedSize} · Color: {activeColor.name}</p>
+              <p className="text-[#111111]">• Estimated Price: ₹{currentGarment.price}</p>
             </div>
 
             <button
               type="button"
               onClick={() => setQuoteSuccessModal(false)}
-              className="w-full bg-[#0F3540] hover:bg-[#0B2831] text-white py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-colors"
+              className="w-full bg-[#111111] hover:bg-[#262626] text-white py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-colors"
             >
               Return to Studio
             </button>
@@ -1415,22 +1403,22 @@ function ArtworkUploadCard({
   const isFront = side === 'front';
 
   return (
-    <div ref={cardRef} className="bg-white border border-[#DDD3C5] rounded-2xl p-4 shadow-2xs">
-      <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#DDD3C5]">
+    <div ref={cardRef} className="bg-white border border-[#E5E5E5] rounded-2xl p-4 shadow-2xs">
+      <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#E5E5E5]">
         <div className="flex items-center gap-2">
-          <span className={`w-2.5 h-2.5 rounded-full ${isFront ? 'bg-[#E6321C]' : 'bg-[#0F3540]'}`} />
-          <span className="text-xs font-bold uppercase tracking-wider text-[#0F3540]">
+          <span className={`w-2.5 h-2.5 rounded-full ${isFront ? 'bg-[#111111]' : 'bg-[#111111]'}`} />
+          <span className="text-xs font-bold uppercase tracking-wider text-[#111111]">
             {isFront ? 'Front Side' : 'Back Side'}
           </span>
         </div>
 
         {isFront && onSelectFrontPlacement ? (
-          <div className="flex items-center border border-[#DDD3C5] rounded-full bg-[#FAF6EE] p-0.5">
+          <div className="flex items-center border border-[#E5E5E5] rounded-full bg-[#FAFAFA] p-0.5">
             <button
               type="button"
               onClick={() => onSelectFrontPlacement('center')}
               className={`px-2.5 py-1 rounded-full text-[11px] font-bold uppercase transition-all ${
-                frontPlacement === 'center' ? 'bg-[#0F3540] text-white' : 'text-[#6F6A63] hover:text-[#0F3540]'
+                frontPlacement === 'center' ? 'bg-[#111111] text-white' : 'text-[#737373] hover:text-[#111111]'
               }`}
             >
               Center
@@ -1439,14 +1427,14 @@ function ArtworkUploadCard({
               type="button"
               onClick={() => onSelectFrontPlacement('left_chest')}
               className={`px-2.5 py-1 rounded-full text-[11px] font-bold uppercase transition-all ${
-                frontPlacement === 'left_chest' ? 'bg-[#0F3540] text-white' : 'text-[#6F6A63] hover:text-[#0F3540]'
+                frontPlacement === 'left_chest' ? 'bg-[#111111] text-white' : 'text-[#737373] hover:text-[#111111]'
               }`}
             >
               Left Chest
             </button>
           </div>
         ) : (
-          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-[#DDD3C5] bg-[#FAF6EE] text-[#6F6A63]">
+          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-[#E5E5E5] bg-[#FAFAFA] text-[#737373]">
             {artwork ? 'Print Applied' : 'Optional Back Print'}
           </span>
         )}
@@ -1456,12 +1444,12 @@ function ArtworkUploadCard({
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl border border-[#DDD3C5] bg-[#FAF6EE] flex items-center justify-center p-1 overflow-hidden shrink-0">
+              <div className="w-12 h-12 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] flex items-center justify-center p-1 overflow-hidden shrink-0">
                 <img src={artwork.previewUrl} alt={`Uploaded ${side} artwork`} className="max-w-full max-h-full object-contain" />
               </div>
               <div>
-                <p className="text-xs font-bold text-[#171717] truncate max-w-[170px] sm:max-w-[220px]">{artwork.name}</p>
-                <p className="text-[11px] text-[#6F6A63]">
+                <p className="text-xs font-bold text-[#111111] truncate max-w-[170px] sm:max-w-[220px]">{artwork.name}</p>
+                <p className="text-[11px] text-[#737373]">
                   {artwork.sizeKb} KB ·{' '}
                   {placement === 'center' ? 'Center Print' : placement === 'left_chest' ? 'Chest Pocket' : 'Back Center Print'}
                 </p>
@@ -1470,16 +1458,16 @@ function ArtworkUploadCard({
             <button
               type="button"
               onClick={onRemove}
-              className="p-1.5 text-[#6F6A63] hover:text-[#E6321C] transition-colors"
+              className="p-1.5 text-[#737373] hover:text-[#111111] transition-colors"
               title={`Remove ${side} artwork`}
             >
               <X size={16} />
             </button>
           </div>
 
-          <div className="space-y-2 bg-[#FAF6EE] rounded-xl p-3 border border-[#DDD3C5]">
+          <div className="space-y-2 bg-[#FAFAFA] rounded-xl p-3 border border-[#E5E5E5]">
             <div className="flex items-center justify-between gap-3 text-xs font-bold">
-              <span className="text-[#6F6A63] text-[11px] uppercase tracking-wider">Size</span>
+              <span className="text-[#737373] text-[11px] uppercase tracking-wider">Size</span>
               <div className="flex items-center gap-2 flex-1 max-w-[210px]">
                 <input
                   type="range"
@@ -1488,16 +1476,16 @@ function ArtworkUploadCard({
                   step="0.05"
                   value={artwork.scale}
                   onChange={(e) => onUpdateField({ scale: parseFloat(e.target.value) })}
-                  className="w-full accent-[#0F3540] cursor-pointer"
+                  className="w-full accent-[#111111] cursor-pointer"
                 />
-                <span className="text-[11px] w-10 text-right font-bold text-[#0F3540]">
+                <span className="text-[11px] w-10 text-right font-bold text-[#111111]">
                   {Math.round(artwork.scale * 100)}%
                 </span>
               </div>
             </div>
 
             <div className="flex items-center justify-between gap-3 text-xs font-bold">
-              <span className="text-[#6F6A63] text-[11px] uppercase tracking-wider">Position</span>
+              <span className="text-[#737373] text-[11px] uppercase tracking-wider">Position</span>
               <div className="flex items-center gap-2 flex-1 max-w-[210px]">
                 <input
                   type="range"
@@ -1506,9 +1494,9 @@ function ArtworkUploadCard({
                   step="2"
                   value={artwork.offsetY}
                   onChange={(e) => onUpdateField({ offsetY: parseInt(e.target.value, 10) })}
-                  className="w-full accent-[#0F3540] cursor-pointer"
+                  className="w-full accent-[#111111] cursor-pointer"
                 />
-                <span className="text-[11px] w-10 text-right font-bold text-[#0F3540]">
+                <span className="text-[11px] w-10 text-right font-bold text-[#111111]">
                   {artwork.offsetY > 0 ? `+${artwork.offsetY}` : artwork.offsetY}
                 </span>
               </div>
@@ -1520,7 +1508,7 @@ function ArtworkUploadCard({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="text-[#0F3540] hover:text-[#E6321C] underline underline-offset-2"
+                className="text-[#111111] hover:text-[#111111] underline underline-offset-2"
               >
                 Replace PNG
               </button>
@@ -1528,7 +1516,7 @@ function ArtworkUploadCard({
                 <button
                   type="button"
                   onClick={() => onUpdateField({ scale: 1, offsetY: 0 })}
-                  className="text-[#6F6A63] hover:text-[#0F3540] inline-flex items-center gap-1"
+                  className="text-[#737373] hover:text-[#111111] inline-flex items-center gap-1"
                 >
                   <RotateCcw size={11} /> Reset
                 </button>
@@ -1537,7 +1525,7 @@ function ArtworkUploadCard({
             <button
               type="button"
               onClick={onFocusSide}
-              className="text-[#0F3540] flex items-center gap-1 hover:text-[#E6321C]"
+              className="text-[#111111] flex items-center gap-1 hover:text-[#111111]"
             >
               <Eye size={12} /> View {isFront ? 'Front' : 'Back'}
             </button>
@@ -1554,18 +1542,18 @@ function ArtworkUploadCard({
             e.preventDefault();
             onUpload(e.dataTransfer.files);
           }}
-          className="border-2 border-dashed border-[#DDD3C5] hover:border-[#0F3540] rounded-xl bg-[#FAF6EE] hover:bg-[#F7EEDB]/60 p-5 text-center cursor-pointer transition-all group"
+          className="border-2 border-dashed border-[#E5E5E5] hover:border-[#111111] rounded-xl bg-[#FAFAFA] hover:bg-[#FFFFFF]/60 p-5 text-center cursor-pointer transition-all group"
         >
           <Upload
             size={22}
-            className="mx-auto text-[#0F3540] group-hover:scale-110 group-hover:text-[#E6321C] transition-all mb-1.5"
+            className="mx-auto text-[#111111] group-hover:scale-110 group-hover:text-[#111111] transition-all mb-1.5"
           />
-          <p className="text-xs font-bold text-[#0F3540] uppercase tracking-wider">
+          <p className="text-xs font-bold text-[#111111] uppercase tracking-wider">
             {isFront
               ? `Upload Front ${frontPlacement === 'center' ? 'Center' : 'Left Chest'} Artwork`
               : 'Upload Back Side Artwork'}
           </p>
-          <p className="text-[11px] text-[#6F6A63] mt-0.5">
+          <p className="text-[11px] text-[#737373] mt-0.5">
             Click or drag & drop transparent PNG (Max 20MB)
           </p>
         </div>

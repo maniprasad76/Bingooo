@@ -126,7 +126,7 @@ export function QuickViewModal({ product, isOpen, onClose }: QuickViewModalProps
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F5F5] text-[#0A0A0A] border border-[#E5E5E5] transition-colors hover:bg-[#E6321C] hover:text-white hover:border-[#E6321C]"
+              className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F5F5] text-[#0A0A0A] border border-[#E5E5E5] transition-colors hover:bg-[#111111] hover:text-white hover:border-[#111111]"
             >
               <X size={18} />
             </button>

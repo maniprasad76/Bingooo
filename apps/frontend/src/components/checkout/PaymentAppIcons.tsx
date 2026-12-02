@@ -1,60 +1,61 @@
-import type { ImgHTMLAttributes } from 'react';
-import { Picture } from '../ui/Picture';
-import { IMAGES } from '../../lib/images';
+import type { HTMLAttributes } from 'react';
+import { cn } from '../../lib/utils';
 
-export interface PaymentIconProps extends ImgHTMLAttributes<HTMLImageElement> {
-  size?: number | string;
-}
-
-export function PhonePeIcon({ className = 'h-5 w-auto', size, style, ...rest }: PaymentIconProps) {
-  const styleObj = size ? { width: size, height: size, ...style } : style;
+export function PhonePeIcon({ className = '', ...props }: HTMLAttributes<HTMLSpanElement>) {
   return (
-    <Picture
-      image={IMAGES.phonepe}
-      alt="PhonePe"
-      className={`max-h-full max-w-full object-contain shrink-0 ${className}`}
-      style={styleObj}
-      {...rest}
-    />
+    <span
+      className={cn(
+        'inline-flex items-center justify-center rounded border border-[#E5E5E5] bg-white px-2 py-0.5 text-[10px] font-mono font-bold tracking-wider text-[#111111] uppercase',
+        className
+      )}
+      {...props}
+    >
+      PhonePe
+    </span>
   );
 }
 
-export function GooglePayIcon({ className = 'h-5 w-auto', size, style, ...rest }: PaymentIconProps) {
-  const styleObj = size ? { width: size, height: size, ...style } : style;
+export function GPayIcon({ className = '', ...props }: HTMLAttributes<HTMLSpanElement>) {
   return (
-    <Picture
-      image={IMAGES.gpay}
-      alt="Google Pay"
-      className={`max-h-full max-w-full object-contain shrink-0 ${className}`}
-      style={styleObj}
-      {...rest}
-    />
+    <span
+      className={cn(
+        'inline-flex items-center justify-center rounded border border-[#E5E5E5] bg-white px-2 py-0.5 text-[10px] font-mono font-bold tracking-wider text-[#111111] uppercase',
+        className
+      )}
+      {...props}
+    >
+      G Pay
+    </span>
   );
 }
 
-export function PaytmIcon({ className = 'h-5 w-auto', size, style, ...rest }: PaymentIconProps) {
-  const styleObj = size ? { width: size, height: size, ...style } : style;
+export function PaytmIcon({ className = '', ...props }: HTMLAttributes<HTMLSpanElement>) {
   return (
-    <Picture
-      image={IMAGES.paytm}
-      alt="Paytm"
-      className={`max-h-full max-w-full object-contain shrink-0 ${className}`}
-      style={styleObj}
-      {...rest}
-    />
+    <span
+      className={cn(
+        'inline-flex items-center justify-center rounded border border-[#E5E5E5] bg-white px-2 py-0.5 text-[10px] font-mono font-bold tracking-wider text-[#111111] uppercase',
+        className
+      )}
+      {...props}
+    >
+      Paytm
+    </span>
   );
 }
 
-export function UpiIcon({ className = 'h-5 w-auto', size, style, ...rest }: PaymentIconProps) {
-  const styleObj = size ? { width: size, height: size, ...style } : style;
+export function UpiBadgeIcon({ className = '', ...props }: HTMLAttributes<HTMLSpanElement>) {
   return (
-    <Picture
-      image={IMAGES.upi}
-      alt="UPI"
-      className={`max-h-full max-w-full object-contain shrink-0 ${className}`}
-      style={styleObj}
-      {...rest}
-    />
+    <span
+      className={cn(
+        'inline-flex items-center justify-center rounded border border-[#111111] bg-[#111111] px-2 py-0.5 text-[10px] font-mono font-bold tracking-wider text-white uppercase',
+        className
+      )}
+      {...props}
+    >
+      UPI
+    </span>
   );
 }
 
+export const GooglePayIcon = GPayIcon;
+export const UpiIcon = UpiBadgeIcon;

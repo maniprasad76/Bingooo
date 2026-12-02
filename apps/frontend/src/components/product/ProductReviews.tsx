@@ -275,12 +275,12 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                   {averageRating.toFixed(1)}
                 </div>
                 <div>
-                  <div className="flex items-center gap-0.5 text-[#E6321C]">
+                  <div className="flex items-center gap-0.5 text-[#111111]">
                     {[1, 2, 3, 4, 5].map((s) => (
                       <Star
                         key={s}
                         size={13}
-                        className={s <= Math.round(averageRating) ? 'fill-[#E6321C] text-[#E6321C]' : 'text-[#E5E5E5]'}
+                        className={s <= Math.round(averageRating) ? 'fill-[#111111] text-[#111111]' : 'text-[#E5E5E5]'}
                       />
                     ))}
                   </div>
@@ -294,9 +294,9 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
             <button
               type="button"
               onClick={handleOpenDrawer}
-              className="inline-flex items-center justify-center gap-2 h-[48px] px-6 rounded-xl bg-[#0A0A0A] text-white text-[11px] font-bold uppercase tracking-wider hover:bg-[#E6321C] active:scale-[0.98] transition-all cursor-pointer shadow-xs"
+              className="inline-flex items-center justify-center gap-2 h-[48px] px-6 rounded-xl bg-[#0A0A0A] text-white text-[11px] font-bold uppercase tracking-wider hover:bg-[#111111] active:scale-[0.98] transition-all cursor-pointer shadow-xs"
             >
-              <Sparkles size={14} className="text-[#E6321C]" />
+              <Sparkles size={14} className="text-[#111111]" />
               <span>WRITE A REVIEW</span>
             </button>
           </div>
@@ -371,13 +371,13 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
         {/* Reviews Listing or Honest Zero State */}
         {isLoading ? (
           <div className="py-16 text-center text-[#525252] flex flex-col items-center gap-2">
-            <LoaderCircle size={22} className="animate-spin text-[#E6321C]" />
+            <LoaderCircle size={22} className="animate-spin text-[#111111]" />
             <span className="text-xs uppercase tracking-wider font-mono">Verifying review records…</span>
           </div>
         ) : reviews.length === 0 ? (
           <div className="p-8 sm:p-14 border border-dashed border-[#D4D4D4] bg-[#FAFAFA] text-center max-w-xl mx-auto rounded-2xl space-y-4">
             <div className="w-12 h-12 rounded-full bg-white border border-[#E5E5E5] grid place-items-center mx-auto text-[#0A0A0A]">
-              <Sparkles size={20} className="text-[#E6321C]" />
+              <Sparkles size={20} className="text-[#111111]" />
             </div>
             <div>
               <h3 className="text-sm font-extrabold uppercase tracking-wide text-[#0A0A0A]">
@@ -391,7 +391,7 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
               <button
                 type="button"
                 onClick={handleOpenDrawer}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A0A0A] text-white text-[11px] font-bold uppercase tracking-wider hover:bg-[#E6321C] transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A0A0A] text-white text-[11px] font-bold uppercase tracking-wider hover:bg-[#111111] transition-all cursor-pointer"
               >
                 <span>BE THE FIRST VERIFIED REVIEWER</span>
               </button>
@@ -507,7 +507,7 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                     />
                   )}
                   <div>
-                    <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#E6321C] block">
+                    <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#111111] block">
                       VERIFIED REVIEW
                     </span>
                     <h3 className="text-xs font-extrabold uppercase text-[#0A0A0A] line-clamp-1">
@@ -530,13 +530,13 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
               <div className="flex-1 overflow-y-auto p-6 space-y-6">
                 {isCheckingEligibility ? (
                   <div className="py-12 text-center text-[#525252] flex flex-col items-center gap-2">
-                    <LoaderCircle size={20} className="animate-spin text-[#E6321C]" />
+                    <LoaderCircle size={20} className="animate-spin text-[#111111]" />
                     <span className="text-xs font-mono">Verifying purchase eligibility…</span>
                   </div>
                 ) : eligibility && !eligibility.eligible ? (
                   <div className="p-5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3">
                     <div className="flex items-center gap-2 text-[#0A0A0A] font-bold text-xs uppercase tracking-wide">
-                      <Lock size={15} className="text-[#E6321C]" />
+                      <Lock size={15} className="text-[#111111]" />
                       <span>Verified Purchase Required</span>
                     </div>
                     <p className="text-xs text-[#525252] leading-relaxed">
@@ -550,7 +550,7 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                       <Link
                         to="/login"
                         state={{ from: { pathname: location.pathname, search: '?review=1' } }}
-                        className="inline-block mt-2 px-4 py-2 bg-[#0A0A0A] hover:bg-[#E6321C] text-white text-[10px] font-bold uppercase tracking-wider rounded-lg no-underline transition-colors"
+                        className="inline-block mt-2 px-4 py-2 bg-[#0A0A0A] hover:bg-[#111111] text-white text-[10px] font-bold uppercase tracking-wider rounded-lg no-underline transition-colors"
                       >
                         Sign In To Review →
                       </Link>
@@ -586,7 +586,7 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                               size={24}
                               className={
                                 (hoverRating || rating) >= star
-                                  ? 'fill-[#E6321C] text-[#E6321C]'
+                                  ? 'fill-[#111111] text-[#111111]'
                                   : 'text-[#E5E5E5]'
                               }
                             />
@@ -722,7 +722,7 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                           >
                             {isCompressing ? (
                               <>
-                                <LoaderCircle size={16} className="animate-spin text-[#E6321C]" />
+                                <LoaderCircle size={16} className="animate-spin text-[#111111]" />
                                 <span>Optimizing photo…</span>
                               </>
                             ) : (
@@ -742,7 +742,7 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
                       <button
                         type="submit"
                         disabled={submitReviewMutation.isPending || isCompressing}
-                        className="w-full h-12 rounded-xl bg-[#E6321C] hover:bg-[#C8220E] text-white text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 shadow-xs disabled:opacity-50"
+                        className="w-full h-12 rounded-xl bg-[#111111] hover:bg-[#262626] text-white text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 shadow-xs disabled:opacity-50"
                       >
                         {submitReviewMutation.isPending ? (
                           <>
@@ -780,7 +780,7 @@ export function ProductReviews({ productId, productTitle, productThumbnail }: Pr
             <button
               type="button"
               onClick={() => setLightboxImage(null)}
-              className="absolute -top-10 right-0 text-white hover:text-[#E6321C] text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1"
+              className="absolute -top-10 right-0 text-white hover:text-[#111111] text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1"
             >
               <X size={16} />
               <span>Close</span>

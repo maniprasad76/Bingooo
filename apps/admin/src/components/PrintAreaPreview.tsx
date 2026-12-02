@@ -33,7 +33,7 @@ export const printAreasFor = (style: GarmentStyle, saved?: PrintAreas | null): P
 export const CHECKERBOARD: CSSProperties = {
   backgroundColor: '#ffffff',
   backgroundImage:
-    'linear-gradient(45deg, #e8e1d4 25%, transparent 25%), linear-gradient(-45deg, #e8e1d4 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e8e1d4 75%), linear-gradient(-45deg, transparent 75%, #e8e1d4 75%)',
+    'linear-gradient(45deg, #E5E5E5 25%, transparent 25%), linear-gradient(-45deg, #E5E5E5 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #E5E5E5 75%), linear-gradient(-45deg, transparent 75%, #E5E5E5 75%)',
   backgroundSize: '16px 16px',
   backgroundPosition: '0 0, 0 8px, 8px -8px, -8px 0',
 };
@@ -59,12 +59,12 @@ export function PrintAreaPreview({ photoUrl, side, areas, focus }: PrintAreaPrev
 
   if (!photoUrl || failedUrl === photoUrl) {
     return (
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center px-6 bg-white border-2 border-dashed border-[#171717]/40">
-        <ImageOff size={28} className="text-[#171717]/45" />
-        <span className="text-[11px] font-mono font-black uppercase tracking-wider text-[#171717]">
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center px-6 bg-white border-2 border-dashed border-[#111111]/40">
+        <ImageOff size={28} className="text-[#111111]/45" />
+        <span className="text-[11px] font-mono font-black uppercase tracking-wider text-[#111111]">
           {failedUrl === photoUrl && photoUrl ? 'Photo could not be loaded' : `No ${side.toLowerCase()} photo yet`}
         </span>
-        <span className="text-[11px] text-[#6F6A63] max-w-[240px]">
+        <span className="text-[11px] text-[#737373] max-w-[240px]">
           {side === 'FRONT'
             ? 'Customers only see this colour once it has a front photo.'
             : 'Customers see a “back photo coming soon” note until you add one.'}
@@ -100,7 +100,7 @@ export function PrintAreaPreview({ photoUrl, side, areas, focus }: PrintAreaPrev
             return (
               <div
                 key={key}
-                className={`absolute flex items-start justify-start border-2 border-dashed transition-opacity ${active ? 'border-[#E6321C] bg-[#E6321C]/10' : 'border-[#171717]/50 opacity-60'}`}
+                className={`absolute flex items-start justify-start border-2 border-dashed transition-opacity ${active ? 'border-[#111111] bg-[#111111]/10' : 'border-[#111111]/50 opacity-60'}`}
                 style={{
                   left: `${spot.x}%`,
                   top: `${spot.y}%`,
@@ -109,7 +109,7 @@ export function PrintAreaPreview({ photoUrl, side, areas, focus }: PrintAreaPrev
                   transform: 'translate(-50%, -50%)',
                 }}
               >
-                <span className={`m-0.5 px-1 py-px text-[8px] font-mono font-black uppercase tracking-wider text-white whitespace-nowrap ${active ? 'bg-[#E6321C]' : 'bg-[#171717]/70'}`}>
+                <span className={`m-0.5 px-1 py-px text-[8px] font-mono font-black uppercase tracking-wider text-white whitespace-nowrap ${active ? 'bg-[#111111]' : 'bg-[#111111]/70'}`}>
                   {label}
                 </span>
               </div>
@@ -117,7 +117,7 @@ export function PrintAreaPreview({ photoUrl, side, areas, focus }: PrintAreaPrev
           })}
       </div>
       {known && (
-        <span className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 bg-[#171717] text-white text-[9px] font-mono font-bold">
+        <span className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 bg-[#111111] text-white text-[9px] font-mono font-bold">
           {known.w}×{known.h}px
         </span>
       )}

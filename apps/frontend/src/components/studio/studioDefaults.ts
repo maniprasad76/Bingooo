@@ -38,21 +38,6 @@ export interface StudioGarmentConfig {
   printAreas?: PrintAreas;
 }
 
-export const STUDIO_MOCKUP_BY_STYLE: Record<GarmentStyle, { FRONT: string; BACK: string }> = {
-  tshirt: {
-    FRONT: '/studio/tshirt-front.png',
-    BACK: '/studio/tshirt-back.png',
-  },
-  hoodie: {
-    FRONT: '/studio/hoodie-front.png',
-    BACK: '/studio/hoodie-back.png',
-  },
-  polo: {
-    FRONT: '/studio/polo-front.png',
-    BACK: '/studio/polo-back.png',
-  },
-};
-
 export const DEFAULT_MEASUREMENTS_BY_STYLE: Record<
   GarmentStyle,
   { in: MeasurementRow[]; cm: MeasurementRow[] }
@@ -129,7 +114,7 @@ export const FALLBACK_STUDIO_GARMENTS: StudioGarmentConfig[] = [
     name: 'Oversized T-Shirt (240 GSM)',
     shortName: 'OVERSIZED',
     style: 'tshirt',
-    description: '240 GSM Loopknit French Terry Cotton · Drop-Shoulder Fit',
+    description: '240 GSM Loopknit Cotton · Drop-Shoulder Fit',
     price: 699,
     compareAtPrice: 1399,
     isActive: true,
@@ -137,9 +122,9 @@ export const FALLBACK_STUDIO_GARMENTS: StudioGarmentConfig[] = [
     activeSizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     sizeMeasurements: DEFAULT_MEASUREMENTS_BY_STYLE.tshirt,
     colors: [
-      { id: 'black', name: 'Black', hex: '#171717', textContrast: '#FFFFFF', frontImageUrl: '', backImageUrl: '', isActive: true },
-      { id: 'white', name: 'White', hex: '#FFFFFF', textContrast: '#171717', frontImageUrl: '', backImageUrl: '', isActive: true },
-      { id: 'beige', name: 'Beige', hex: '#D8C8B1', textContrast: '#171717', frontImageUrl: '', backImageUrl: '', isActive: true },
+      { id: 'black', name: 'Black', hex: '#111111', textContrast: '#FFFFFF', frontImageUrl: '', backImageUrl: '', isActive: true },
+      { id: 'white', name: 'White', hex: '#FFFFFF', textContrast: '#111111', frontImageUrl: '', backImageUrl: '', isActive: true },
+      { id: 'grey', name: 'Heather Grey', hex: '#A3A3A3', textContrast: '#111111', frontImageUrl: '', backImageUrl: '', isActive: true },
     ],
     printAreas: DEFAULT_PRINT_AREAS.tshirt,
   },
@@ -148,7 +133,7 @@ export const FALLBACK_STUDIO_GARMENTS: StudioGarmentConfig[] = [
     name: 'Heavyweight Hoodie (430 GSM)',
     shortName: 'HOODIE',
     style: 'hoodie',
-    description: '430 GSM Heavyweight Drop-Shoulder Brushed Fleece Hoodie',
+    description: '430 GSM Heavyweight Brushed Fleece Hoodie',
     price: 849,
     compareAtPrice: 1699,
     isActive: true,
@@ -156,10 +141,9 @@ export const FALLBACK_STUDIO_GARMENTS: StudioGarmentConfig[] = [
     activeSizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     sizeMeasurements: DEFAULT_MEASUREMENTS_BY_STYLE.hoodie,
     colors: [
-      { id: 'black', name: 'Black', hex: '#171717', textContrast: '#FFFFFF', frontImageUrl: '', backImageUrl: '', isActive: true },
-      { id: 'white', name: 'White', hex: '#FFFFFF', textContrast: '#171717', frontImageUrl: '', backImageUrl: '', isActive: true },
-      { id: 'beige', name: 'Beige', hex: '#D8C8B1', textContrast: '#171717', frontImageUrl: '', backImageUrl: '', isActive: true },
-      { id: 'red', name: 'Red', hex: '#E6321C', textContrast: '#FFFFFF', frontImageUrl: '', backImageUrl: '', isActive: true },
+      { id: 'black', name: 'Black', hex: '#111111', textContrast: '#FFFFFF', frontImageUrl: '', backImageUrl: '', isActive: true },
+      { id: 'white', name: 'White', hex: '#FFFFFF', textContrast: '#111111', frontImageUrl: '', backImageUrl: '', isActive: true },
+      { id: 'grey', name: 'Charcoal Grey', hex: '#525252', textContrast: '#FFFFFF', frontImageUrl: '', backImageUrl: '', isActive: true },
     ],
     printAreas: DEFAULT_PRINT_AREAS.hoodie,
   },
@@ -176,10 +160,9 @@ export const FALLBACK_STUDIO_GARMENTS: StudioGarmentConfig[] = [
     activeSizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     sizeMeasurements: DEFAULT_MEASUREMENTS_BY_STYLE.tshirt,
     colors: [
-      { id: 'black', name: 'Black', hex: '#171717', textContrast: '#FFFFFF', frontImageUrl: '', backImageUrl: '', isActive: true },
-      { id: 'white', name: 'White', hex: '#FFFFFF', textContrast: '#171717', frontImageUrl: '', backImageUrl: '', isActive: true },
-      { id: 'beige', name: 'Beige', hex: '#D8C8B1', textContrast: '#171717', frontImageUrl: '', backImageUrl: '', isActive: true },
-      { id: 'red', name: 'Red', hex: '#E6321C', textContrast: '#FFFFFF', frontImageUrl: '', backImageUrl: '', isActive: true },
+      { id: 'black', name: 'Black', hex: '#111111', textContrast: '#FFFFFF', frontImageUrl: '', backImageUrl: '', isActive: true },
+      { id: 'white', name: 'White', hex: '#FFFFFF', textContrast: '#111111', frontImageUrl: '', backImageUrl: '', isActive: true },
+      { id: 'grey', name: 'Heather Grey', hex: '#A3A3A3', textContrast: '#111111', frontImageUrl: '', backImageUrl: '', isActive: true },
     ],
     printAreas: DEFAULT_PRINT_AREAS.tshirt,
   },
@@ -188,7 +171,7 @@ export const FALLBACK_STUDIO_GARMENTS: StudioGarmentConfig[] = [
     name: 'Classic Piqué Polo (220 GSM)',
     shortName: 'POLO',
     style: 'polo',
-    description: '220 GSM Honeycomb Matty Cotton · Structured Collar Fit',
+    description: '220 GSM Matty Cotton · Structured Collar Fit',
     price: 699,
     compareAtPrice: 1399,
     isActive: true,
@@ -196,15 +179,14 @@ export const FALLBACK_STUDIO_GARMENTS: StudioGarmentConfig[] = [
     activeSizes: ['S', 'M', 'L', 'XL', 'XXL'],
     sizeMeasurements: DEFAULT_MEASUREMENTS_BY_STYLE.polo,
     colors: [
-      { id: 'black', name: 'Black', hex: '#171717', textContrast: '#FFFFFF', frontImageUrl: '', backImageUrl: '', isActive: true },
-      { id: 'white', name: 'White', hex: '#FFFFFF', textContrast: '#171717', frontImageUrl: '', backImageUrl: '', isActive: true },
-      { id: 'teal', name: 'Ocean Teal', hex: '#0F3540', textContrast: '#FFFFFF', frontImageUrl: '', backImageUrl: '', isActive: true },
+      { id: 'black', name: 'Black', hex: '#111111', textContrast: '#FFFFFF', frontImageUrl: '', backImageUrl: '', isActive: true },
+      { id: 'white', name: 'White', hex: '#FFFFFF', textContrast: '#111111', frontImageUrl: '', backImageUrl: '', isActive: true },
+      { id: 'grey', name: 'Slate Grey', hex: '#525252', textContrast: '#FFFFFF', frontImageUrl: '', backImageUrl: '', isActive: true },
     ],
     printAreas: DEFAULT_PRINT_AREAS.polo,
   },
 ];
 
-/** Fill in standard style measurements if admin saved a garment without chart rows yet. */
 export function resolveGarmentMeasurements(garment: StudioGarmentConfig): {
   in: MeasurementRow[];
   cm: MeasurementRow[];

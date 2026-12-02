@@ -112,25 +112,25 @@ function ToastCard({ item, onDismiss }: { item: ToastItem; onDismiss: () => void
   const variantStyles = {
     success: {
       border: 'border-emerald-500/30',
-      bg: 'bg-[#171717]',
+      bg: 'bg-[#111111]',
       icon: <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />,
       accent: 'bg-emerald-500',
     },
     error: {
       border: 'border-brand-red/40',
-      bg: 'bg-[#171717]',
+      bg: 'bg-[#111111]',
       icon: <AlertCircle className="w-5 h-5 text-brand-red shrink-0 mt-0.5" />,
       accent: 'bg-brand-red',
     },
     warning: {
       border: 'border-amber-500/30',
-      bg: 'bg-[#171717]',
+      bg: 'bg-[#111111]',
       icon: <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />,
       accent: 'bg-amber-500',
     },
     info: {
       border: 'border-neutral-700',
-      bg: 'bg-[#171717]',
+      bg: 'bg-[#111111]',
       icon: <Info className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />,
       accent: 'bg-sky-500',
     },

@@ -80,23 +80,23 @@ export function SignupPage() {
   };
 
   return (
-    <div className="min-h-[80vh] bg-[#F7EEDB] flex items-center justify-center px-4 py-8 sm:py-12">
+    <div className="min-h-[80vh] bg-[#FFFFFF] flex items-center justify-center px-4 py-8 sm:py-12">
       <SEO
         title="Create Account"
-        description="Join Bingooo for exclusive access to heavyweight menswear drops, saved custom studio drafts, and expedited checkout."
+        description="Join Bingooo for exclusive access to heavyweight apparel drops, saved custom studio drafts, and expedited checkout."
         noindex={true}
       />
       <m.div
         initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-        className="w-full max-w-[460px] bg-white rounded-2xl border border-[#DDD3C5] shadow-sm overflow-hidden"
+        className="w-full max-w-[460px] bg-white rounded-2xl border border-[#E5E5E5] shadow-sm overflow-hidden"
       >
         {/* Top Brand Accent Bar */}
-        <div className="border-b border-[#DDD3C5] bg-[#0F3540] px-5 py-2.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-white">
+        <div className="border-b border-[#E5E5E5] bg-[#111111] px-5 py-2.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-white">
           <span>Bingooo Member Registration</span>
-          <span className="flex items-center gap-1.5 text-[#F7EEDB]">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="flex items-center gap-1.5 text-[#FFFFFF]">
+            <span className="w-2 h-2 rounded-full bg-[#111111] animate-pulse" />
             ACTIVE
           </span>
         </div>
@@ -107,10 +107,10 @@ export function SignupPage() {
             <m.div whileHover={{ scale: 1.03 }} transition={{ type: 'spring', stiffness: 400 }}>
               <Logo variant="red" size="md" withLink className="mb-2.5" />
             </m.div>
-            <h1 className="font-script text-3xl text-[#0F3540] leading-tight">
+            <h1 className="font-heading font-bold tracking-tight text-3xl text-[#111111] leading-tight">
               Create Account
             </h1>
-            <p className="mt-1 text-xs sm:text-sm font-medium text-[#6F6A63]">
+            <p className="mt-1 text-xs sm:text-sm font-medium text-[#737373]">
               Join Bingooo for bespoke custom drops &amp; fast checkout
             </p>
           </div>
@@ -121,10 +121,10 @@ export function SignupPage() {
               type="button"
               disabled={socialLoading !== null || loading}
               onClick={() => handleSocialSignUp('google')}
-              className="w-full flex items-center justify-center gap-3 h-11 px-4 rounded-full border border-[#DDD3C5] bg-white text-xs font-semibold text-[#171717] hover:bg-[#FAF6EE] hover:border-[#0F3540]/50 transition-all active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed shadow-xs"
+              className="w-full flex items-center justify-center gap-3 h-11 px-4 rounded-full border border-[#E5E5E5] bg-white text-xs font-semibold text-[#111111] hover:bg-[#FAFAFA] hover:border-[#111111]/50 transition-all active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed shadow-xs"
             >
               {socialLoading === 'google' ? (
-                <div className="h-4 w-4 rounded-full border-2 border-[#0F3540] border-t-transparent animate-spin" />
+                <div className="h-4 w-4 rounded-full border-2 border-[#111111] border-t-transparent animate-spin" />
               ) : (
                 <GoogleIcon className="w-4 h-4 shrink-0" />
               )}
@@ -135,7 +135,7 @@ export function SignupPage() {
               type="button"
               disabled={socialLoading !== null || loading}
               onClick={() => handleSocialSignUp('facebook')}
-              className="w-full flex items-center justify-center gap-3 h-11 px-4 rounded-full border border-[#DDD3C5] bg-white text-xs font-semibold text-[#171717] hover:bg-[#FAF6EE] hover:border-[#0F3540]/50 transition-all active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed shadow-xs"
+              className="w-full flex items-center justify-center gap-3 h-11 px-4 rounded-full border border-[#E5E5E5] bg-white text-xs font-semibold text-[#111111] hover:bg-[#FAFAFA] hover:border-[#111111]/50 transition-all active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed shadow-xs"
             >
               {socialLoading === 'facebook' ? (
                 <div className="h-4 w-4 rounded-full border-2 border-[#1877F2] border-t-transparent animate-spin" />
@@ -148,8 +148,8 @@ export function SignupPage() {
 
           {/* Divider */}
           <div className="relative my-5 flex items-center justify-center">
-            <div className="w-full border-t border-[#DDD3C5]" />
-            <span className="absolute bg-white px-3 text-[11px] font-semibold uppercase tracking-wider text-[#6F6A63]">
+            <div className="w-full border-t border-[#E5E5E5]" />
+            <span className="absolute bg-white px-3 text-[11px] font-semibold uppercase tracking-wider text-[#737373]">
               or register
             </span>
           </div>
@@ -186,7 +186,7 @@ export function SignupPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-[#6F6A63] hover:text-[#0F3540] focus:outline-none p-1 transition-colors"
+                  className="text-[#737373] hover:text-[#111111] focus:outline-none p-1 transition-colors"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -199,25 +199,25 @@ export function SignupPage() {
 
             {/* Terms Checkbox */}
             <div className="pt-1">
-              <label className="flex items-start gap-2.5 cursor-pointer select-none text-xs text-[#171717] font-medium leading-relaxed">
+              <label className="flex items-start gap-2.5 cursor-pointer select-none text-xs text-[#111111] font-medium leading-relaxed">
                 <input
                   type="checkbox"
-                  className="mt-0.5 h-4 w-4 rounded border border-[#DDD3C5] text-[#0F3540] focus:ring-0 cursor-pointer accent-[#0F3540] shrink-0"
+                  className="mt-0.5 h-4 w-4 rounded border border-[#E5E5E5] text-[#111111] focus:ring-0 cursor-pointer accent-[#111111] shrink-0"
                   {...register('terms')}
                 />
                 <span>
                   I agree to Bingooo's{' '}
-                  <Link to="/terms" className="text-[#0F3540] underline font-semibold hover:text-[#E6321C]">
+                  <Link to="/terms" className="text-[#111111] underline font-semibold hover:text-[#111111]">
                     Terms &amp; Conditions
                   </Link>{' '}
                   and{' '}
-                  <Link to="/privacy-policy" className="text-[#0F3540] underline font-semibold hover:text-[#E6321C]">
+                  <Link to="/privacy-policy" className="text-[#111111] underline font-semibold hover:text-[#111111]">
                     Privacy Policy
                   </Link>
                 </span>
               </label>
               {errors.terms && (
-                <p className="mt-1 text-[11px] font-bold text-[#E6321C]" role="alert">
+                <p className="mt-1 text-[11px] font-bold text-[#111111]" role="alert">
                   {errors.terms.message}
                 </p>
               )}
@@ -235,16 +235,16 @@ export function SignupPage() {
           </form>
 
           {/* Footer */}
-          <p className="mt-6 text-center text-xs font-medium text-[#6F6A63]">
+          <p className="mt-6 text-center text-xs font-medium text-[#737373]">
             Already have an account?{' '}
-            <Link to="/login" className="text-[#0F3540] font-bold hover:text-[#E6321C] hover:underline">
+            <Link to="/login" className="text-[#111111] font-bold hover:text-[#111111] hover:underline">
               Sign In
             </Link>
           </p>
 
           {/* Trust / Guarantee note */}
-          <div className="mt-6 pt-5 border-t border-[#DDD3C5] flex items-center justify-center gap-2 text-[11px] font-medium text-[#6F6A63]">
-            <ShieldCheck size={14} className="text-[#0F3540] shrink-0" />
+          <div className="mt-6 pt-5 border-t border-[#E5E5E5] flex items-center justify-center gap-2 text-[11px] font-medium text-[#737373]">
+            <ShieldCheck size={14} className="text-[#111111] shrink-0" />
             <span>Encrypted data &amp; verified privacy protection</span>
           </div>
         </div>

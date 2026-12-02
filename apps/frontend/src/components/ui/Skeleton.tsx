@@ -10,7 +10,7 @@ export function Skeleton({ className, circle }: SkeletonProps) {
   return (
     <div
       className={cn(
-        'animate-shimmer bg-[#EDE0CC]/70',
+        'animate-shimmer bg-[#F5F5F5]/70',
         circle ? 'rounded-full' : 'rounded-xl',
         className,
       )}
@@ -22,7 +22,7 @@ export function Skeleton({ className, circle }: SkeletonProps) {
 /** Product card skeleton for loading states */
 export function ProductCardSkeleton() {
   return (
-    <div className="flex flex-col gap-2 rounded-2xl border border-[#DDD3C5] bg-white p-2.5 shadow-2xs">
+    <div className="flex flex-col gap-2 rounded-2xl border border-[#E5E5E5] bg-white p-2.5 shadow-2xs">
       <Skeleton className="aspect-[4/5] w-full rounded-xl" />
       <div className="space-y-2 p-1">
         <div className="flex justify-between items-center">
@@ -44,7 +44,7 @@ export function ProductCardSkeleton() {
 /** Cart item skeleton */
 export function CartItemSkeleton() {
   return (
-    <div className="flex gap-4 p-4 border border-[#DDD3C5] bg-white rounded-2xl">
+    <div className="flex gap-4 p-4 border border-[#E5E5E5] bg-white rounded-2xl">
       <Skeleton className="w-20 h-24 shrink-0 rounded-xl" />
       <div className="flex-1 space-y-2.5">
         <Skeleton className="h-4 w-3/4" />
@@ -61,7 +61,7 @@ export function CartItemSkeleton() {
 /** Order row skeleton for account history */
 export function OrderRowSkeleton() {
   return (
-    <div className="p-5 rounded-2xl border border-[#DDD3C5] bg-white space-y-3">
+    <div className="p-5 rounded-2xl border border-[#E5E5E5] bg-white space-y-3">
       <div className="flex justify-between items-center">
         <Skeleton className="h-4 w-32" />
         <Skeleton className="h-5 w-20 rounded-full" />
@@ -73,7 +73,7 @@ export function OrderRowSkeleton() {
           <Skeleton className="h-3 w-24" />
         </div>
       </div>
-      <div className="flex justify-between items-center pt-2 border-t border-[#DDD3C5]/60">
+      <div className="flex justify-between items-center pt-2 border-t border-[#E5E5E5]/60">
         <Skeleton className="h-3 w-28" />
         <Skeleton className="h-4 w-16" />
       </div>
@@ -84,7 +84,7 @@ export function OrderRowSkeleton() {
 /** Review card skeleton */
 export function ReviewCardSkeleton() {
   return (
-    <div className="rounded-2xl border border-[#DDD3C5] bg-white p-6 shadow-2xs space-y-4">
+    <div className="rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-2xs space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Skeleton circle className="h-10 w-10" />
@@ -128,7 +128,7 @@ export function ProductDetailSkeleton() {
           <Skeleton className="h-4 w-24" />
           <Skeleton className="h-10 w-4/5" />
           <Skeleton className="h-8 w-1/3" />
-          <div className="space-y-3 pt-4 border-t border-[#DDD3C5]">
+          <div className="space-y-3 pt-4 border-t border-[#E5E5E5]">
             <Skeleton className="h-4 w-20" />
             <div className="flex gap-2">
               <Skeleton className="h-10 w-12 rounded-xl" />

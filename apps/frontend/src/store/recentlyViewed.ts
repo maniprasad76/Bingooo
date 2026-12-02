@@ -53,8 +53,8 @@ export const useRecentlyViewedStore = create<RecentlyViewedStore>()(
 
         const category = product.category
           ? {
-              name: product.category.name || 'Menswear',
-              slug: product.category.slug || 'menswear',
+              name: product.category.name || 'Apparel',
+              slug: product.category.slug || 'apparel',
             }
           : null;
 

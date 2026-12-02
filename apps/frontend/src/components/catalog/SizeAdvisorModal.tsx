@@ -127,11 +127,11 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
         {/* Header */}
         <div className="flex items-start justify-between border-b border-[#E5E5E5] pb-4 mb-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E6321C] text-white text-[9px] font-mono font-bold uppercase tracking-widest mb-1.5">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#111111] text-white text-[9px] font-mono font-bold uppercase tracking-widest mb-1.5">
               <Sparkles size={11} /> ATELIER FIT ADVISOR
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#0A0A0A] font-sans">
-              FIND YOUR <span className="text-[#E6321C]">FIT.</span>
+              FIND YOUR <span className="text-[#111111]">FIT.</span>
             </h2>
             <p className="text-xs text-[#525252] font-mono mt-1">
               Engineered for Bingooo {garmentType === 'hoodie' ? '430 GSM Heavyweight Hoodie' : '240 GSM drop-shoulder streetwear'} silhouettes.
@@ -149,7 +149,7 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
               triggerHaptic('light');
               onClose();
             }}
-            className="w-9 h-9 rounded-lg border border-[#E5E5E5] bg-white text-[#0A0A0A] hover:bg-[#E6321C] hover:text-white hover:border-[#E6321C] transition-colors cursor-pointer flex items-center justify-center font-bold"
+            className="w-9 h-9 rounded-lg border border-[#E5E5E5] bg-white text-[#0A0A0A] hover:bg-[#111111] hover:text-white hover:border-[#111111] transition-colors cursor-pointer flex items-center justify-center font-bold"
             aria-label="Close fit advisor"
           >
             <X size={18} />
@@ -184,7 +184,7 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
           <div>
             <div className="flex justify-between items-center mb-1.5">
               <label className="text-[11px] font-mono font-bold uppercase text-[#0A0A0A] flex items-center gap-1.5">
-                <Ruler size={13} className="text-[#E6321C]" />
+                <Ruler size={13} className="text-[#111111]" />
                 Your Height
               </label>
               <span className="font-mono text-sm font-bold text-[#0A0A0A] bg-white px-2.5 py-0.5 rounded-md border border-[#E5E5E5]">
@@ -197,7 +197,7 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
               max={205}
               value={heightCm}
               onChange={(e) => setHeightCm(Number(e.target.value))}
-              className="w-full accent-[#E6321C] cursor-pointer h-2 bg-[#E5E5E5] rounded-full"
+              className="w-full accent-[#111111] cursor-pointer h-2 bg-[#E5E5E5] rounded-full"
             />
             <div className="flex justify-between text-[9px] font-mono text-[#737373] mt-1">
               <span>150 cm (4'11")</span>
@@ -210,7 +210,7 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
           <div>
             <div className="flex justify-between items-center mb-1.5">
               <label className="text-[11px] font-mono font-bold uppercase text-[#0A0A0A] flex items-center gap-1.5">
-                <Info size={13} className="text-[#E6321C]" />
+                <Info size={13} className="text-[#111111]" />
                 Your Weight
               </label>
               <span className="font-mono text-sm font-bold text-[#0A0A0A] bg-white px-2.5 py-0.5 rounded-md border border-[#E5E5E5]">
@@ -223,7 +223,7 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
               max={125}
               value={weightKg}
               onChange={(e) => setWeightKg(Number(e.target.value))}
-              className="w-full accent-[#E6321C] cursor-pointer h-2 bg-[#E5E5E5] rounded-full"
+              className="w-full accent-[#111111] cursor-pointer h-2 bg-[#E5E5E5] rounded-full"
             />
             <div className="flex justify-between text-[9px] font-mono text-[#737373] mt-1">
               <span>45 kg (100 lbs)</span>
@@ -251,7 +251,7 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
                     setFitPref(fit.id as FitPreference);
                   }}
                   className={`p-2.5 text-center rounded-lg border transition-all cursor-pointer ${fitPref === fit.id
-                    ? 'bg-[#0A0A0A] text-white border-[#0A0A0A] ring-2 ring-[#E6321C] ring-offset-1'
+                    ? 'bg-[#0A0A0A] text-white border-[#0A0A0A] ring-2 ring-[#111111] ring-offset-1'
                     : 'bg-white text-[#0A0A0A] border-[#E5E5E5] hover:border-[#0A0A0A]'
                     }`}
                 >
@@ -274,7 +274,7 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
         <div className="bg-[#0A0A0A] text-white rounded-xl p-5 mb-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/15 pb-4 mb-4">
             <div>
-              <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#E6321C] block">
+              <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-[#111111] block">
                 RECOMMENDED SILHOUETTE
               </span>
               <div className="flex items-baseline gap-2.5 mt-0.5">
@@ -320,7 +320,7 @@ export const SizeAdvisorModal: React.FC<SizeAdvisorModalProps> = ({
           <button
             type="button"
             onClick={handleApply}
-            className="flex-1 py-3 px-6 rounded-lg bg-[#E6321C] hover:bg-[#C8220E] text-white font-mono font-bold text-xs uppercase tracking-widest transition-all cursor-pointer flex items-center justify-center gap-2 shadow-xs"
+            className="flex-1 py-3 px-6 rounded-lg bg-[#111111] hover:bg-[#262626] text-white font-mono font-bold text-xs uppercase tracking-widest transition-all cursor-pointer flex items-center justify-center gap-2 shadow-xs"
           >
             <Check size={16} />
             <span>SELECT SIZE {recommendation.size}</span>

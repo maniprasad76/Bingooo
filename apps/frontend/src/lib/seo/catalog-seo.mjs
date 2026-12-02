@@ -249,7 +249,7 @@ export const GOOGLE_MAPS_DIRECTIONS_URL =
   'https://www.google.com/maps/dir/?api=1&destination=18.2961104,83.8690273';
 
 export const GOOGLE_MAPS_EMBED_URL =
-  'https://maps.google.com/maps?q=18.2961104,83.8690273+(Bingooo%20Menswear%20Flagship%20Atelier)&t=&z=16&ie=UTF8&iwloc=B&output=embed';
+  'https://maps.google.com/maps?q=18.2961104,83.8690273+(Bingooo%20Flagship%20Atelier)&t=&z=16&ie=UTF8&iwloc=B&output=embed';
 
 export const GOOGLE_REVIEW_URL =
   'https://maps.app.goo.gl/8YoG4Y6FKkXBRnsLA';
@@ -257,15 +257,15 @@ export const GOOGLE_REVIEW_URL =
 export function localBusinessSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': ['ClothingStore', 'MensClothingStore', 'LocalBusiness'],
+    '@type': ['ClothingStore', 'LocalBusiness'],
     '@id': `${SITE_URL}/#localbusiness`,
     name: BRAND_NAME,
-    alternateName: ['Bingooo Men\'s Wear', 'Bingooo Atelier Srikakulam', 'Bingooo Menswear Flagship Store'],
+    alternateName: ['Bingooo Atelier Srikakulam', 'Bingooo Flagship Store', 'Bingooo Streetwear'],
     url: SITE_URL,
     image: `${SITE_URL}/brand-logo.png`,
     logo: `${SITE_URL}/brand-logo.png`,
     description:
-      'Bingooo is India\'s premier heavyweight menswear brand offering 240–280 GSM oversized t-shirts, drop-shoulder hoodies, and bespoke custom-printed apparel made in our Srikakulam atelier. Located at Bypass Junction, near Jalsa Restaurant, Simhadwaram, Gujarathipeta, Srikakulam, Andhra Pradesh.',
+      'Bingooo is India\'s premier heavyweight streetwear brand offering 240–280 GSM oversized t-shirts, drop-shoulder hoodies, and bespoke custom-printed apparel made in our Srikakulam atelier. Located at Bypass Junction, near Jalsa Restaurant, Simhadwaram, Gujarathipeta, Srikakulam, Andhra Pradesh.',
     keywords:
       'oversized t-shirts for men, 240 gsm oversized t shirt, heavyweight streetwear, custom t-shirt printing, drop shoulder t-shirt, mens clothing store srikakulam, streetwear andhra pradesh',
     knowsAbout: [

@@ -95,88 +95,84 @@ export function AdminLayout() {
     return 'Management';
   };
 
-  const sidebarW = collapsed ? 'w-[76px]' : 'w-[270px]';
+  const sidebarW = collapsed ? 'w-[76px]' : 'w-[260px]';
 
   return (
-    <div className="flex min-h-screen bg-[#F7EEDB] text-[#171717] font-sans selection:bg-[#E6321C] selection:text-white">
+    <div className="flex min-h-screen bg-[#F3F3F3] text-[#111111] font-sans selection:bg-[#111111] selection:text-white">
       {/* Mobile Backdrop Overlay */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden transition-opacity duration-200"
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden transition-opacity duration-200"
           onClick={() => setMobileOpen(false)}
           aria-hidden="true"
         />
       )}
 
-      {/* Atelier Executive Sidebar */}
+      {/* Minimal Monochrome Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-[#F7EEDB] border-r-2 border-[#171717] transition-all duration-200 ease-out shadow-[3px_0px_0px_#171717]
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-white border-r border-[#E5E5E5] transition-all duration-200 ease-out
           ${sidebarW}
           ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}
           lg:translate-x-0 lg:static lg:z-auto shrink-0
         `}
       >
-        {/* Brand Crest Header */}
+        {/* Brand Header */}
         <div
-          className={`flex items-center h-[68px] border-b-2 border-[#171717] bg-[#EDE0CC] px-4 shrink-0 ${
+          className={`flex items-center h-[64px] border-b border-[#E5E5E5] px-4 shrink-0 ${
             collapsed ? 'justify-center' : 'justify-between'
           }`}
         >
           {!collapsed ? (
-            <div className="flex items-center gap-3">
-              <div className="relative flex items-center justify-center w-9 h-9 rounded-md overflow-hidden border-2 border-[#171717] shadow-[2px_2px_0px_#171717] shrink-0 bg-white">
-                <img src="/submark.png" alt="Bingooo" className="w-full h-full object-cover select-none" />
-              </div>
-              <div className="flex flex-col">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-base font-black uppercase tracking-wider text-[#171717] font-sans">
-                    BINGOOO<span className="text-[#E6321C]">.</span>
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded text-[8px] font-mono font-black uppercase tracking-wider bg-[#171717] text-white">
-                    ATELIER
-                  </span>
-                </div>
-                <span className="text-[9px] font-mono font-bold text-[#6F6A63] tracking-widest uppercase">
-                  OS v2.4 • CONTROL
-                </span>
-              </div>
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/bingooo-logo.png?v=3"
+                alt="Bingooo"
+                className="h-6 w-auto object-contain select-none"
+              />
+              <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold uppercase tracking-wider bg-[#F3F3F3] text-[#737373] border border-[#E5E5E5]">
+                Admin
+              </span>
             </div>
           ) : (
-            <div className="flex items-center justify-center w-9 h-9 rounded-md overflow-hidden border-2 border-[#171717] shadow-[2px_2px_0px_#171717] shrink-0 bg-white">
-              <img src="/submark.png" alt="Bingooo" className="w-full h-full object-cover select-none" />
+            <div className="flex items-center justify-center w-8 h-8 rounded-full border border-[#E5E5E5] bg-white p-1 shrink-0">
+              <img
+                src="/bingooo-submark.png?v=3"
+                alt="Bingooo"
+                className="w-full h-full object-contain select-none"
+              />
             </div>
           )}
 
           <button
             onClick={() => setCollapsed(!collapsed)}
-            className="hidden lg:flex items-center justify-center w-7 h-7 border-1.5 border-[#171717] rounded-md bg-white text-[#171717] hover:bg-[#171717] hover:text-white transition-colors shadow-[1.5px_1.5px_0px_#171717] cursor-pointer"
+            className="hidden lg:flex items-center justify-center w-7 h-7 border border-[#E5E5E5] rounded-full bg-white text-[#737373] hover:text-[#111111] hover:border-[#111111] transition-colors cursor-pointer"
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             <ChevronLeft
-              size={15}
+              size={14}
               className={`transition-transform duration-200 ${collapsed ? 'rotate-180' : ''}`}
             />
           </button>
           <button
             onClick={() => setMobileOpen(false)}
-            className="flex lg:hidden items-center justify-center w-8 h-8 border-1.5 border-[#171717] rounded-md bg-white text-[#171717] hover:bg-[#E6321C] hover:text-white cursor-pointer"
+            className="flex lg:hidden items-center justify-center w-8 h-8 border border-[#E5E5E5] rounded-full bg-white text-[#111111] hover:bg-[#111111] hover:text-white cursor-pointer"
             aria-label="Close menu"
           >
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
 
         {/* Grouped Navigation */}
-        <nav className="flex-1 py-4 px-3 space-y-4 overflow-y-auto overflow-x-hidden">
+        <nav className="flex-1 py-4 px-3 space-y-5 overflow-y-auto overflow-x-hidden">
           {NAV_GROUPS.map((group) => (
             <div key={group.label} className="space-y-1">
               {!collapsed && (
-                <div className="px-3 pb-1 text-[9px] font-mono font-black tracking-[0.2em] text-[#6F6A63] uppercase border-b border-[#171717]/15">
+                <div className="px-3 pb-1 text-[10px] font-mono font-semibold tracking-[0.16em] text-[#737373] uppercase">
                   {group.label}
                 </div>
               )}
-              <div className="space-y-1 pt-0.5">
+              <div className="space-y-0.5">
                 {group.items.map((item) => (
                   <NavLink
                     key={item.to}
@@ -184,25 +180,20 @@ export function AdminLayout() {
                     end={item.end}
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
-                      `group relative flex items-center gap-3 rounded-md px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider transition-all duration-150 no-underline
+                      `group relative flex items-center gap-3 rounded-lg px-3 py-2 text-xs font-medium transition-colors duration-150 no-underline
                       ${collapsed ? 'justify-center px-2' : ''}
                       ${
                         isActive
-                          ? 'bg-[#E6321C] text-white border-1.5 border-[#171717] shadow-[2px_2px_0px_#171717] font-black'
-                          : 'text-[#171717] hover:bg-[#EDE0CC] hover:border-1.5 hover:border-[#171717] border-1.5 border-transparent'
+                          ? 'bg-[#111111] text-white font-semibold'
+                          : 'text-[#525252] hover:bg-[#F3F3F3] hover:text-[#111111]'
                       }`
                     }
                     title={collapsed ? item.label : undefined}
                   >
-                    <item.icon
-                      size={16}
-                      className="shrink-0 transition-transform duration-150 group-hover:scale-110"
-                    />
-                    {!collapsed && (
-                      <span className="truncate">{item.label}</span>
-                    )}
+                    <item.icon size={15} className="shrink-0" />
+                    {!collapsed && <span className="truncate">{item.label}</span>}
                     {!collapsed && item.badge && (
-                      <span className="ml-auto px-1.5 py-0.5 rounded text-[8px] font-mono font-black bg-[#171717] text-white border border-[#171717]">
+                      <span className="ml-auto px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold bg-[#F3F3F3] text-[#111111] border border-[#E5E5E5]">
                         {item.badge}
                       </span>
                     )}
@@ -213,20 +204,20 @@ export function AdminLayout() {
           ))}
         </nav>
 
-        {/* User Card & Sign Out Footer */}
-        <div className={`border-t-2 border-[#171717] p-3 shrink-0 bg-[#EDE0CC] ${collapsed ? 'px-2' : ''}`}>
+        {/* User Footer */}
+        <div className={`border-t border-[#E5E5E5] p-3 shrink-0 bg-[#FAFAFA] ${collapsed ? 'px-2' : ''}`}>
           {!collapsed && user && (
-            <div className="flex items-center gap-2.5 p-2 rounded-md bg-white border-1.5 border-[#171717] shadow-[2px_2px_0px_#171717] mb-2.5">
-              <div className="flex items-center justify-center w-7 h-7 rounded bg-[#E6321C] border border-[#171717] text-white font-mono font-black text-xs shrink-0">
+            <div className="flex items-center gap-2.5 p-2 rounded-lg bg-white border border-[#E5E5E5] mb-2.5">
+              <div className="flex items-center justify-center w-7 h-7 rounded-md bg-[#111111] text-white font-mono font-bold text-xs shrink-0">
                 {user.fullName ? user.fullName.charAt(0).toUpperCase() : 'A'}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-black text-[#171717] truncate leading-tight uppercase font-mono">
+                <p className="text-xs font-semibold text-[#111111] truncate leading-tight">
                   {user.fullName || user.email}
                 </p>
                 <div className="flex items-center gap-1.5 mt-0.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-600 border border-[#171717]"></span>
-                  <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#6F6A63] truncate">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#111111]" />
+                  <span className="text-[9px] font-mono uppercase tracking-wider text-[#737373] truncate">
                     {user.role?.replace('_', ' ') || 'ADMIN'}
                   </span>
                 </div>
@@ -236,10 +227,10 @@ export function AdminLayout() {
 
           <button
             onClick={handleLogout}
-            className={`flex items-center gap-2 w-full rounded-md px-3 py-2 font-mono text-xs font-black uppercase tracking-wider text-[#171717] bg-white border-1.5 border-[#171717] shadow-[2px_2px_0px_#171717] hover:bg-[#E6321C] hover:text-white active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer ${
-              collapsed ? 'justify-center px-1' : ''
+            className={`flex items-center gap-2 w-full rounded-full px-3 py-2 text-xs font-medium text-[#111111] bg-white border border-[#E5E5E5] hover:bg-[#111111] hover:text-white hover:border-[#111111] transition-colors cursor-pointer ${
+              collapsed ? 'justify-center px-1' : 'justify-center'
             }`}
-            title="Sign out of Admin OS"
+            title="Sign out of Admin"
           >
             <LogOut size={14} className="shrink-0" />
             {!collapsed && <span>Sign Out</span>}
@@ -249,52 +240,48 @@ export function AdminLayout() {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Modern Atelier Header */}
-        <header className="sticky top-0 z-30 flex items-center justify-between h-[68px] bg-[#F7EEDB] border-b-2 border-[#171717] px-4 lg:px-8 gap-4 shrink-0 transition-all">
+        <header className="sticky top-0 z-30 flex items-center justify-between h-[64px] bg-white/95 backdrop-blur-md border-b border-[#E5E5E5] px-4 lg:px-8 gap-4 shrink-0">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileOpen(true)}
-              className="flex lg:hidden items-center justify-center w-9 h-9 rounded-md bg-white border-1.5 border-[#171717] text-[#171717] hover:bg-[#EDE0CC] shadow-[2px_2px_0px_#171717] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none cursor-pointer"
+              className="flex lg:hidden items-center justify-center w-9 h-9 rounded-full bg-white border border-[#E5E5E5] text-[#111111] hover:border-[#111111] cursor-pointer"
               aria-label="Open navigation menu"
             >
               <Menu size={18} />
             </button>
 
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono font-extrabold uppercase tracking-[0.2em] text-[#6F6A63]">
-                ATELIER OS
+              <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#737373]">
+                Admin
               </span>
-              <span className="text-[#171717]/40 font-mono font-bold">/</span>
-              <span className="text-xs font-black uppercase tracking-wider text-[#171717] font-mono bg-white px-2.5 py-1 border-1.5 border-[#171717] rounded-md shadow-[1.5px_1.5px_0px_#171717]">
+              <span className="text-[#D4D4D4]">/</span>
+              <span className="text-xs font-semibold text-[#111111] bg-[#F3F3F3] px-3 py-1 rounded-full border border-[#E5E5E5]">
                 {currentRouteName()}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            {/* Live System Indicator */}
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-md bg-white border-1.5 border-[#171717] shadow-[1.5px_1.5px_0px_#171717]">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-[#171717] animate-pulse"></span>
-              <span className="text-[10px] font-mono font-black tracking-wider text-[#171717] uppercase">
-                API ONLINE
+          <div className="flex items-center gap-2.5">
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAFAFA] border border-[#E5E5E5]">
+              <span className="w-2 h-2 rounded-full bg-[#111111]" />
+              <span className="text-[10px] font-mono font-semibold tracking-wider text-[#525252] uppercase">
+                API Online
               </span>
             </div>
 
-            {/* Visit Storefront CTA */}
             <a
               href={STOREFRONT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#EDE0CC] border-1.5 border-[#171717] text-xs font-mono font-black uppercase tracking-wider text-[#171717] shadow-[2px_2px_0px_#171717] hover:bg-[#E6321C] hover:text-white hover:border-[#171717] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all no-underline"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#111111] text-white text-xs font-medium hover:bg-[#262626] transition-colors no-underline"
             >
-              <Store size={14} />
+              <Store size={13} />
               <span className="hidden xs:inline">Storefront</span>
               <ExternalLink size={12} />
             </a>
           </div>
         </header>
 
-        {/* Page Canvas */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full mx-auto overflow-x-hidden">
           <Outlet />
         </main>

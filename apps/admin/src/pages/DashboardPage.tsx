@@ -143,16 +143,16 @@ export function DashboardPage() {
     <div className="space-y-6">
       {/* Offline API Sync Notice */}
       {isOfflineMode && (
-        <div className="bg-[#FEF08A] border-1.5 border-[#171717] p-3.5 rounded-lg shadow-[2px_2px_0px_#171717] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-[#F5F5F5] border-1.5 border-[#111111] p-3.5 rounded-lg shadow-[2px_2px_0px_#111111] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 bg-[#171717] text-[#FEF08A] rounded flex items-center justify-center font-mono font-black text-xs shrink-0">
+            <div className="w-7 h-7 bg-[#111111] text-[#F5F5F5] rounded flex items-center justify-center font-mono font-black text-xs shrink-0">
               !
             </div>
             <div>
-              <p className="font-mono text-xs font-black uppercase tracking-wider text-[#171717]">
+              <p className="font-mono text-xs font-black uppercase tracking-wider text-[#111111]">
                 Live Store Telemetry Syncing
               </p>
-              <p className="font-sans text-xs text-[#171717]/80">
+              <p className="font-sans text-xs text-[#111111]/80">
                 Connecting to backend API at port 3000 to stream live purchases from bingooo.co.in.
               </p>
             </div>
@@ -167,14 +167,14 @@ export function DashboardPage() {
       )}
 
       {/* Executive Header Banner */}
-      <div className="border-1.5 border-[#171717] bg-[#171717] text-white p-6 sm:p-7 rounded-xl shadow-[3px_3px_0px_#171717]">
+      <div className="border-1.5 border-[#111111] bg-[#111111] text-white p-6 sm:p-7 rounded-xl shadow-[3px_3px_0px_#111111]">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="bg-[#E6321C] text-white px-2.5 py-0.5 rounded font-mono text-[9px] font-black uppercase tracking-widest">
+              <span className="bg-[#111111] text-white px-2.5 py-0.5 rounded font-mono text-[9px] font-black uppercase tracking-widest">
                 CENTRAL CONTROL
               </span>
-              <span className="text-[10px] font-mono text-[#EDE0CC]/70 tracking-widest uppercase">
+              <span className="text-[10px] font-mono text-[#F5F5F5]/70 tracking-widest uppercase">
                 BINGOOO ATELIER &bull; LIVE DISPATCH
               </span>
             </div>
@@ -183,7 +183,7 @@ export function DashboardPage() {
               <h1 className="text-xl sm:text-2xl lg:text-3xl font-black uppercase tracking-tight font-sans text-white">
                 Operations &amp; Sales Dispatch
               </h1>
-              <p className="text-xs sm:text-sm text-[#EDE0CC]/80 font-medium max-w-2xl">
+              <p className="text-xs sm:text-sm text-[#F5F5F5]/80 font-medium max-w-2xl">
                 Real-time monitor for customizer orders, standard catalogue apparel, inventory reserves, and storefront promotions.
               </p>
             </div>
@@ -193,7 +193,7 @@ export function DashboardPage() {
             <button
               onClick={fetchTelemetry}
               disabled={loading}
-              className="btn-outline bg-white/10 text-white border-white/20 hover:bg-white hover:text-[#171717] text-xs py-2 px-3"
+              className="btn-outline bg-white/10 text-white border-white/20 hover:bg-white hover:text-[#111111] text-xs py-2 px-3"
             >
               <RefreshCw size={13} className={loading ? 'animate-spin' : ''} /> Sync
             </button>
@@ -209,7 +209,7 @@ export function DashboardPage() {
               rel="noopener noreferrer"
               className="btn-secondary text-xs py-2 px-4"
             >
-              <Radio size={14} className="text-[#E6321C]" /> Live Store <ExternalLink size={12} />
+              <Radio size={14} className="text-[#111111]" /> Live Store <ExternalLink size={12} />
             </a>
           </div>
         </div>
@@ -220,26 +220,26 @@ export function DashboardPage() {
         {statCards.map((s) => (
           <div
             key={s.label}
-            className="border-1.5 border-[#171717] p-5 rounded-xl bg-white shadow-[2.5px_2.5px_0px_#171717] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#171717]"
+            className="border-1.5 border-[#111111] p-5 rounded-xl bg-white shadow-[2.5px_2.5px_0px_#111111] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#111111]"
           >
             <div className="flex flex-col justify-between h-full space-y-4">
               <div className="flex items-start justify-between">
                 <div className="space-y-1">
-                  <span className="font-mono text-[10px] font-black uppercase tracking-widest text-[#6F6A63]">
+                  <span className="font-mono text-[10px] font-black uppercase tracking-widest text-[#737373]">
                     {s.label}
                   </span>
-                  <p className="text-2xl sm:text-3xl font-black text-[#171717] tracking-tight font-sans">
+                  <p className="text-2xl sm:text-3xl font-black text-[#111111] tracking-tight font-sans">
                     {s.value}
                   </p>
                 </div>
-                <div className="w-10 h-10 border-1.5 border-[#171717] bg-[#F7EEDB] rounded-lg flex items-center justify-center text-[#171717] shadow-[1.5px_1.5px_0px_#171717] shrink-0">
+                <div className="w-10 h-10 border-1.5 border-[#111111] bg-[#FFFFFF] rounded-lg flex items-center justify-center text-[#111111] shadow-[1.5px_1.5px_0px_#111111] shrink-0">
                   <s.icon size={18} />
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-[#171717]/10 text-[11px]">
-                <span className="text-[#6F6A63] font-medium truncate font-sans">{s.subtext}</span>
-                <span className="font-mono text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded border border-[#171717] bg-[#EDE0CC] text-[#171717]">
+              <div className="flex items-center justify-between pt-3 border-t border-[#111111]/10 text-[11px]">
+                <span className="text-[#737373] font-medium truncate font-sans">{s.subtext}</span>
+                <span className="font-mono text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded border border-[#111111] bg-[#F5F5F5] text-[#111111]">
                   {s.badge}
                 </span>
               </div>
@@ -251,23 +251,23 @@ export function DashboardPage() {
       {/* Main Grid: Recent Orders & Stock Alerts */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         {/* Recent Orders Stream */}
-        <div className="xl:col-span-2 border-1.5 border-[#171717] bg-white rounded-xl shadow-[3px_3px_0px_#171717] overflow-hidden flex flex-col">
-          <div className="flex items-center justify-between px-5 py-4 border-b border-[#171717]/15 bg-[#EDE0CC]">
+        <div className="xl:col-span-2 border-1.5 border-[#111111] bg-white rounded-xl shadow-[3px_3px_0px_#111111] overflow-hidden flex flex-col">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-[#111111]/15 bg-[#F5F5F5]">
             <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 border border-[#171717] bg-[#171717] text-white rounded flex items-center justify-center shadow-[1px_1px_0px_#171717]">
+              <div className="w-7 h-7 border border-[#111111] bg-[#111111] text-white rounded flex items-center justify-center shadow-[1px_1px_0px_#111111]">
                 <ShoppingBag size={14} />
               </div>
               <div>
-                <h2 className="text-xs font-black uppercase tracking-wider text-[#171717] font-mono">
+                <h2 className="text-xs font-black uppercase tracking-wider text-[#111111] font-mono">
                   Live Orders Stream
                 </h2>
-                <p className="text-[10px] text-[#6F6A63]">Customer purchases across web and mobile storefront</p>
+                <p className="text-[10px] text-[#737373]">Customer purchases across web and mobile storefront</p>
               </div>
             </div>
 
             <Link
               to="/orders"
-              className="font-mono text-[11px] font-black text-[#E6321C] hover:underline flex items-center gap-1 uppercase tracking-wider whitespace-nowrap shrink-0"
+              className="font-mono text-[11px] font-black text-[#111111] hover:underline flex items-center gap-1 uppercase tracking-wider whitespace-nowrap shrink-0"
             >
               All Orders <ChevronRight size={13} />
             </Link>
@@ -276,15 +276,15 @@ export function DashboardPage() {
           <div className="flex-1">
             {data.recentOrders.length === 0 ? (
               <div className="p-8 sm:p-12 text-center flex flex-col items-center justify-center space-y-4">
-                <div className="w-14 h-14 rounded-full bg-[#F7EEDB] border-1.5 border-[#171717] flex items-center justify-center text-[#E6321C] shadow-[2px_2px_0px_#171717]">
+                <div className="w-14 h-14 rounded-full bg-[#FFFFFF] border-1.5 border-[#111111] flex items-center justify-center text-[#111111] shadow-[2px_2px_0px_#111111]">
                   <ShoppingBag size={24} />
                 </div>
                 <div className="max-w-md space-y-1.5">
-                  <h3 className="text-base font-black uppercase tracking-wider text-[#171717] font-sans">
+                  <h3 className="text-base font-black uppercase tracking-wider text-[#111111] font-sans">
                     Awaiting Customer Orders
                   </h3>
-                  <p className="text-xs text-[#6F6A63] leading-relaxed">
-                    Test and dummy data have been completely purged. When customers purchase products or submit custom designs on <span className="font-bold text-[#171717]">bingooo.co.in</span>, their genuine orders will stream directly into this table.
+                  <p className="text-xs text-[#737373] leading-relaxed">
+                    Test and dummy data have been completely purged. When customers purchase products or submit custom designs on <span className="font-bold text-[#111111]">bingooo.co.in</span>, their genuine orders will stream directly into this table.
                   </p>
                 </div>
                 <div className="flex items-center gap-3 pt-2 flex-wrap justify-center">
@@ -292,7 +292,7 @@ export function DashboardPage() {
                     href={STOREFRONT_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary text-xs py-2 px-4 shadow-[2px_2px_0px_#171717]"
+                    className="btn-primary text-xs py-2 px-4 shadow-[2px_2px_0px_#111111]"
                   >
                     Open Live Storefront <ExternalLink size={12} />
                   </a>
@@ -324,17 +324,17 @@ export function DashboardPage() {
                   </thead>
                   <tbody>
                     {data.recentOrders.map((o) => (
-                      <tr key={o.id} className="hover:bg-[#FDFBF7]">
+                      <tr key={o.id} className="hover:bg-[#FAFAFA]">
                         <td>
                           <div className="flex items-center gap-2 whitespace-nowrap">
-                            <span className="w-2 h-2 rounded-full shrink-0 bg-[#E6321C] border border-[#171717]" />
-                            <span className="font-mono text-xs font-black text-[#171717]">
+                            <span className="w-2 h-2 rounded-full shrink-0 bg-[#111111] border border-[#111111]" />
+                            <span className="font-mono text-xs font-black text-[#111111]">
                               {o.orderNumber}
                             </span>
                           </div>
                         </td>
                         <td>
-                          <span className="font-black text-[#171717] font-mono text-xs">
+                          <span className="font-black text-[#111111] font-mono text-xs">
                             {formatCurrency(o.total)}
                           </span>
                         </td>
@@ -344,7 +344,7 @@ export function DashboardPage() {
                           </span>
                         </td>
                         <td>
-                          <span className="text-[#6F6A63] text-[11px] font-mono">
+                          <span className="text-[#737373] text-[11px] font-mono">
                             {formatDate(o.createdAt)}
                           </span>
                         </td>
@@ -368,81 +368,81 @@ export function DashboardPage() {
         {/* Quick Operations & Inventory Alerts */}
         <div className="space-y-6">
           {/* Quick Management Shortcuts */}
-          <div className="border-1.5 border-[#171717] bg-white rounded-xl shadow-[3px_3px_0px_#171717] overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-[#171717]/15 bg-[#EDE0CC]">
-              <h2 className="text-xs font-black uppercase tracking-wider text-[#171717] font-mono">
+          <div className="border-1.5 border-[#111111] bg-white rounded-xl shadow-[3px_3px_0px_#111111] overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-[#111111]/15 bg-[#F5F5F5]">
+              <h2 className="text-xs font-black uppercase tracking-wider text-[#111111] font-mono">
                 Storefront Core Control
               </h2>
             </div>
-            <div className="p-3 divide-y divide-[#171717]/10">
+            <div className="p-3 divide-y divide-[#111111]/10">
               <Link
                 to="/customizer"
-                className="flex items-center justify-between p-3 rounded-lg hover:bg-[#F7EEDB] transition-colors group no-underline"
+                className="flex items-center justify-between p-3 rounded-lg hover:bg-[#FFFFFF] transition-colors group no-underline"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded bg-[#171717] text-white flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded bg-[#111111] text-white flex items-center justify-center shrink-0">
                     <Palette size={16} />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-[#171717] group-hover:text-[#E6321C] transition-colors">
+                    <p className="text-xs font-bold text-[#111111] group-hover:text-[#111111] transition-colors">
                       Custom Studio Matrix
                     </p>
-                    <p className="text-[11px] text-[#6F6A63]">Garments, colours, sizes, prices &amp; mockups</p>
+                    <p className="text-[11px] text-[#737373]">Garments, colours, sizes, prices &amp; mockups</p>
                   </div>
                 </div>
-                <ChevronRight size={15} className="text-[#6F6A63] group-hover:translate-x-0.5 transition-transform" />
+                <ChevronRight size={15} className="text-[#737373] group-hover:translate-x-0.5 transition-transform" />
               </Link>
 
               <Link
                 to="/coupons"
-                className="flex items-center justify-between p-3 rounded-lg hover:bg-[#F7EEDB] transition-colors group no-underline"
+                className="flex items-center justify-between p-3 rounded-lg hover:bg-[#FFFFFF] transition-colors group no-underline"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded bg-[#E6321C] text-white flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded bg-[#111111] text-white flex items-center justify-center shrink-0">
                     <Tag size={16} />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-[#171717] group-hover:text-[#E6321C] transition-colors">
+                    <p className="text-xs font-bold text-[#111111] group-hover:text-[#111111] transition-colors">
                       Coupons &amp; Discounts
                     </p>
-                    <p className="text-[11px] text-[#6F6A63]">Promo codes (BINGOOO10, WELCOME20)</p>
+                    <p className="text-[11px] text-[#737373]">Promo codes (BINGOOO10, WELCOME20)</p>
                   </div>
                 </div>
-                <ChevronRight size={15} className="text-[#6F6A63] group-hover:translate-x-0.5 transition-transform" />
+                <ChevronRight size={15} className="text-[#737373] group-hover:translate-x-0.5 transition-transform" />
               </Link>
 
               <Link
                 to="/products"
-                className="flex items-center justify-between p-3 rounded-lg hover:bg-[#F7EEDB] transition-colors group no-underline"
+                className="flex items-center justify-between p-3 rounded-lg hover:bg-[#FFFFFF] transition-colors group no-underline"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded bg-[#171717] text-white flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded bg-[#111111] text-white flex items-center justify-center shrink-0">
                     <Package size={16} />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-[#171717] group-hover:text-[#E6321C] transition-colors">
+                    <p className="text-xs font-bold text-[#111111] group-hover:text-[#111111] transition-colors">
                       Product Catalogue
                     </p>
-                    <p className="text-[11px] text-[#6F6A63]">Manage apparel drops, pricing &amp; variants</p>
+                    <p className="text-[11px] text-[#737373]">Manage apparel drops, pricing &amp; variants</p>
                   </div>
                 </div>
-                <ChevronRight size={15} className="text-[#6F6A63] group-hover:translate-x-0.5 transition-transform" />
+                <ChevronRight size={15} className="text-[#737373] group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>
           </div>
 
           {/* Warehouse Low Stock Alerts */}
-          <div className="border-1.5 border-[#171717] bg-white rounded-xl shadow-[3px_3px_0px_#171717] overflow-hidden flex flex-col">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#171717]/15 bg-[#EDE0CC]">
+          <div className="border-1.5 border-[#111111] bg-white rounded-xl shadow-[3px_3px_0px_#111111] overflow-hidden flex flex-col">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#111111]/15 bg-[#F5F5F5]">
               <div className="flex items-center gap-2">
-                <Boxes size={14} className="text-[#171717]" />
-                <h2 className="text-xs font-black uppercase tracking-wider text-[#171717] font-mono">
+                <Boxes size={14} className="text-[#111111]" />
+                <h2 className="text-xs font-black uppercase tracking-wider text-[#111111] font-mono">
                   Inventory Health
                 </h2>
               </div>
               <Link
                 to="/inventory"
-                className="font-mono text-[10px] font-black text-[#E6321C] hover:underline uppercase"
+                className="font-mono text-[10px] font-black text-[#111111] hover:underline uppercase"
               >
                 Adjust &rarr;
               </Link>
@@ -466,13 +466,13 @@ export function DashboardPage() {
                   {data.lowStockVariants.map((v) => (
                     <div
                       key={v.id}
-                      className="p-2.5 rounded-lg border border-[#171717]/20 bg-[#F7EEDB] flex items-center justify-between"
+                      className="p-2.5 rounded-lg border border-[#111111]/20 bg-[#FFFFFF] flex items-center justify-between"
                     >
                       <div className="min-w-0 pr-2">
-                        <p className="text-xs font-bold text-[#171717] truncate">
+                        <p className="text-xs font-bold text-[#111111] truncate">
                           {v.productTitle}
                         </p>
-                        <p className="text-[10px] text-[#6F6A63] font-mono">
+                        <p className="text-[10px] text-[#737373] font-mono">
                           {v.size} &bull; {v.color}
                         </p>
                       </div>

@@ -101,18 +101,18 @@ export function ProductsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-            <span className="text-[10px] font-mono font-black uppercase tracking-[0.2em] text-[#E6321C] whitespace-nowrap">
+            <span className="text-[10px] font-mono font-black uppercase tracking-[0.2em] text-[#111111] whitespace-nowrap">
               CATALOG ATELIER
             </span>
-            <span className="text-[#171717]/40 font-mono">•</span>
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#6F6A63] whitespace-nowrap">
+            <span className="text-[#111111]/40 font-mono">•</span>
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#737373] whitespace-nowrap">
               {stats.total} TOTAL • {stats.active} LIVE • {stats.customizable} CUSTOMIZABLE
             </span>
           </div>
-          <h1 className="text-2xl font-black uppercase tracking-tight text-[#171717] font-sans mt-0.5">
-            Products Workshop<span className="text-[#E6321C]">.</span>
+          <h1 className="text-2xl font-black uppercase tracking-tight text-[#111111] font-sans mt-0.5">
+            Products Workshop<span className="text-[#111111]">.</span>
           </h1>
-          <p className="text-xs text-[#6F6A63] mt-0.5">
+          <p className="text-xs text-[#737373] mt-0.5">
             Manage heavy-duty tees, hoodies, oversize drops and customizable garments.
           </p>
         </div>
@@ -134,9 +134,9 @@ export function ProductsPage() {
       </div>
 
       {/* Bauhaus Filter & Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-3.5 border-2 border-[#171717] shadow-[4px_4px_0px_#171717]">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white p-3.5 border-2 border-[#111111] shadow-[4px_4px_0px_#111111]">
         <div className="relative w-full sm:w-96">
-          <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#171717]" />
+          <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#111111]" />
           <input
             type="text"
             placeholder="Search by title, slug, fabric, category…"
@@ -147,19 +147,19 @@ export function ProductsPage() {
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
-          <span className="text-[10px] font-mono font-bold text-[#6F6A63] uppercase tracking-wider flex items-center gap-1">
+          <span className="text-[10px] font-mono font-bold text-[#737373] uppercase tracking-wider flex items-center gap-1">
             <Filter size={12} /> Status:
           </span>
-          <div className="flex gap-1.5 p-1 border-2 border-[#171717] bg-[#EDE0CC]">
+          <div className="flex gap-1.5 p-1 border-2 border-[#111111] bg-[#F5F5F5]">
             {(['all', 'active', 'draft', 'archived'] as const).map((st) => (
               <button
                 key={st}
                 type="button"
                 onClick={() => setStatusFilter(st)}
-                className={`px-3 py-1 border-2 border-[#171717] rounded-[2px] text-[10px] font-mono font-black uppercase tracking-wider transition-all cursor-pointer ${
+                className={`px-3 py-1 border-2 border-[#111111] rounded-[2px] text-[10px] font-mono font-black uppercase tracking-wider transition-all cursor-pointer ${
                   statusFilter === st
-                    ? 'bg-[#E6321C] text-white shadow-[2px_2px_0px_#171717]'
-                    : 'bg-white text-[#171717] hover:bg-[#F7EEDB]'
+                    ? 'bg-[#111111] text-white shadow-[2px_2px_0px_#111111]'
+                    : 'bg-white text-[#111111] hover:bg-[#FFFFFF]'
                 }`}
               >
                 {st}
@@ -170,7 +170,7 @@ export function ProductsPage() {
       </div>
 
       {/* Products Table */}
-      <div className="border-2 border-[#171717] bg-white shadow-[4px_4px_0px_#171717] overflow-hidden">
+      <div className="border-2 border-[#111111] bg-white shadow-[4px_4px_0px_#111111] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="admin-table [&_th]:px-3 [&_td]:px-3">
             <thead>
@@ -218,11 +218,11 @@ export function ProductsPage() {
                   const primaryImg = resolveImageUrl(p.images?.[0]?.url || '');
 
                   return (
-                    <tr key={p.id} className="hover:bg-[#F7EEDB]/60">
+                    <tr key={p.id} className="hover:bg-[#FFFFFF]/60">
                       {/* Product details */}
                       <td>
                         <div className="flex items-center gap-3.5">
-                          <div className="w-14 h-14 border-2 border-[#171717] bg-[#F7EEDB] overflow-hidden shrink-0 relative shadow-[2px_2px_0px_#171717] flex items-center justify-center">
+                          <div className="w-14 h-14 border-2 border-[#111111] bg-[#FFFFFF] overflow-hidden shrink-0 relative shadow-[2px_2px_0px_#111111] flex items-center justify-center">
                             {primaryImg ? (
                               <img
                                 src={primaryImg}
@@ -233,12 +233,12 @@ export function ProductsPage() {
                                 }}
                               />
                             ) : (
-                              <span className="text-[9px] font-mono font-black text-[#171717]/40 tracking-wider">
+                              <span className="text-[9px] font-mono font-black text-[#111111]/40 tracking-wider">
                                 NO IMG
                               </span>
                             )}
                             {p.customization_enabled && (
-                              <span className="absolute top-0 right-0 px-1 py-0.5 text-[8px] font-mono font-black uppercase bg-[#E6321C] text-white border-b border-l border-[#171717]">
+                              <span className="absolute top-0 right-0 px-1 py-0.5 text-[8px] font-mono font-black uppercase bg-[#111111] text-white border-b border-l border-[#111111]">
                                 STUDIO
                               </span>
                             )}
@@ -247,17 +247,17 @@ export function ProductsPage() {
                             <div className="flex items-center gap-1.5">
                               <Link
                                 to={`/products/${p.id}/edit`}
-                                className="text-xs font-black text-[#171717] hover:text-[#E6321C] transition-colors no-underline line-clamp-1 font-sans"
+                                className="text-xs font-black text-[#111111] hover:text-[#111111] transition-colors no-underline line-clamp-1 font-sans"
                               >
                                 {p.title}
                               </Link>
                             </div>
                             <div className="flex items-center gap-2 mt-0.5 whitespace-nowrap">
-                              <span className="text-[10px] text-[#6F6A63] font-mono font-semibold tracking-tight">
+                              <span className="text-[10px] text-[#737373] font-mono font-semibold tracking-tight">
                                 /{p.slug}
                               </span>
-                              <span className="text-[#171717]/30 text-[10px]">&bull;</span>
-                              <span className="text-[10px] text-[#6F6A63] font-mono">
+                              <span className="text-[#111111]/30 text-[10px]">&bull;</span>
+                              <span className="text-[10px] text-[#737373] font-mono">
                                 {p.variants?.length || 0} variants
                               </span>
                             </div>
@@ -267,7 +267,7 @@ export function ProductsPage() {
 
                       {/* Category */}
                       <td>
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-[2px] text-[10px] font-mono font-black uppercase tracking-wider bg-[#EDE0CC] text-[#171717] border border-[#171717] shadow-[1px_1px_0px_#171717] whitespace-nowrap">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-[2px] text-[10px] font-mono font-black uppercase tracking-wider bg-[#F5F5F5] text-[#111111] border border-[#111111] shadow-[1px_1px_0px_#111111] whitespace-nowrap">
                           {p.category?.name || 'Curated'}
                         </span>
                       </td>
@@ -275,11 +275,11 @@ export function ProductsPage() {
                       {/* Price */}
                       <td>
                         <div className="flex flex-col">
-                          <span className="font-mono font-black text-[#171717] text-xs">
+                          <span className="font-mono font-black text-[#111111] text-xs">
                             {formatPrice(p.base_price)}
                           </span>
                           {p.compare_at_price && p.compare_at_price > p.base_price && (
-                            <span className="text-[10px] font-mono text-[#6F6A63] line-through">
+                            <span className="text-[10px] font-mono text-[#737373] line-through">
                               {formatPrice(p.compare_at_price)}
                             </span>
                           )}
@@ -289,10 +289,10 @@ export function ProductsPage() {
                       {/* Fabric / Specs */}
                       <td>
                         <div className="text-[11px] space-y-0.5 whitespace-nowrap">
-                          <span className="font-bold text-[#171717] block font-sans">
+                          <span className="font-bold text-[#111111] block font-sans">
                             {p.gsm ? `${p.gsm} GSM Cotton` : 'Heavyweight Cotton'}
                           </span>
-                          <span className="text-[10px] text-[#6F6A63] font-mono">
+                          <span className="text-[10px] text-[#737373] font-mono">
                             {p.fit || 'Oversized Boxy Fit'}
                           </span>
                         </div>
@@ -302,12 +302,12 @@ export function ProductsPage() {
                       <td>
                         <div className="flex items-center gap-2">
                           <span
-                            className={`w-2.5 h-2.5 border border-[#171717] shrink-0 ${
+                            className={`w-2.5 h-2.5 border border-[#111111] shrink-0 ${
                               totalStock > 20
                                 ? 'bg-emerald-500'
                                 : totalStock > 0
                                 ? 'bg-amber-400'
-                                : 'bg-[#E6321C]'
+                                : 'bg-[#111111]'
                             }`}
                           />
                           <span
@@ -316,7 +316,7 @@ export function ProductsPage() {
                                 ? 'text-emerald-800'
                                 : totalStock > 0
                                 ? 'text-amber-800'
-                                : 'text-[#E6321C]'
+                                : 'text-[#111111]'
                             }`}
                           >
                             {totalStock} pcs
@@ -346,14 +346,14 @@ export function ProductsPage() {
                             href={`${STOREFRONT_URL}/product/${p.slug}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn-outline p-1.5 text-[#171717] hover:bg-[#171717] hover:text-white"
+                            className="btn-outline p-1.5 text-[#111111] hover:bg-[#111111] hover:text-white"
                             title="Preview live on storefront"
                           >
                             <ExternalLink size={13} />
                           </a>
                           <Link
                             to={`/products/${p.id}/edit`}
-                            className="btn-outline p-1.5 text-[#171717] hover:bg-[#171717] hover:text-white"
+                            className="btn-outline p-1.5 text-[#111111] hover:bg-[#111111] hover:text-white"
                             title="Edit product specs"
                           >
                             <Pencil size={13} />
@@ -362,7 +362,7 @@ export function ProductsPage() {
                             type="button"
                             onClick={() => setProductToDelete({ id: p.id, title: p.title })}
                             disabled={deletingId !== null}
-                            className="btn-outline p-1.5 text-rose-600 hover:bg-[#E6321C] hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
+                            className="btn-outline p-1.5 text-rose-600 hover:bg-[#111111] hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
                             title="Delete product"
                           >
                             {deletingId === p.id ? (

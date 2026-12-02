@@ -15,7 +15,7 @@ export const BINGOOO_GEO = { latitude: 18.2961104, longitude: 83.8690273 } as co
 export const BINGOOO_ADDRESS = 'Bypass Junction, near Jalsa Restaurant, Simhadwaram, Gujarathipeta, Srikakulam, Andhra Pradesh 532410';
 
 export function getWhatsAppUrl(message?: string): string {
-  const defaultMsg = 'Hi Bingooo, I would like to inquire about your menswear collection and custom designs.';
+  const defaultMsg = 'Hi Bingooo, I would like to inquire about your apparel collection and custom designs.';
   const text = encodeURIComponent(message || defaultMsg);
   return `https://wa.me/${BINGOOO_PHONE_RAW}?text=${text}`;
 }

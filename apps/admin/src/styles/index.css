@@ -7,20 +7,20 @@
   --font-mono: 'IBM Plex Mono', monospace;
   --font-heading: 'Manrope', sans-serif;
 
-  --color-ink: #171717;
-  --color-paper: #F7EEDB;
-  --color-cream: #F7EEDB;
-  --color-beige: #EDE0CC;
-  --color-charcoal: #171717;
-  --color-carbon: #1F1D1B;
-  --color-steel: #2B2825;
-  --color-brand-red: #E6321C;
-  --color-brand-red-hover: #B91F12;
-  --color-brand-glow: rgba(230, 50, 28, 0.22);
-  --color-border: #DDD3C5;
-  --color-border-light: #EAE2D5;
+  --color-ink: #111111;
+  --color-paper: #FFFFFF;
+  --color-cream: #FFFFFF;
+  --color-beige: #F5F5F5;
+  --color-charcoal: #111111;
+  --color-carbon: #262626;
+  --color-steel: #404040;
+  --color-brand-red: #111111;
+  --color-brand-red-hover: #262626;
+  --color-brand-glow: rgba(17, 17, 17, 0.12);
+  --color-border: #E5E5E5;
+  --color-border-light: #F0F0F0;
 
-  --transition: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -39,25 +39,23 @@
   }
 
   body {
-    background-color: #F7EEDB;
-    color: #171717;
+    background-color: #FAFAFA;
+    color: #111111;
     line-height: 1.55;
     min-height: 100dvh;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
-  /* Luxury typography */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     letter-spacing: -0.02em;
-    color: #171717;
+    color: #111111;
   }
 
-  /* Focus Visible — Atelier brand-red ring */
   :focus-visible {
-    outline: 2px solid #E6321C !important;
+    outline: 2px solid #111111 !important;
     outline-offset: 2px !important;
-    box-shadow: 0 0 0 4px rgba(230, 50, 28, 0.18) !important;
+    box-shadow: 0 0 0 4px rgba(17, 17, 17, 0.12) !important;
     border-radius: inherit;
   }
 
@@ -66,12 +64,10 @@
     box-shadow: none !important;
   }
 
-  /* Micro-interactions for buttons & links */
   button, a, input, select, textarea {
-    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Custom Sleek Scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -80,23 +76,22 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #DDD3C5;
+    background: #D4D4D4;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #B91F12;
+    background: #111111;
   }
 }
 
 @layer components {
-  /* Bauhaus Structural Cards & Panels */
   .admin-card,
   .bauhaus-card {
     background-color: #FFFFFF;
-    border: 2px solid #171717;
-    border-radius: 2px;
-    box-shadow: 4px 4px 0px #171717;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: box-shadow 0.16s ease, border-color 0.16s ease;
   }
 
   .admin-card-hover,
@@ -105,122 +100,65 @@
   }
   .admin-card-hover:hover,
   .bauhaus-card-hover:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px #171717;
+    border-color: #D4D4D4;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   }
 
   .admin-card-dark,
   .bauhaus-card-dark {
-    background-color: #171717;
+    background-color: #111111;
     color: #FFFFFF;
-    border: 2px solid #171717;
-    border-radius: 2px;
-    box-shadow: 4px 4px 0px #171717;
+    border: 1px solid #111111;
+    border-radius: 8px;
   }
 
   .bauhaus-box {
-    border: 2px solid #171717;
-    box-shadow: 3px 3px 0px #171717;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
   }
 
   .bauhaus-box-lg {
-    border: 3px solid #171717;
-    box-shadow: 6px 6px 0px #171717;
+    border: 1px solid #D4D4D4;
+    border-radius: 10px;
   }
 
-  /* Refined Bauhaus Form Controls */
-  .admin-input {
-    width: 100%;
-    border: 2px solid #171717;
-    border-radius: 2px;
-    background-color: #FFFFFF;
-    padding: 0.625rem 0.875rem;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: #171717;
-    outline: none;
-    box-shadow: 2px 2px 0px #171717;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-  .admin-input:focus {
-    border-color: #E6321C !important;
-    box-shadow: 3px 3px 0px #E6321C !important;
-  }
-  .admin-input:disabled {
-    background-color: #EDE0CC;
-    cursor: not-allowed;
-    opacity: 0.7;
-  }
-
+  .admin-input,
   .admin-select {
     width: 100%;
-    border: 2px solid #171717;
-    border-radius: 2px;
+    border: 1px solid #D4D4D4;
+    border-radius: 6px;
     background-color: #FFFFFF;
-    padding: 0.625rem 0.875rem;
+    padding: 0.55rem 0.85rem;
     font-size: 0.8125rem;
-    font-weight: 600;
-    color: #171717;
+    font-weight: 500;
+    color: #111111;
     outline: none;
-    box-shadow: 2px 2px 0px #171717;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
+  .admin-input:focus,
   .admin-select:focus {
-    border-color: #E6321C !important;
-    box-shadow: 3px 3px 0px #E6321C !important;
+    border-color: #111111 !important;
+    box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08) !important;
+  }
+  .admin-input:disabled {
+    background-color: #F5F5F5;
+    cursor: not-allowed;
+    opacity: 0.7;
   }
 
   .admin-label {
     display: block;
     font-family: var(--font-mono);
     font-size: 0.6875rem;
-    font-weight: 800;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: #171717;
+    letter-spacing: 0.08em;
+    color: #525252;
     margin-bottom: 0.375rem;
   }
 
-  /* Bauhaus Tactile Action Buttons */
   .btn-primary,
-  .btn-bauhaus-red {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-    gap: 0.5rem;
-    border: 2px solid #171717;
-    border-radius: 2px;
-    background-color: #E6321C;
-    padding: 0.625rem 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #FFFFFF;
-    box-shadow: 3px 3px 0px #171717;
-    cursor: pointer;
-    transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
-  }
-  .btn-primary:hover,
-  .btn-bauhaus-red:hover {
-    background-color: #171717;
-    color: #FFFFFF;
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0px #171717;
-  }
-  .btn-primary:active,
-  .btn-bauhaus-red:active {
-    transform: translate(2px, 2px);
-    box-shadow: 0px 0px 0px #171717;
-  }
-  .btn-primary:disabled,
-  .btn-bauhaus-red:disabled {
-    opacity: 0.5;
-    pointer-events: none;
-  }
-
+  .btn-bauhaus-red,
   .btn-secondary,
   .btn-bauhaus-black {
     display: inline-flex;
@@ -228,31 +166,28 @@
     justify-content: center;
     white-space: nowrap;
     gap: 0.5rem;
-    border: 2px solid #171717;
-    border-radius: 2px;
-    background-color: #171717;
-    padding: 0.625rem 1rem;
-    font-family: var(--font-mono);
+    border: 1px solid #111111;
+    border-radius: 6px;
+    background-color: #111111;
+    padding: 0.55rem 0.95rem;
+    font-family: var(--font-sans);
     font-size: 0.75rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-weight: 600;
+    letter-spacing: 0.02em;
     color: #FFFFFF;
-    box-shadow: 3px 3px 0px #171717;
     cursor: pointer;
-    transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
+  .btn-primary:hover,
+  .btn-bauhaus-red:hover,
   .btn-secondary:hover,
   .btn-bauhaus-black:hover {
-    background-color: #E6321C;
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0px #171717;
+    background-color: #262626;
+    border-color: #262626;
+    color: #FFFFFF;
   }
-  .btn-secondary:active,
-  .btn-bauhaus-black:active {
-    transform: translate(2px, 2px);
-    box-shadow: 0px 0px 0px #171717;
-  }
+  .btn-primary:disabled,
+  .btn-bauhaus-red:disabled,
   .btn-secondary:disabled,
   .btn-bauhaus-black:disabled {
     opacity: 0.5;
@@ -266,32 +201,23 @@
     justify-content: center;
     white-space: nowrap;
     gap: 0.5rem;
-    border: 2px solid #171717;
-    border-radius: 2px;
+    border: 1px solid #D4D4D4;
+    border-radius: 6px;
     background-color: #FFFFFF;
-    padding: 0.625rem 1rem;
-    font-family: var(--font-mono);
+    padding: 0.55rem 0.95rem;
+    font-family: var(--font-sans);
     font-size: 0.75rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #171717;
-    box-shadow: 2px 2px 0px #171717;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #111111;
     cursor: pointer;
-    transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
   .btn-outline:hover,
   .btn-bauhaus-white:hover {
-    background-color: #F7EEDB;
-    border-color: #171717;
-    color: #171717;
-    transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0px #171717;
-  }
-  .btn-outline:active,
-  .btn-bauhaus-white:active {
-    transform: translate(1px, 1px);
-    box-shadow: 0px 0px 0px #171717;
+    background-color: #F5F5F5;
+    border-color: #111111;
+    color: #111111;
   }
   .btn-outline:disabled,
   .btn-bauhaus-white:disabled {
@@ -305,17 +231,17 @@
     justify-content: center;
     white-space: nowrap;
     gap: 0.375rem;
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 0.5rem 0.75rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.75rem;
-    font-weight: 700;
-    color: #6F6A63;
+    font-weight: 600;
+    color: #737373;
     transition: color 0.15s ease, background-color 0.15s ease;
   }
   .btn-ghost:hover {
-    background-color: rgba(23, 23, 23, 0.06);
-    color: #171717;
+    background-color: #F5F5F5;
+    color: #111111;
   }
 
   .btn-danger {
@@ -324,82 +250,74 @@
     justify-content: center;
     white-space: nowrap;
     gap: 0.5rem;
-    border: 2px solid #171717;
-    border-radius: 2px;
-    background-color: #C62828;
-    padding: 0.625rem 1rem;
-    font-family: var(--font-mono);
+    border: 1px solid #111111;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    padding: 0.55rem 0.95rem;
+    font-family: var(--font-sans);
     font-size: 0.75rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #FFFFFF;
-    box-shadow: 3px 3px 0px #171717;
+    font-weight: 600;
+    color: #111111;
     cursor: pointer;
-    transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
   }
   .btn-danger:hover {
-    background-color: #171717;
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0px #171717;
-  }
-  .btn-danger:active {
-    transform: translate(2px, 2px);
-    box-shadow: 0px 0px 0px #171717;
+    background-color: #111111;
+    color: #FFFFFF;
   }
 
-  /* Bauhaus Geometric Pill Badges */
+  /* Monochrome Status Badges */
   .badge {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    border-radius: 2px;
+    border-radius: 9999px;
     padding: 0.2rem 0.6rem;
     font-family: var(--font-mono);
     font-size: 0.625rem;
-    font-weight: 800;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    border: 1.5px solid #171717;
-    box-shadow: 1.5px 1.5px 0px #171717;
+    letter-spacing: 0.06em;
+    border: 1px solid #E5E5E5;
     white-space: nowrap;
   }
   .badge-success {
-    background-color: #238636;
+    background-color: #111111;
     color: #FFFFFF;
+    border-color: #111111;
   }
   .badge-warning {
-    background-color: #FEF08A;
-    color: #171717;
+    background-color: #F5F5F5;
+    color: #111111;
+    border-color: #D4D4D4;
   }
   .badge-danger {
-    background-color: #E6321C;
-    color: #FFFFFF;
+    background-color: #FFFFFF;
+    color: #111111;
+    border-color: #111111;
   }
   .badge-info {
-    background-color: #BFDBFE;
-    color: #171717;
+    background-color: #F5F5F5;
+    color: #404040;
+    border-color: #E5E5E5;
   }
   .badge-neutral {
-    background-color: #EDE0CC;
-    color: #171717;
+    background-color: #FAFAFA;
+    color: #737373;
+    border-color: #E5E5E5;
   }
-  .badge-dark {
-    background-color: #171717;
-    color: #FFFFFF;
-  }
+  .badge-dark,
   .badge-3d {
-    background-color: #E6321C;
+    background-color: #111111;
     color: #FFFFFF;
+    border-color: #111111;
   }
 
-  /* Refined Architectural Table Styles */
+  /* Minimal Table Styles */
   .admin-table-container {
     overflow-x: auto;
-    border: 1.5px solid #171717;
+    border: 1px solid #E5E5E5;
     border-radius: 8px;
     background-color: #FFFFFF;
-    box-shadow: 3px 3px 0px #171717;
   }
 
   .admin-table {
@@ -412,27 +330,27 @@
   }
 
   .admin-table thead {
-    background-color: #171717;
-    color: #FFFFFF;
+    background-color: #FAFAFA;
+    color: #111111;
   }
 
   .admin-table th {
-    padding: 0.85rem 1.25rem;
+    padding: 0.8rem 1.15rem;
     font-family: var(--font-mono);
     font-size: 0.6875rem;
-    font-weight: 800;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: #FFFFFF;
+    letter-spacing: 0.08em;
+    color: #737373;
     white-space: nowrap;
-    border-bottom: 2px solid #171717;
+    border-bottom: 1px solid #E5E5E5;
   }
 
   .admin-table td {
-    padding: 0.85rem 1.25rem;
-    border-bottom: 1px solid #EDE0CC;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid #F0F0F0;
     font-size: 0.8125rem;
-    color: #171717;
+    color: #111111;
     vertical-align: middle;
   }
 
@@ -440,41 +358,39 @@
     transition: background-color 0.12s ease;
   }
   .admin-table tbody tr:hover {
-    background-color: #FDFBF7;
+    background-color: #FAFAFA;
   }
   .admin-table tbody tr:last-child td {
     border-bottom: none;
   }
 
-  /* Bauhaus Bento Stat Card */
   .stat-card {
     position: relative;
     overflow: hidden;
     background-color: #FFFFFF;
     padding: 1.25rem;
-    border: 2px solid #171717;
-    border-radius: 2px;
-    box-shadow: 4px 4px 0px #171717;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
   .stat-card:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px #171717;
+    border-color: #D4D4D4;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
   }
 
   .stat-label {
     font-family: var(--font-mono);
     font-size: 0.625rem;
-    font-weight: 800;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: #6F6A63;
+    letter-spacing: 0.1em;
+    color: #737373;
   }
 
   .stat-value {
     font-size: 1.75rem;
-    font-weight: 900;
-    color: #171717;
+    font-weight: 800;
+    color: #111111;
     letter-spacing: -0.03em;
     font-family: var(--font-heading);
     margin-top: 0.25rem;
@@ -484,12 +400,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border: 2px solid #171717;
-    border-radius: 2px;
-    background-color: #F7EEDB;
-    color: #171717;
-    box-shadow: 2px 2px 0px #171717;
+    width: 2.35rem;
+    height: 2.35rem;
+    border: 1px solid #E5E5E5;
+    border-radius: 6px;
+    background-color: #FAFAFA;
+    color: #111111;
   }
 }

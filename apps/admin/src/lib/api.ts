@@ -46,6 +46,10 @@ export function resolveImageUrl(url?: string | null): string {
       : normalized.replace('https://localhost:3000', '');
   }
 
+  if (normalized.startsWith('/studio/')) {
+    return `${STOREFRONT_URL}${normalized}`;
+  }
+
   if (normalized.startsWith('/api/')) {
     return isProd ? `https://api.bingooo.co.in${normalized}` : normalized;
   }

@@ -1149,20 +1149,20 @@
         "colors": [
           {
             "id": "black",
-            "name": "Obsidian Black",
+            "name": "Black",
             "hex": "#171717",
             "textContrast": "#FFFFFF",
-            "frontImageUrl": "",
-            "backImageUrl": "",
+            "frontImageUrl": "/studio/tshirt-black-front.png",
+            "backImageUrl": "/studio/tshirt-black-back.png",
             "isActive": true
           },
           {
             "id": "white",
-            "name": "Pure White",
+            "name": "White",
             "hex": "#FFFFFF",
             "textContrast": "#171717",
-            "frontImageUrl": "",
-            "backImageUrl": "",
+            "frontImageUrl": "/studio/tshirt-white-front.png",
+            "backImageUrl": "/studio/tshirt-white-back.png",
             "isActive": true
           }
         ]
@@ -1388,8 +1388,8 @@
             "name": "Obsidian Black",
             "hex": "#171717",
             "textContrast": "#FFFFFF",
-            "frontImageUrl": "/real-fit-4.jpg",
-            "backImageUrl": "/real-fit-4.jpg",
+            "frontImageUrl": "",
+            "backImageUrl": "",
             "isActive": true
           },
           {
@@ -1397,8 +1397,8 @@
             "name": "Pure White",
             "hex": "#FFFFFF",
             "textContrast": "#171717",
-            "frontImageUrl": "/real-fit-4.jpg",
-            "backImageUrl": "/real-fit-4.jpg",
+            "frontImageUrl": "",
+            "backImageUrl": "",
             "isActive": true
           }
         ]

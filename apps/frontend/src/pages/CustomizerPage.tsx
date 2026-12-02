@@ -59,6 +59,27 @@ const stageArtwork = (art: UploadedArtwork | null) =>
 
 const GARMENT_ORDER = ['oversized', 'hoodie', 'tshirt', 'polo'];
 
+/** Fill White & Black T-shirt mockups when a T-shirt garment has zero photos uploaded yet. */
+function withDefaultTshirtMockups(garment: GarmentConfig): GarmentConfig {
+  if (garment.style !== 'tshirt') return garment;
+  const colors = garment.colors || [];
+  const hasAnyUploadedPhoto = colors.some((c) => Boolean(c.frontImageUrl));
+  if (hasAnyUploadedPhoto) return garment;
+
+  const whiteBlackColors = colors
+    .filter((c) => c.id === 'black' || c.id === 'white' || /^(black|white)$/i.test(c.name.trim()))
+    .map((c) => {
+      const isBlack = c.id === 'black' || /^black$/i.test(c.name.trim());
+      return {
+        ...c,
+        frontImageUrl: isBlack ? '/studio/tshirt-black-front.png' : '/studio/tshirt-white-front.png',
+        backImageUrl: isBlack ? '/studio/tshirt-black-back.png' : '/studio/tshirt-white-back.png',
+      };
+    });
+
+  return whiteBlackColors.length > 0 ? { ...garment, colors: whiteBlackColors } : garment;
+}
+
 export function CustomizerPage() {
   const [searchParams] = useSearchParams();
   const { toast } = useToast();
@@ -108,9 +129,9 @@ export function CustomizerPage() {
       .get<{ garments?: GarmentConfig[] }>(`/customizations/studio/config?_t=${Date.now()}`)
       .then((res) => {
         if (!mounted) return;
-        const usable = (Array.isArray(res?.garments) ? res.garments : []).filter(
-          (g) => g.isActive !== false && (g.activeSizes?.length ? g.activeSizes : g.sizes || []).length > 0,
-        );
+        const usable = (Array.isArray(res?.garments) ? res.garments : [])
+          .filter((g) => g.isActive !== false && (g.activeSizes?.length ? g.activeSizes : g.sizes || []).length > 0)
+          .map(withDefaultTshirtMockups);
         usable.sort((a, b) => {
           const indexA = GARMENT_ORDER.indexOf(a.id);
           const indexB = GARMENT_ORDER.indexOf(b.id);

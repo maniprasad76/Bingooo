@@ -705,10 +705,10 @@ export function ShopPage() {
                           <button
                             type="button"
                             onClick={() => handleToggleWishlist(product.id)}
-                            className={`absolute top-2.5 right-2.5 z-[4] w-8 h-8 rounded-full border border-[#E5E5E5] grid place-items-center transition-all cursor-pointer shadow-xs ${
+                            className={`absolute top-2.5 right-2.5 z-[4] w-8 h-8 rounded-full border bg-white/95 text-[#111111] grid place-items-center transition-all cursor-pointer shadow-xs ${
                               inWishlist
-                                ? 'bg-[#111111] text-white border-[#111111]'
-                                : 'bg-white/95 text-[#111111] hover:border-[#111111] hover:text-[#111111]'
+                                ? 'border-[#111111]'
+                                : 'border-[#E5E5E5] hover:border-[#111111]'
                             }`}
                             aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
                           >

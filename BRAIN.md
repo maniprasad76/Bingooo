@@ -117,6 +117,11 @@ python -m graphify update .
 
 ## 6. Changelog & Recent Decisions
 
+- **2026-12-03: Instagram Editorial Refresh, Minimal Hero Sale Ticker, Product Gallery & Wishlist Fix**
+  - Replaced `apps/frontend/public/ig-{drop,fits,fleece,studio}.webp` with 4 new cropped WebP editorial images and wired `aspect-[4/5]` + `?v=2` framing in `HomePage.tsx`.
+  - Added a minimal `#171717` right-to-left continuous marquee strip (`@keyframes marquee-rtl` in `styles/index.css`) directly beneath the Hero section with micro Lucide icons and reduced-motion support.
+  - Fixed `ProductPage.tsx` single-image desktop layout (conditional `md:grid-cols-1` when `images.length <= 1` so main photos aren't crushed into the `84px` thumbnail column) plus a regression assertion in `e2e/storefront.e2e.mjs`, and fixed active `inWishlist` buttons in `ProductPage.tsx` and `ShopPage.tsx` to stay white with only `<Heart />` filled black.
+
 - **2026-12-02: Typographic `BINGOOO®` Wordmark & Studio White/Black T-Shirt Mockups**
   - Replaced `/bingooo-logo.png` image wordmarks across Storefront (`Logo.tsx`, `Navbar.tsx`, `BrandPageLoader.tsx`, `CustomizerPage.tsx`, `WishlistPage.tsx`) and Admin Panel (`AdminLayout.tsx`, `LoginPage.tsx`) with crisp Manrope uppercase `BINGOOO®` typography.
   - Added transparent White & Black studio T-shirt mockup PNGs (`apps/frontend/public/studio/tshirt-{black,white}-{front,back}.png`), updated `studioDefaults.ts` / `CustomizerPage.tsx` / `seed.json` / `apps/admin/src/lib/api.ts`, and moved Rewards frontend types into `apps/frontend/src/lib/rewards.ts` for standalone Vercel builds.

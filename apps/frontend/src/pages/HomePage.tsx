@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, ArrowUpRight, ShieldCheck, Truck, RefreshCw, Layers } from 'lucide-react';
+import { Heart, ArrowUpRight, ShieldCheck, Truck, RefreshCw, Layers, Tag, Sparkles } from 'lucide-react';
 import { SEO } from '../components/common/SEO';
 import {
   generateOrganizationSchema,
@@ -16,10 +16,34 @@ import { BINGOOO_INSTAGRAM_URL, BINGOOO_INSTAGRAM_HANDLE } from '../lib/social';
 import { resolveImageUrl } from '../lib/utils';
 
 const INSTAGRAM_HIGHLIGHTS = [
-  { tag: '01 / DROP', title: '240 GSM Combed Tees', subtitle: 'Boxy drop-shoulder cut', image: '/ig-drop.webp' },
-  { tag: '02 / STUDIO', title: 'Custom Print Zone', subtitle: 'Front, chest & back DTF', image: '/ig-studio.webp' },
-  { tag: '03 / FLEECE', title: '430 GSM Hoodies', subtitle: 'Heavyweight daily staple', image: '/ig-fleece.webp' },
-  { tag: '04 / FITS', title: 'Tag @bingooo.co.in', subtitle: 'Community archive highlights', image: '/ig-fits.webp' },
+  {
+    tag: '01 / TAILORED',
+    title: 'Monochrome Suit',
+    subtitle: 'Tailored studio cut',
+    image: '/ig-drop.webp?v=2',
+    objectPosition: 'object-top',
+  },
+  {
+    tag: '02 / ARCHIVE',
+    title: 'Sunlit Linen Layers',
+    subtitle: 'Relaxed everyday drape',
+    image: '/ig-fits.webp?v=2',
+    objectPosition: 'object-top',
+  },
+  {
+    tag: '03 / ESSENTIALS',
+    title: 'Heavy Knit Polos',
+    subtitle: 'Combed cotton stack',
+    image: '/ig-fleece.webp?v=2',
+    objectPosition: 'object-center',
+  },
+  {
+    tag: '04 / STUDIO',
+    title: 'Crafted Indigo Editions',
+    subtitle: 'Raw texture studio study',
+    image: '/ig-studio.webp?v=2',
+    objectPosition: 'object-center',
+  },
 ];
 
 const SOCIAL_PROOF_ITEMS = [
@@ -27,6 +51,13 @@ const SOCIAL_PROOF_ITEMS = [
   { icon: Truck, title: 'All-India Delivery', subtitle: 'Free prepaid across 19k+ pincodes' },
   { icon: RefreshCw, title: '7-Day Easy Exchange', subtitle: 'Doorstep reverse pickup' },
   { icon: Layers, title: '240–430 GSM Cotton', subtitle: 'Super-combed heavyweight build' },
+];
+
+const SALE_TICKER_ITEMS = [
+  { icon: Tag, label: 'Drop 01 Sale — Extra 5% Off Prepaid', to: '/shop' },
+  { icon: Sparkles, label: 'Spin & Win Up To 15% Off', to: '/game' },
+  { icon: Truck, label: 'Free Pan-India Express Delivery', to: '/shop' },
+  { icon: Layers, label: '240–430 GSM Combed Essentials', to: '/customize' },
 ];
 
 interface FeaturedProduct {
@@ -151,11 +182,48 @@ export function HomePage() {
         </section>
       </div>
 
+      {/* Thin Minimal Black Rotating Sale Line (Right to Left) */}
+      <div className="bg-white pt-4 sm:pt-5">
+        <div
+          aria-label="Sale and drop highlights"
+          className="w-full h-7 sm:h-8 bg-[#171717] text-white overflow-hidden flex items-center select-none group border-y border-[#262626]"
+        >
+          <div className="animate-marquee-rtl group-hover:[animation-play-state:paused] items-center whitespace-nowrap">
+            {[0, 1].map((dup) => (
+              <div
+                key={dup}
+                aria-hidden={dup === 1 || undefined}
+                className="flex items-center shrink-0"
+              >
+                {[0, 1].map((pass) =>
+                  SALE_TICKER_ITEMS.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={`${dup}-${pass}-${item.label}`}
+                        to={item.to}
+                        tabIndex={dup === 1 || pass === 1 ? -1 : undefined}
+                        onClick={() => triggerHaptic('light')}
+                        className="inline-flex items-center gap-2 px-5 sm:px-6 text-[10px] font-medium tracking-[0.16em] uppercase text-white/90 hover:text-white transition-colors"
+                      >
+                        <Icon size={11} strokeWidth={1.75} className="text-white/75 shrink-0" aria-hidden="true" />
+                        <span>{item.label}</span>
+                        <span className="ml-3 h-[3px] w-[3px] rounded-full bg-white/30" aria-hidden="true" />
+                      </Link>
+                    );
+                  })
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* =========================================================
           2. COLLECTION & FEATURED GRID (Clean White Band)
       ========================================================= */}
       <div className="bg-[#F3F3F3]">
-        <section className="bg-white rounded-b-[40px] sm:rounded-b-[64px] border-b border-[#EAEAEA] pt-12 pb-16 sm:pt-16 sm:pb-20">
+        <section className="bg-white rounded-b-[40px] sm:rounded-b-[64px] border-b border-[#EAEAEA] pt-8 pb-16 sm:pt-10 sm:pb-20">
           <div className="container-bingooo">
           {/* Hairline + Tilted Pill Divider Before Store Catalog */}
           <div className="relative flex items-center justify-center mb-12 sm:mb-14">
@@ -311,13 +379,13 @@ export function HomePage() {
                 onClick={() => triggerHaptic('light')}
                 className="rounded-2xl bg-white border border-[#E5E5E5] hover:border-[#171717] overflow-hidden flex flex-col transition-all duration-200 group"
               >
-                <div className="relative aspect-square w-full overflow-hidden bg-[#F5F5F5] border-b border-[#EFEFEF]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F5F5F5] border-b border-[#EFEFEF]">
                   <img
                     src={item.image}
                     alt={item.title}
                     loading="eager"
                     decoding="sync"
-                    className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                    className={`h-full w-full object-cover ${item.objectPosition} transition-transform duration-300 ease-out group-hover:scale-[1.03]`}
                   />
                   <span className="absolute left-3 top-3 rounded-full bg-white/95 border border-[#E5E5E5] px-2.5 py-0.5 font-mono text-[9px] font-semibold tracking-[0.12em] text-[#171717] uppercase">
                     {item.tag}

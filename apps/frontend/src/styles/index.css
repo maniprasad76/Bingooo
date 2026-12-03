@@ -648,4 +648,27 @@
     animation: shimmer 1.8s infinite ease-in-out;
     content: '';
   }
+
+  @keyframes marquee-rtl {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .animate-marquee-rtl {
+    display: flex;
+    width: max-content;
+    animation: marquee-rtl 34s linear infinite;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee-rtl {
+      animation: none;
+    }
+  }
 }

@@ -147,6 +147,9 @@ try {
   await page.goto(`${BASE}/product/heavy-tee`, { waitUntil: 'load' }); await settle(1800);
   const tee1 = await mainText();
   check(/COLOR:\s*BLACK/i.test(tee1) && /size M\b/i.test(tee1), 'first colour and size are selected');
+  const mainProductImg = page.locator('img[alt="Heavy Tee"]').first();
+  const mainImgBox = await mainProductImg.boundingBox();
+  check(await mainProductImg.isVisible() && mainImgBox && mainImgBox.width >= 350 && mainImgBox.height >= 400, `desktop single-image product photo renders at full gallery width (got ${Math.round(mainImgBox?.width || 0)}x${Math.round(mainImgBox?.height || 0)})`);
   await navigateClientSide('/product/big-hoodie'); await settle(1800);
   const hoodie1 = await mainText();
   check(/COLOR:\s*GREY/i.test(hoodie1) && /size XL\b/i.test(hoodie1), 'another product resets colour and size to valid options');

@@ -170,6 +170,7 @@ export function ProductPage() {
   }, [product]);
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [failedImageSrc, setFailedImageSrc] = useState<string | null>(null);
 
   // Dynamic colors derived from product.variants or product attributes
   const colorOptions = extractColorOptions(product);
@@ -404,7 +405,11 @@ export function ProductPage() {
         <div className="container-bingooo grid grid-cols-1 md:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] gap-[clamp(36px,5vw,84px)] items-start">
 
           {/* ── GALLERY ── */}
-          <div className="sticky top-5 flex flex-col-reverse md:grid md:grid-cols-[84px_minmax(0,1fr)] gap-[14px]">
+          <div
+            className={`md:sticky md:top-24 flex flex-col-reverse md:grid gap-[14px] ${
+              images.length > 1 ? 'md:grid-cols-[84px_minmax(0,1fr)]' : 'md:grid-cols-1'
+            }`}
+          >
             {/* Thumbnails — Displays up to 5 product gallery angles */}
             {images.length > 1 && (
               <div className="grid grid-cols-5 md:flex md:flex-col gap-[10px]">
@@ -435,7 +440,7 @@ export function ProductPage() {
             )}
 
             {/* Main Image with Dynamic Badges */}
-            <div className="relative aspect-[1/1.18] sm:aspect-[4/5] overflow-hidden bg-[#F5F5F5] border border-[#E5E5E5] rounded-2xl shadow-sm group">
+            <div className="relative w-full aspect-[1/1.18] sm:aspect-[4/5] overflow-hidden bg-[#F5F5F5] border border-[#E5E5E5] rounded-2xl shadow-sm group">
               <div className="absolute left-3.5 top-3.5 z-10 flex flex-col gap-1.5 select-none">
                 {Boolean(product?.bestseller) && (
                   <span className="px-2.5 py-1 bg-[#111111] text-white text-[9px] font-mono font-bold tracking-[0.14em] uppercase rounded-full shadow-xs">
@@ -454,15 +459,16 @@ export function ProductPage() {
                 )}
               </div>
 
-              {images[activeImageIndex] || images[0] ? (
+              {(images[activeImageIndex] || images[0]) && failedImageSrc !== (images[activeImageIndex] || images[0]) ? (
                 <img
+                  key={images[activeImageIndex] || images[0]}
                   fetchPriority="high"
                   decoding="async"
                   src={images[activeImageIndex] || images[0]}
                   alt={product?.title || 'Product Image'}
                   className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
+                  onError={() => {
+                    setFailedImageSrc(images[activeImageIndex] || images[0] || '');
                   }}
                 />
               ) : (
@@ -493,9 +499,9 @@ export function ProductPage() {
                 <button
                   type="button"
                   onClick={handleToggleWishlist}
-                  className={`w-9 h-9 rounded-lg border grid place-items-center transition-all shadow-xs active:scale-[0.97] cursor-pointer ${inWishlist
-                    ? 'bg-[#111111] border-[#111111] text-[#111111]'
-                    : 'bg-white border-[#E5E5E5] text-[#111111] hover:border-[#111111] hover:text-[#111111]'
+                  className={`w-9 h-9 rounded-lg border bg-white text-[#111111] grid place-items-center transition-all shadow-xs active:scale-[0.97] cursor-pointer ${inWishlist
+                    ? 'border-[#111111]'
+                    : 'border-[#E5E5E5] hover:border-[#111111]'
                     }`}
                   aria-label={inWishlist ? 'Remove from wishlist' : 'Save to wishlist'}
                   title={inWishlist ? 'Saved to wishlist' : 'Save to wishlist'}
@@ -762,9 +768,9 @@ export function ProductPage() {
                 onClick={handleToggleWishlist}
                 title={inWishlist ? 'Remove from Wishlist' : 'Save to Wishlist'}
                 aria-label={inWishlist ? 'Remove from Wishlist' : 'Save to Wishlist'}
-                className={`w-[50px] h-[50px] shrink-0 rounded-xl border active:scale-[0.97] grid place-items-center transition-all cursor-pointer ${inWishlist
-                  ? 'bg-[#111111] border-[#111111] text-[#111111]'
-                  : 'bg-white border-[#E5E5E5] text-[#111111] hover:border-[#111111] hover:text-[#111111]'
+                className={`w-[50px] h-[50px] shrink-0 rounded-xl border bg-white text-[#111111] active:scale-[0.97] grid place-items-center transition-all cursor-pointer ${inWishlist
+                  ? 'border-[#111111]'
+                  : 'border-[#E5E5E5] hover:border-[#111111]'
                   }`}
               >
                 <Heart

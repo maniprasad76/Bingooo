@@ -22,6 +22,8 @@ export interface WheelSlice {
 export type RewardTaskId =
   | 'google_review'
   | 'instagram_follow'
+  | 'youtube_subscribe'
+  | 'whatsapp_community'
   | 'daily_checkin'
   | 'complete_profile';
 
@@ -121,6 +123,8 @@ export interface RewardsConfig {
   freeTshirtValue: number;
   reviewCoins: number;
   followCoins: number;
+  youtubeCoins?: number;
+  whatsappCoins?: number;
   dailyCheckinCoins: number;
   dailyCheckinRequiresPurchase: boolean;
   profileCoins: number;

@@ -35,6 +35,8 @@ interface RewardsConfig {
   freeTshirtValue: number;
   reviewCoins: number;
   followCoins: number;
+  youtubeCoins?: number;
+  whatsappCoins?: number;
   dailyCheckinCoins: number;
   dailyCheckinRequiresPurchase: boolean;
   profileCoins: number;
@@ -153,6 +155,8 @@ export function RewardsPage() {
         freeTshirtValue: Number(draft.freeTshirtValue),
         reviewCoins: Number(draft.reviewCoins),
         followCoins: Number(draft.followCoins),
+        youtubeCoins: Number(draft.youtubeCoins ?? 50),
+        whatsappCoins: Number(draft.whatsappCoins ?? 50),
         dailyCheckinCoins: Number(draft.dailyCheckinCoins),
         dailyCheckinRequiresPurchase: Boolean(draft.dailyCheckinRequiresPurchase),
         profileCoins: Number(draft.profileCoins),
@@ -409,6 +413,8 @@ export function RewardsPage() {
                 { key: 'referralRewardCoins', label: 'Referral Bonus' },
                 { key: 'reviewCoins', label: 'Google Review' },
                 { key: 'followCoins', label: 'Instagram Follow' },
+                { key: 'youtubeCoins', label: 'YouTube Subscribe' },
+                { key: 'whatsappCoins', label: 'WhatsApp Community' },
                 { key: 'dailyCheckinCoins', label: 'Daily Check-In' },
                 { key: 'profileCoins', label: 'Profile Bonus' },
                 { key: 'freeTshirtThreshold', label: 'Free Tee Goal Coins' },
@@ -421,7 +427,7 @@ export function RewardsPage() {
                   <input
                     type="number"
                     min={field.key === 'freeTshirtThreshold' ? 50 : field.key === 'spinCost' ? 1 : 0}
-                    value={(draft as any)[field.key]}
+                    value={(draft as any)[field.key] ?? 50}
                     onChange={(e) => {
                       const val = Number(e.target.value || 0);
                       setDraft((prev) => (prev ? { ...prev, [field.key]: val } : prev));

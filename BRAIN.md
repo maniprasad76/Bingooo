@@ -117,6 +117,10 @@ python -m graphify update .
 
 ## 6. Changelog & Recent Decisions
 
+- **2026-12-03: YouTube & WhatsApp +50 Coin Missions (`/game`) & Checkout UPI Brand Icons**
+  - Added `youtube_subscribe` (`https://www.youtube.com/@bingooo_co_in?sub_confirmation=1`, channel `UCCaP5Fc1F8F6N2EfWNMS_JA`) and `whatsapp_community` (`https://chat.whatsapp.com/HRFrD7YPl8f1xdLvPXvDiQ`) one-time `+50` Coin rewards across `packages/types/src/rewards.ts`, `apps/backend/src/rewards/*`, `apps/frontend/src/lib/{rewards,social}.ts`, `apps/frontend/src/pages/GamePage.tsx`, and `apps/admin/src/pages/RewardsPage.tsx`.
+  - Replaced plain-text UPI app badges in `apps/frontend/src/components/checkout/PaymentAppIcons.tsx` and `apps/frontend/src/pages/CheckoutPage.tsx` with custom crisp SVG brand emblems for PhonePe, Google Pay, Paytm, and Any UPI.
+
 - **2026-12-03: Instagram Editorial Refresh, Minimal Hero Sale Ticker, Product Gallery & Wishlist Fix**
   - Replaced `apps/frontend/public/ig-{drop,fits,fleece,studio}.webp` with 4 new cropped WebP editorial images and wired `aspect-[4/5]` + `?v=2` framing in `HomePage.tsx`.
   - Added a minimal `#171717` right-to-left continuous marquee strip (`@keyframes marquee-rtl` in `styles/index.css`) directly beneath the Hero section with micro Lucide icons and reduced-motion support.

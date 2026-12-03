@@ -27,10 +27,15 @@ import type {
 } from '../lib/rewards';
 import { SEO } from '../components/common/SEO';
 import { useToast } from '../components/ui/ToastContext';
-import { InstagramIcon, WhatsAppIcon } from '../components/ui/SocialIcons';
+import { InstagramIcon, WhatsAppIcon, YouTubeIcon } from '../components/ui/SocialIcons';
 import { api, ApiError } from '../lib/api/client';
 import { triggerHaptic } from '../lib/native/capacitorBridge';
-import { BINGOOO_INSTAGRAM_URL, getWhatsAppUrl } from '../lib/social';
+import {
+  BINGOOO_COMMUNITY_URL,
+  BINGOOO_INSTAGRAM_URL,
+  BINGOOO_YOUTUBE_SUBSCRIBE_URL,
+  getWhatsAppUrl,
+} from '../lib/social';
 import { useAuthStore } from '../store/auth';
 
 const PENDING_REF_KEY = 'bingooo_pending_ref';
@@ -103,6 +108,24 @@ const FALLBACK_CATALOG: Pick<
       claimed: false,
       canClaim: true,
       actionUrl: BINGOOO_INSTAGRAM_URL,
+    },
+    {
+      id: 'youtube_subscribe',
+      title: 'Subscribe on YouTube',
+      description: 'Subscribe to @bingooo_co_in on YouTube and earn +50 coins once.',
+      coins: 50,
+      claimed: false,
+      canClaim: true,
+      actionUrl: BINGOOO_YOUTUBE_SUBSCRIBE_URL,
+    },
+    {
+      id: 'whatsapp_community',
+      title: 'Join WhatsApp Community',
+      description: 'Join our WhatsApp community for drops and claim +50 coins once.',
+      coins: 50,
+      claimed: false,
+      canClaim: true,
+      actionUrl: BINGOOO_COMMUNITY_URL,
     },
     {
       id: 'daily_checkin',
@@ -488,6 +511,8 @@ export function GamePage() {
   const renderTaskIcon = (taskId: RewardTaskId) => {
     if (taskId === 'google_review') return <Star size={17} strokeWidth={1.6} />;
     if (taskId === 'instagram_follow') return <InstagramIcon className="w-4 h-4" />;
+    if (taskId === 'youtube_subscribe') return <YouTubeIcon className="w-4 h-4" />;
+    if (taskId === 'whatsapp_community') return <WhatsAppIcon className="w-4 h-4" />;
     if (taskId === 'daily_checkin') return <Sparkles size={17} strokeWidth={1.6} />;
     return <UserCheck size={17} strokeWidth={1.6} />;
   };

@@ -18,6 +18,8 @@ export interface WheelSlice {
 export type RewardTaskId =
   | 'google_review'
   | 'instagram_follow'
+  | 'youtube_subscribe'
+  | 'whatsapp_community'
   | 'daily_checkin'
   | 'complete_profile';
 

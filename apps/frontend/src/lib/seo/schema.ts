@@ -100,7 +100,7 @@ export function generateOrganizationSchema() {
     ],
     sameAs: [
       'https://www.instagram.com/bingooo.co.in',
-      'https://www.youtube.com/@bingooo_co',
+      'https://www.youtube.com/@bingooo_co_in',
       'https://twitter.com/bingooo_co',
       'https://wa.me/917981787317',
       GOOGLE_MAPS_STORE_URL,

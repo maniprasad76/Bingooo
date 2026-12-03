@@ -813,8 +813,8 @@ export function CheckoutPage() {
                       {paymentMethod === 'upi' && selectedUpiApp === 'phonepe' && (
                         <CheckCircle2 size={13} className="absolute top-1.5 right-1.5 text-[#5F259F]" />
                       )}
-                      <PhonePeIcon className="w-7 h-7" />
-                      <span className="text-xs font-black uppercase tracking-tight text-[#111111] mt-1">PhonePe</span>
+                      <PhonePeIcon className="w-8 h-8" />
+                      <span className="text-xs font-black uppercase tracking-tight text-[#111111] mt-1.5">PhonePe</span>
                       <span className="text-[9px] font-mono text-[#737373]">Direct</span>
                     </button>
 
@@ -833,8 +833,8 @@ export function CheckoutPage() {
                       {paymentMethod === 'upi' && selectedUpiApp === 'gpay' && (
                         <CheckCircle2 size={13} className="absolute top-1.5 right-1.5 text-[#4285F4]" />
                       )}
-                      <GooglePayIcon className="w-7 h-7" />
-                      <span className="text-xs font-black uppercase tracking-tight text-[#111111] mt-1">Google Pay</span>
+                      <GooglePayIcon className="w-8 h-8" />
+                      <span className="text-xs font-black uppercase tracking-tight text-[#111111] mt-1.5">Google Pay</span>
                       <span className="text-[9px] font-mono text-[#737373]">GPay UPI</span>
                     </button>
 
@@ -853,8 +853,8 @@ export function CheckoutPage() {
                       {paymentMethod === 'upi' && selectedUpiApp === 'paytm' && (
                         <CheckCircle2 size={13} className="absolute top-1.5 right-1.5 text-[#002970]" />
                       )}
-                      <PaytmIcon className="w-7 h-7" />
-                      <span className="text-xs font-black uppercase tracking-tight text-[#111111] mt-1">Paytm</span>
+                      <PaytmIcon className="h-8 w-14" />
+                      <span className="text-xs font-black uppercase tracking-tight text-[#111111] mt-1.5">Paytm</span>
                       <span className="text-[9px] font-mono text-[#737373]">UPI / Wallet</span>
                     </button>
 
@@ -873,8 +873,8 @@ export function CheckoutPage() {
                       {paymentMethod === 'upi' && selectedUpiApp === 'any' && (
                         <CheckCircle2 size={13} className="absolute top-1.5 right-1.5 text-[#111111]" />
                       )}
-                      <UpiIcon className="w-7 h-7" />
-                      <span className="text-xs font-black uppercase tracking-tight text-[#111111] mt-1">Any UPI</span>
+                      <UpiIcon className="h-8 w-14" />
+                      <span className="text-xs font-black uppercase tracking-tight text-[#111111] mt-1.5">Any UPI</span>
                       <span className="text-[9px] font-mono text-[#737373]">Scan / ID</span>
                     </button>
                   </div>

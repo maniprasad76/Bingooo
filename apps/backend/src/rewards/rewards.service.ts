@@ -29,6 +29,8 @@ const COUPON_TTL_DAYS = 7;
 const DAILY_CHECKIN_MS = 24 * 60 * 60 * 1000;
 const GOOGLE_REVIEW_URL = 'https://maps.app.goo.gl/8YoG4Y6FKkXBRnsLA';
 const INSTAGRAM_URL = 'https://www.instagram.com/bingooo.co.in';
+const YOUTUBE_URL = 'https://www.youtube.com/@bingooo_co_in?sub_confirmation=1';
+const WHATSAPP_COMMUNITY_URL = 'https://chat.whatsapp.com/HRFrD7YPl8f1xdLvPXvDiQ';
 
 export const WHEEL_SLICES: Array<RewardWheelSliceConfig> = [
   {
@@ -129,6 +131,18 @@ const TASK_CONFIG: Record<
     coins: 50,
     actionUrl: INSTAGRAM_URL,
   },
+  youtube_subscribe: {
+    title: 'Subscribe on YouTube',
+    description: 'Subscribe to @bingooo_co_in on YouTube and earn +50 coins once.',
+    coins: 50,
+    actionUrl: YOUTUBE_URL,
+  },
+  whatsapp_community: {
+    title: 'Join WhatsApp Community',
+    description: 'Join our WhatsApp community for drops and claim +50 coins once.',
+    coins: 50,
+    actionUrl: WHATSAPP_COMMUNITY_URL,
+  },
   daily_checkin: {
     title: 'Daily Check-In',
     description: 'Collect +5 bonus coins every 24h after placing at least 1 store order.',
@@ -200,6 +214,8 @@ export class RewardsService {
       freeTshirtValue: 799,
       reviewCoins: TASK_CONFIG.google_review.coins,
       followCoins: TASK_CONFIG.instagram_follow.coins,
+      youtubeCoins: TASK_CONFIG.youtube_subscribe.coins,
+      whatsappCoins: TASK_CONFIG.whatsapp_community.coins,
       dailyCheckinCoins: TASK_CONFIG.daily_checkin.coins,
       dailyCheckinRequiresPurchase: Boolean(TASK_CONFIG.daily_checkin.requiresPurchase),
       profileCoins: TASK_CONFIG.complete_profile.coins,
@@ -247,6 +263,8 @@ export class RewardsService {
       freeTshirtValue: numOr(stored.freeTshirtValue, defaults.freeTshirtValue, 100),
       reviewCoins: numOr(stored.reviewCoins, defaults.reviewCoins, 0),
       followCoins: numOr(stored.followCoins, defaults.followCoins, 0),
+      youtubeCoins: numOr(stored.youtubeCoins, defaults.youtubeCoins ?? 50, 0),
+      whatsappCoins: numOr(stored.whatsappCoins, defaults.whatsappCoins ?? 50, 0),
       dailyCheckinCoins: numOr(stored.dailyCheckinCoins, defaults.dailyCheckinCoins, 0),
       dailyCheckinRequiresPurchase:
         typeof stored.dailyCheckinRequiresPurchase === 'boolean'
@@ -292,6 +310,8 @@ export class RewardsService {
       freeTshirtValue: dto.freeTshirtValue,
       reviewCoins: dto.reviewCoins,
       followCoins: dto.followCoins,
+      youtubeCoins: dto.youtubeCoins ?? current.youtubeCoins ?? 50,
+      whatsappCoins: dto.whatsappCoins ?? current.whatsappCoins ?? 50,
       dailyCheckinCoins: dto.dailyCheckinCoins,
       dailyCheckinRequiresPurchase: dto.dailyCheckinRequiresPurchase,
       profileCoins: dto.profileCoins,
@@ -459,6 +479,8 @@ export class RewardsService {
   }
 
   private resolveTaskDefs(cfg: RewardsConfig) {
+    const youtubeCoins = cfg.youtubeCoins ?? TASK_CONFIG.youtube_subscribe.coins;
+    const whatsappCoins = cfg.whatsappCoins ?? TASK_CONFIG.whatsapp_community.coins;
     return {
       google_review: {
         ...TASK_CONFIG.google_review,
@@ -470,6 +492,18 @@ export class RewardsService {
         ...TASK_CONFIG.instagram_follow,
         coins: cfg.followCoins,
         description: `Follow our Instagram drop updates and claim +${cfg.followCoins} coins once.`,
+        requiresPurchase: false,
+      },
+      youtube_subscribe: {
+        ...TASK_CONFIG.youtube_subscribe,
+        coins: youtubeCoins,
+        description: `Subscribe to @bingooo_co_in on YouTube and earn +${youtubeCoins} coins once.`,
+        requiresPurchase: false,
+      },
+      whatsapp_community: {
+        ...TASK_CONFIG.whatsapp_community,
+        coins: whatsappCoins,
+        description: `Join our WhatsApp community for drops and claim +${whatsappCoins} coins once.`,
         requiresPurchase: false,
       },
       daily_checkin: {

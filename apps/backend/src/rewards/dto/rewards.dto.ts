@@ -17,7 +17,14 @@ import type { RewardRedeemOptionId, RewardTaskId, WheelSliceId } from '@bingooo/
 
 export class ClaimTaskDto {
   @IsString()
-  @IsIn(['google_review', 'instagram_follow', 'daily_checkin', 'complete_profile'])
+  @IsIn([
+    'google_review',
+    'instagram_follow',
+    'youtube_subscribe',
+    'whatsapp_community',
+    'daily_checkin',
+    'complete_profile',
+  ])
   taskId!: RewardTaskId;
 }
 
@@ -100,6 +107,18 @@ export class UpdateRewardsConfigDto {
   @Min(0)
   @Max(500)
   followCoins!: number;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(500)
+  youtubeCoins?: number;
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(500)
+  whatsappCoins?: number;
 
   @IsInt()
   @Min(0)

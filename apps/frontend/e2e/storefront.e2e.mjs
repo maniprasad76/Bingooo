@@ -182,6 +182,26 @@ try {
   studioEmpty = true;
   await page.goto(`${BASE}/customize`, { waitUntil: 'load' }); await settle(1500);
   check(await page.getByText(/Preview Catalog/i).isVisible(), 'empty catalogue falls back cleanly to Preview Catalog studio garments');
+  const pngBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+  await page.locator('input[type="file"][accept*="png"]').first().setInputFiles({
+    name: 'logo.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from(pngBase64, 'base64'),
+  });
+  await settle(500);
+  const draggableArt = page.locator('[data-draggable-artwork="center"]').first();
+  await draggableArt.scrollIntoViewIfNeeded();
+  const boxBefore = await draggableArt.boundingBox();
+  check(Boolean(boxBefore), 'uploaded artwork renders with draggable layer');
+  if (boxBefore) {
+    await page.mouse.move(boxBefore.x + boxBefore.width / 2, boxBefore.y + boxBefore.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(boxBefore.x + boxBefore.width / 2 + 45, boxBefore.y + boxBefore.height / 2 + 25, { steps: 6 });
+    await page.mouse.up();
+    await settle(250);
+  }
+  const boxAfter = await draggableArt.boundingBox();
+  check(Boolean(boxBefore && boxAfter && Math.abs(boxAfter.x - boxBefore.x) >= 15), 'dragging artwork on garment moves its position');
   studioEmpty = false;
   check(errors.length === 0, 'custom studio renders without errors', errors.join(' | '));
 

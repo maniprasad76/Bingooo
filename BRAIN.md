@@ -117,6 +117,10 @@ python -m graphify update .
 
 ## 6. Changelog & Recent Decisions
 
+- **2026-12-03: Interactive Touch & Mouse Draggable/Resizable Custom Studio Canvas**
+  - Upgraded `apps/frontend/src/components/studio/GarmentStage.tsx` with `DraggableArtwork` supporting direct 1:1 mouse & finger drag (`PointerEvent`, `touch-action: none`), corner resize knob (`40%–180%`), two-finger pinch zoom, and click-outside preview deselection on both uploaded photos and the fallback studio frame.
+  - Updated `apps/frontend/src/pages/CustomizerPage.tsx` with bidirectional Horizontal (`X`), Vertical (`Y`), and Size sliders, live canvas instructions, `designJson.artworks.offsetX` serialization, and an E2E drag assertion in `apps/frontend/e2e/storefront.e2e.mjs`.
+
 - **2026-12-03: YouTube & WhatsApp +50 Coin Missions (`/game`) & Checkout UPI Brand Icons**
   - Added `youtube_subscribe` (`https://www.youtube.com/@bingooo_co_in?sub_confirmation=1`, channel `UCCaP5Fc1F8F6N2EfWNMS_JA`) and `whatsapp_community` (`https://chat.whatsapp.com/HRFrD7YPl8f1xdLvPXvDiQ`) one-time `+50` Coin rewards across `packages/types/src/rewards.ts`, `apps/backend/src/rewards/*`, `apps/frontend/src/lib/{rewards,social}.ts`, `apps/frontend/src/pages/GamePage.tsx`, and `apps/admin/src/pages/RewardsPage.tsx`.
   - Replaced plain-text UPI app badges in `apps/frontend/src/components/checkout/PaymentAppIcons.tsx` and `apps/frontend/src/pages/CheckoutPage.tsx` with custom crisp SVG brand emblems for PhonePe, Google Pay, Paytm, and Any UPI.

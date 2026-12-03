@@ -12,6 +12,7 @@ import {
   ClipboardCheck,
   ArrowRight,
   Loader2,
+  Move,
 } from 'lucide-react';
 import { SizeAdvisorModal } from '../components/catalog/SizeAdvisorModal';
 import { Logo } from '../components/ui/Logo';
@@ -23,7 +24,7 @@ import { BINGOOO_PHONE_RAW } from '../lib/social';
 import { SEO } from '../components/common/SEO';
 import { resolveImageUrl } from '../lib/utils';
 import { triggerHaptic } from '../lib/native/capacitorBridge';
-import { GarmentStage } from '../components/studio/GarmentStage';
+import { GarmentStage, type StageArtwork } from '../components/studio/GarmentStage';
 import { DEFAULT_PRINT_AREAS, type GarmentStyle } from '../components/studio/printAreas';
 import {
   FALLBACK_STUDIO_GARMENTS,
@@ -44,8 +45,9 @@ export interface UploadedArtwork {
   previewUrl: string;
   name: string;
   sizeKb: number;
-  scale: number; // 0.6 to 1.4, default 1.0
-  offsetY: number; // -30 to 30 px offset
+  scale: number; // 0.4 to 1.8, default 1.0
+  offsetX: number; // -26 to 26 (%)
+  offsetY: number; // -26 to 26 (%)
 }
 
 interface QuoteSubmissionResult {
@@ -55,8 +57,8 @@ interface QuoteSubmissionResult {
   savedToAccount: boolean;
 }
 
-const stageArtwork = (art: UploadedArtwork | null) =>
-  art ? { previewUrl: art.previewUrl, scale: art.scale, offsetY: (art.offsetY * 100) / 460 } : null;
+const stageArtwork = (art: UploadedArtwork | null): StageArtwork | null =>
+  art ? { previewUrl: art.previewUrl, scale: art.scale, offsetX: art.offsetX, offsetY: art.offsetY } : null;
 
 const GARMENT_ORDER = ['oversized', 'hoodie', 'tshirt', 'polo'];
 
@@ -99,6 +101,7 @@ export function CustomizerPage() {
   const [selectedSize, setSelectedSize] = useState<string>('');
   const [currentView, setCurrentView] = useState<GarmentView>('FRONT');
   const [frontPlacement, setFrontPlacement] = useState<'center' | 'left_chest'>('center');
+  const [selectedStagePlacement, setSelectedStagePlacement] = useState<DesignPlacement | null>(null);
   const [artworks, setArtworks] = useState<Record<DesignPlacement, UploadedArtwork | null>>({
     center: null,
     left_chest: null,
@@ -248,12 +251,14 @@ export function CustomizerPage() {
         name: file.name,
         sizeKb,
         scale: 1.0,
+        offsetX: 0,
         offsetY: 0,
       },
     }));
 
     triggerHaptic('success');
     setCurrentView(side === 'front' ? 'FRONT' : 'BACK');
+    setSelectedStagePlacement(targetPlacement);
 
     toast({
       title: `${side === 'front' ? 'Front Side' : 'Back Side'} Artwork Uploaded`,
@@ -264,6 +269,7 @@ export function CustomizerPage() {
 
   const removeArtwork = (placement: DesignPlacement) => {
     triggerHaptic('light');
+    setSelectedStagePlacement((prev) => (prev === placement ? null : prev));
     setArtworks((prev) => {
       const existing = prev[placement];
       if (existing) URL.revokeObjectURL(existing.previewUrl);
@@ -271,7 +277,10 @@ export function CustomizerPage() {
     });
   };
 
-  const updateArtworkField = (placement: DesignPlacement, patch: Partial<Pick<UploadedArtwork, 'scale' | 'offsetY'>>) => {
+  const updateArtworkField = (
+    placement: DesignPlacement,
+    patch: Partial<Pick<UploadedArtwork, 'scale' | 'offsetX' | 'offsetY'>>
+  ) => {
     setArtworks((prev) => {
       const item = prev[placement];
       if (!item) return prev;
@@ -295,13 +304,16 @@ export function CustomizerPage() {
     if (currentFrontArt && !targetArt) {
       setArtworks((prev) => ({
         ...prev,
-        [placement]: currentFrontArt,
+        [placement]: { ...currentFrontArt, offsetX: 0, offsetY: 0 },
         [frontPlacement]: null,
       }));
     }
 
     setFrontPlacement(placement);
     setCurrentView('FRONT');
+    if (currentFrontArt || targetArt) {
+      setSelectedStagePlacement(placement);
+    }
   };
 
   // ─── PLACEMENT SUMMARY HELPERS ────────────────────────────────────────────
@@ -459,13 +471,28 @@ export function CustomizerPage() {
               },
               artworks: {
                 center: artworks.center
-                  ? { name: artworks.center.name, scale: artworks.center.scale, offsetY: artworks.center.offsetY }
+                  ? {
+                      name: artworks.center.name,
+                      scale: artworks.center.scale,
+                      offsetX: artworks.center.offsetX,
+                      offsetY: artworks.center.offsetY,
+                    }
                   : null,
                 left_chest: artworks.left_chest
-                  ? { name: artworks.left_chest.name, scale: artworks.left_chest.scale, offsetY: artworks.left_chest.offsetY }
+                  ? {
+                      name: artworks.left_chest.name,
+                      scale: artworks.left_chest.scale,
+                      offsetX: artworks.left_chest.offsetX,
+                      offsetY: artworks.left_chest.offsetY,
+                    }
                   : null,
                 back: artworks.back
-                  ? { name: artworks.back.name, scale: artworks.back.scale, offsetY: artworks.back.offsetY }
+                  ? {
+                      name: artworks.back.name,
+                      scale: artworks.back.scale,
+                      offsetX: artworks.back.offsetX,
+                      offsetY: artworks.back.offsetY,
+                    }
                   : null,
               },
             },
@@ -589,9 +616,19 @@ export function CustomizerPage() {
                   front={stageArtwork(artworks.center)}
                   chest={stageArtwork(artworks.left_chest)}
                   back={stageArtwork(artworks.back)}
+                  selectedPlacement={selectedStagePlacement}
+                  onSelectPlacement={setSelectedStagePlacement}
+                  onTransformArtwork={updateArtworkField}
                 />
               </div>
             </div>
+
+            {(currentView === 'FRONT' ? artworks.center || artworks.left_chest : artworks.back) && (
+              <div className="relative z-10 flex items-center justify-center gap-2 text-[11px] text-[#737373] font-medium mb-2">
+                <Move size={11} className="text-[#171717]" aria-hidden="true" />
+                <span>Drag artwork to move &middot; Drag corner or pinch to resize</span>
+              </div>
+            )}
 
             {/* Bottom Controls: Front / Back Pill & Placement Status */}
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-2">
@@ -1401,7 +1438,7 @@ interface ArtworkUploadCardProps {
   artwork: UploadedArtwork | null;
   onUpload: (files: FileList | null) => void;
   onRemove: () => void;
-  onUpdateField: (patch: Partial<Pick<UploadedArtwork, 'scale' | 'offsetY'>>) => void;
+  onUpdateField: (patch: Partial<Pick<UploadedArtwork, 'scale' | 'offsetX' | 'offsetY'>>) => void;
   onFocusSide: () => void;
 }
 
@@ -1489,8 +1526,8 @@ function ArtworkUploadCard({
               <div className="flex items-center gap-2 flex-1 max-w-[210px]">
                 <input
                   type="range"
-                  min="0.6"
-                  max="1.4"
+                  min="0.4"
+                  max="1.8"
                   step="0.05"
                   value={artwork.scale}
                   onChange={(e) => onUpdateField({ scale: parseFloat(e.target.value) })}
@@ -1503,19 +1540,37 @@ function ArtworkUploadCard({
             </div>
 
             <div className="flex items-center justify-between gap-3 text-xs font-bold">
-              <span className="text-[#737373] text-[11px] uppercase tracking-wider">Position</span>
+              <span className="text-[#737373] text-[11px] uppercase tracking-wider">Horizontal</span>
               <div className="flex items-center gap-2 flex-1 max-w-[210px]">
                 <input
                   type="range"
-                  min="-30"
-                  max="30"
-                  step="2"
-                  value={artwork.offsetY}
-                  onChange={(e) => onUpdateField({ offsetY: parseInt(e.target.value, 10) })}
+                  min="-25"
+                  max="25"
+                  step="0.5"
+                  value={artwork.offsetX}
+                  onChange={(e) => onUpdateField({ offsetX: parseFloat(e.target.value) })}
                   className="w-full accent-[#111111] cursor-pointer"
                 />
                 <span className="text-[11px] w-10 text-right font-bold text-[#111111]">
-                  {artwork.offsetY > 0 ? `+${artwork.offsetY}` : artwork.offsetY}
+                  {artwork.offsetX > 0 ? `+${artwork.offsetX}` : artwork.offsetX}%
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 text-xs font-bold">
+              <span className="text-[#737373] text-[11px] uppercase tracking-wider">Vertical</span>
+              <div className="flex items-center gap-2 flex-1 max-w-[210px]">
+                <input
+                  type="range"
+                  min="-25"
+                  max="25"
+                  step="0.5"
+                  value={artwork.offsetY}
+                  onChange={(e) => onUpdateField({ offsetY: parseFloat(e.target.value) })}
+                  className="w-full accent-[#111111] cursor-pointer"
+                />
+                <span className="text-[11px] w-10 text-right font-bold text-[#111111]">
+                  {artwork.offsetY > 0 ? `+${artwork.offsetY}` : artwork.offsetY}%
                 </span>
               </div>
             </div>
@@ -1530,10 +1585,10 @@ function ArtworkUploadCard({
               >
                 Replace PNG
               </button>
-              {(artwork.scale !== 1 || artwork.offsetY !== 0) && (
+              {(artwork.scale !== 1 || artwork.offsetX !== 0 || artwork.offsetY !== 0) && (
                 <button
                   type="button"
-                  onClick={() => onUpdateField({ scale: 1, offsetY: 0 })}
+                  onClick={() => onUpdateField({ scale: 1, offsetX: 0, offsetY: 0 })}
                   className="text-[#737373] hover:text-[#111111] inline-flex items-center gap-1"
                 >
                   <RotateCcw size={11} /> Reset
